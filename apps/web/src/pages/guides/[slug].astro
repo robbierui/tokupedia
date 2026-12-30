@@ -2,6 +2,7 @@
 import { marked } from "marked";
 import Base from "../../layouts/Base.astro";
 import FavButton from "../../components/FavButton.astro";
+import Comments from "../../components/Comments.astro";
 import {
   categoryLabel,
   fmtDate,
@@ -110,4 +111,5 @@ const hostOf = (u: string) => {
     制度・条件は変更されることがあります。手続き前に公式ソースで最新情報をご確認ください。
     広告・アフィリエイトリンクは含まれていません。
   </p>
+  <Comments />
 </Base>

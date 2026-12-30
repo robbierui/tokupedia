@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import DealCard from "../../components/DealCard.astro";
 import FavButton from "../../components/FavButton.astro";
+import Comments from "../../components/Comments.astro";
 import {
   CERTAINTY_LABEL,
   DEADLINE_KIND_LABEL,
@@ -187,4 +188,5 @@ const hostOf = (u: string) => {
     条件・金額は変更されることがあります。申し込み前に公式ソースで最新情報をご確認ください。
     広告・アフィリエイトリンクは含まれていません。
   </p>
+  <Comments />
 </Base>
