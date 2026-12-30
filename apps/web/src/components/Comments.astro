@@ -1,26 +1,156 @@
 ---
-/** giscus コメント（GitHub Discussions）。reactions が簡易評価を兼ねる。 */
+/** コメント（Supabase + Google ログイン）。未ログインでも閲覧可、投稿はログイン必須。 */
 ---
+
 <section class="comments" aria-label="コメント">
-  <h2>コメント・評価</h2>
-  <p class="comments-note">GitHub アカウントでコメントとリアクション（👍 など）ができます。情報の訂正も歓迎です。</p>
-  <script src="https://giscus.app/client.js"
-          data-repo="robbierui/tokupedia"
-          data-repo-id="R_kgDOWnbrHA"
-          data-category="Announcements"
-          data-category-id="DIC_kwDOWnbrHM4DOvVK"
-          data-mapping="pathname"
-          data-strict="0"
-          data-reactions-enabled="1"
-          data-emit-metadata="0"
-          data-input-position="bottom"
-          data-theme="preferred_color_scheme"
-          data-lang="ja"
-          crossorigin="anonymous"
-          async>
-  </script>
+  <h2>コメント</h2>
+  <p class="comments-note">情報の訂正や「実際に使えた」報告も歓迎です。投稿にはGoogleログインが必要です。</p>
+  <ul class="comment-list" id="comment-list"></ul>
+  <p class="comments-empty" id="comment-empty" hidden>まだコメントはありません。最初のコメントをどうぞ。</p>
+  <div id="comment-form-slot"></div>
 </section>
+
+<script>
+  import { supabase } from "../lib/supabase";
+
+  const pagePath = location.pathname;
+  const listEl = document.getElementById("comment-list")!;
+  const emptyEl = document.getElementById("comment-empty")!;
+  const formSlot = document.getElementById("comment-form-slot")!;
+  let currentUser: any = null;
+
+  function fmtDate(iso: string) {
+    const d = new Date(iso);
+    return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  }
+
+  async function loadComments() {
+    const { data, error } = await supabase
+      .from("comments")
+      .select("id,user_id,author_name,author_avatar,body,created_at")
+      .eq("page_path", pagePath)
+      .order("created_at", { ascending: true })
+      .limit(200);
+    listEl.innerHTML = "";
+    if (error) {
+      emptyEl.hidden = false;
+      emptyEl.textContent = "コメントを読み込めませんでした。";
+      return;
+    }
+    emptyEl.hidden = (data?.length ?? 0) !== 0;
+    for (const c of data ?? []) {
+      const li = document.createElement("li");
+      li.className = "comment";
+      const head = document.createElement("div");
+      head.className = "comment-head";
+      if (c.author_avatar) {
+        const img = document.createElement("img");
+        img.src = c.author_avatar;
+        img.alt = "";
+        img.width = 24;
+        img.height = 24;
+        img.referrerPolicy = "no-referrer";
+        head.appendChild(img);
+      }
+      const name = document.createElement("strong");
+      name.textContent = c.author_name || "匿名";
+      head.appendChild(name);
+      const time = document.createElement("time");
+      time.textContent = fmtDate(c.created_at);
+      head.appendChild(time);
+      if (currentUser && c.user_id === currentUser.id) {
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "comment-del";
+        del.textContent = "削除";
+        del.addEventListener("click", async () => {
+          if (!confirm("このコメントを削除しますか？")) return;
+          await supabase.from("comments").delete().eq("id", c.id);
+          void loadComments();
+        });
+        head.appendChild(del);
+      }
+      const body = document.createElement("p");
+      body.className = "comment-body";
+      body.textContent = c.body;
+      li.append(head, body);
+      listEl.appendChild(li);
+    }
+  }
+
+  function renderForm() {
+    formSlot.innerHTML = "";
+    if (!currentUser) {
+      const p = document.createElement("p");
+      p.className = "comments-note";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "auth-btn";
+      btn.textContent = "Googleでログインしてコメント";
+      btn.addEventListener("click", async () => {
+        await supabase.auth.signInWithOAuth({
+          provider: "google",
+          options: { redirectTo: location.origin + location.pathname },
+        });
+      });
+      p.appendChild(btn);
+      formSlot.appendChild(p);
+      return;
+    }
+    const ta = document.createElement("textarea");
+    ta.className = "comment-input";
+    ta.rows = 3;
+    ta.maxLength = 2000;
+    ta.placeholder = "コメントを書く（2000文字まで）";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "auth-btn";
+    btn.textContent = "投稿する";
+    btn.addEventListener("click", async () => {
+      const body = ta.value.trim();
+      if (!body) return;
+      btn.disabled = true;
+      const meta = currentUser.user_metadata ?? {};
+      const { error } = await supabase.from("comments").insert({
+        page_path: pagePath,
+        user_id: currentUser.id,
+        author_name: meta.full_name || meta.name || "匿名",
+        author_avatar: meta.avatar_url || meta.picture || "",
+        body,
+      });
+      btn.disabled = false;
+      if (error) {
+        alert("投稿に失敗しました: " + error.message);
+        return;
+      }
+      ta.value = "";
+      void loadComments();
+    });
+    formSlot.append(ta, btn);
+  }
+
+  supabase.auth.getSession().then(({ data }) => {
+    currentUser = data.session?.user ?? null;
+    renderForm();
+    void loadComments();
+  });
+  supabase.auth.onAuthStateChange((_e, session) => {
+    currentUser = session?.user ?? null;
+    renderForm();
+    void loadComments();
+  });
+</script>
+
 <style>
   .comments { margin-top: 2.5rem; border-top: 1px solid var(--border, #e5e7eb); padding-top: 1rem; }
   .comments-note { color: var(--muted, #6b7280); font-size: 0.9rem; }
+  .comments-empty { color: var(--muted, #6b7280); }
+  .comment-list { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 0.9rem; }
+  .comment { background: var(--surface, #fff); border: 1px solid var(--border, #e5e7eb); border-radius: 12px; padding: 0.7rem 0.9rem; }
+  .comment-head { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; }
+  .comment-head img { border-radius: 50%; }
+  .comment-head time { color: var(--muted, #6b7280); font-size: 0.8rem; }
+  .comment-del { margin-left: auto; background: none; border: none; color: #b91c1c; cursor: pointer; font-size: 0.8rem; }
+  .comment-body { margin: 0.45rem 0 0; white-space: pre-wrap; word-break: break-word; }
+  .comment-input { width: 100%; box-sizing: border-box; border: 1px solid var(--border, #e5e7eb); border-radius: 12px; padding: 0.7rem 0.9rem; font: inherit; margin-bottom: 0.5rem; background: var(--surface, #fff); color: inherit; }
 </style>

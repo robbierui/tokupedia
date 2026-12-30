@@ -9,6 +9,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
     "@tokupedia/core": "*",
     "astro": "^7.5.5",
     "marked": "^18.4.5"

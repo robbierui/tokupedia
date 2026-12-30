@@ -188,3 +188,13 @@ ul.tight li, ol.tight li { margin: 4px 0; }
 
 #search { --pagefind-ui-primary: var(--accent); --pagefind-ui-text: var(--text); --pagefind-ui-background: var(--surface); --pagefind-ui-border: var(--border); --pagefind-ui-font: inherit; }
 .comments { margin-top: 30px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 6px 20px 18px; box-shadow: var(--shadow); }
+
+/* ---- auth ---- */
+.auth-slot { display: inline-flex; align-items: center; }
+.auth-btn { background: var(--accent, #0f766e); color: #fff; border: none; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.auth-btn:hover { filter: brightness(1.08); }
+.auth-btn.ghost { background: transparent; color: var(--muted, #6b7280); border: 1px solid var(--border, #e5e7eb); padding: 5px 10px; font-size: 0.8rem; }
+.auth-user { display: inline-flex; align-items: center; gap: 7px; }
+.auth-user img { border-radius: 50%; }
+.auth-name { font-size: 0.88rem; font-weight: 600; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 640px) { .auth-name { display: none; } }
