@@ -101,7 +101,7 @@ h3 { font-size: 1rem; margin: 18px 0 8px; }
 .grade-tag.grade-B { background: var(--accent); }
 .grade-tag.grade-C { background: #94a3b8; }
 .card-body { min-width: 0; flex: 1; display: flex; flex-direction: column; }
-.card .value-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.card .value-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding-right: 38px; }
 .value { font-weight: 800; color: var(--value); font-size: 1.06rem; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .value small { font-weight: 600; color: var(--muted); font-size: 0.72rem; letter-spacing: 0; }
 .deadline-pill { margin-left: auto; flex: none; font-size: 0.74rem; font-weight: 700; color: var(--body); background: #f3f4f6; padding: 3px 9px; border-radius: 999px; font-variant-numeric: tabular-nums; }
