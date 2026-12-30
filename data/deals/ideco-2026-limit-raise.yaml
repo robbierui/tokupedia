@@ -1,0 +1,28 @@
+id: deal-ideco-2026-limit-raise
+type: deal
+title_ja: "iDeCo掛金上限引き上げ：会社員は月6.2万円まで全額所得控除"
+summary_ja: "2026年12月分の掛金から、会社員等のiDeCo拠出限度額が企業年金と合わせて月62,000円に引き上げられ、掛金は全額所得控除になる"
+category: money
+tags: ["iDeCo", "節税", "年金"]
+merchant: "厚生労働省（制度）"
+grade: S
+value_jpy_estimate: 50000
+start_at: "2026-12-01T00:00:00+09:00"
+region: "全国"
+eligibility:
+  - "国民年金・厚生年金の加入者等、iDeCo加入要件を満たす方"
+  - "勤務先の企業年金の有無・掛金額により上限が変わる"
+steps:
+  - "金融機関でiDeCo口座を開設する"
+  - "勤務先に事業主証明書等の手続きを依頼する（会社員の場合）"
+  - "月5,000円以上、上限の範囲で掛金を拠出し運用商品を選ぶ"
+risk_notes:
+  - "常青型の制度改正で期限未定。原則60歳まで引き出せない"
+  - "value_jpy_estimateは掛金に対する所得税・住民税の軽減額の試算であり、要確認・所得により大きく変わる"
+  - "受取時にも課税される場合がある（退職所得控除・公的年金等控除の対象）"
+source_urls:
+  - "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/nenkin/nenkin/kyoshutsu/2025kaisei.html"
+verified_at: "2026-12-30"
+verified_by: "tokupedia-team"
+status: active
+related_ids: []

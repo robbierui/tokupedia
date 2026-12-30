@@ -1,0 +1,29 @@
+id: deal-tokyo-app-11000-points
+type: deal
+title_ja: "東京アプリ生活応援事業：都民に東京ポイント11,000ポイント"
+summary_ja: "東京都に住民登録がある15歳以上の方が、東京アプリでマイナンバーカードによる本人確認をして申し込むと、東京ポイント11,000ポイントが付与される"
+category: government
+tags: ["東京都", "マイナンバーカード", "ポイント"]
+merchant: "東京都"
+grade: S
+value_jpy_estimate: 11000
+start_at: "2026-02-02T13:00:00+09:00"
+end_at: "2027-04-01T23:59:59+09:00"
+region: "東京都"
+eligibility:
+  - "東京都に住民登録がある15歳以上の方"
+  - "マイナンバーカードを持っている方"
+steps:
+  - "東京アプリとマイナアプリをダウンロードする"
+  - "マイナンバーカードで本人確認をする"
+  - "東京ポイントを申し込む（付与まで数日から1週間程度）"
+risk_notes:
+  - "申し込み期限は2027年4月1日まで。期限間際は混雑が予想される"
+  - "東京ポイントはau PAY残高・PayPayポイント・楽天キャッシュ等へ交換して使う"
+  - "15歳未満の子ども向けには別途11,000円支給の事業がある"
+source_urls:
+  - "https://tokyoapp.metro.tokyo.lg.jp/tokyoapp-seikatsu-support"
+verified_at: "2026-12-30"
+verified_by: "tokupedia-team"
+status: active
+related_ids: []

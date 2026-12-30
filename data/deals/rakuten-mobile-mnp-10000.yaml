@@ -1,0 +1,27 @@
+id: deal-rakuten-mobile-mnp-10000
+type: deal
+title_ja: "楽天モバイル初めての申し込み＆他社から乗り換えで10,000ポイント"
+summary_ja: "楽天モバイルに初めて申し込み、他社から電話番号そのまま乗り換え（MNP）すると楽天ポイント10,000ポイントがもらえる（新規申し込みは9,000ポイント）"
+category: telecom-infra
+tags: ["携帯電話", "MNP", "楽天ポイント"]
+merchant: "楽天モバイル"
+grade: S
+value_jpy_estimate: 10000
+region: "全国"
+eligibility:
+  - "楽天モバイルに初めて申し込む方"
+  - "他社からMNPで乗り換える方（10,000ポイントの場合）"
+steps:
+  - "公式ページからRakuten最強プラン等に申し込む"
+  - "申し込み翌月末までにプラン利用を開始する"
+  - "翌月末までにRakuten Linkを利用する等の条件を満たす"
+risk_notes:
+  - "常青型キャンペーンで終了日未定。ポイントは分割進呈で、期間限定ポイント"
+  - "一部ポイントは自身での受け取り手続きが必要"
+  - "楽天銀行会員向けの上乗せ等、併用条件は公式ページで要確認"
+source_urls:
+  - "https://network.mobile.rakuten.co.jp/campaign/mnp"
+verified_at: "2026-12-30"
+verified_by: "tokupedia-team"
+status: active
+related_ids: []

@@ -1,0 +1,26 @@
+id: deal-smart-ex-hayatoku-21
+type: deal
+title_ja: "スマートEX「EX早特21」：21日前までの予約で新幹線が割引価格に"
+summary_ja: "乗車日21日前の23:30までの予約で、東海道・山陽・九州新幹線の普通車指定席が割引価格になる（例：東京〜新大阪12,980円）"
+category: travel-leisure
+tags: ["新幹線", "早割", "スマートEX"]
+merchant: "JR東海（スマートEX）"
+grade: B
+value_jpy_estimate: 1700
+region: "全国"
+eligibility:
+  - "スマートEX会員（年会費無料）で、21日前までに予約できる方"
+steps:
+  - "スマートEXに会員登録する"
+  - "乗車日21日前の23:30までにEX早特21で予約する"
+  - "交通系ICカード等でチケットレス乗車する"
+risk_notes:
+  - "常青型の商品で期限未定。列車・区間ごとに発売数に限りがあり、設定区間・価格は改定される場合がある"
+  - "value_jpy_estimateは東京〜新大阪の通常価格との差額の概算であり要確認"
+  - "変更・払戻しには条件がある"
+source_urls:
+  - "https://smart-ex.jp/product/hayatoku21"
+verified_at: "2026-12-30"
+verified_by: "tokupedia-team"
+status: active
+related_ids: []

@@ -1,0 +1,26 @@
+id: deal-unext-31days-free
+type: deal
+title_ja: "U-NEXT31日間無料トライアル＋500円分ポイント"
+summary_ja: "新規登録で月額プラン（2,189円税込）が31日間無料になり、レンタル作品等に使える500円分のU-NEXTポイントももらえる"
+category: subscription
+tags: ["動画配信", "無料トライアル"]
+merchant: "U-NEXT"
+grade: B
+value_jpy_estimate: 2689
+region: "全国"
+eligibility:
+  - "U-NEXTの月額プランに新規登録する方"
+steps:
+  - "公式ページから無料トライアルに申し込む"
+  - "31日間、見放題作品・雑誌等を利用する"
+  - "継続しない場合は無料期間中に解約する"
+risk_notes:
+  - "常青型の新規向け特典で期限未定。無料期間終了後は自動で月額料金が発生する"
+  - "無料トライアル特典のポイント有効期限は30日間"
+  - "一部レンタル・購入作品は別途課金"
+source_urls:
+  - "https://video.unext.jp/lp/welcome"
+verified_at: "2026-12-30"
+verified_by: "tokupedia-team"
+status: active
+related_ids: []

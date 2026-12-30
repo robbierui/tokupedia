@@ -1,0 +1,25 @@
+id: deal-child-allowance-expanded
+type: deal
+title_ja: "児童手当拡充：高校生年代まで、第3子以降は月30,000円"
+summary_ja: "所得制限が撤廃され、3歳未満は月15,000円、3歳以上高校生年代までは月10,000円、第3子以降は年齢にかかわらず月30,000円が支給される"
+category: parenting-education
+tags: ["児童手当", "子育て支援"]
+merchant: "こども家庭庁（制度）"
+grade: S
+value_jpy_estimate: 180000
+region: "全国"
+eligibility:
+  - "高校生年代までの子どもを養育する保護者（所得制限なし）"
+steps:
+  - "居住する市区町村に児童手当の認定請求をする"
+  - "出生・転入等の際は速やかに申請する"
+risk_notes:
+  - "常青型の制度で期限未定。申請が遅れると遡って支給されない場合がある"
+  - "value_jpy_estimateは子ども1人・月15,000円×12ヶ月の試算であり、年齢・人数により異なる"
+  - "第3子以降の数え方には兄姉の年齢等の条件がある"
+source_urls:
+  - "https://cfa.go.jp/policies/kokoseido/jidouteate/mottoouen"
+verified_at: "2026-12-30"
+verified_by: "tokupedia-team"
+status: active
+related_ids: []

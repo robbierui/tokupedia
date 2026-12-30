@@ -1,0 +1,29 @@
+id: deal-linemo-mnp-20000-2027-01
+type: deal
+title_ja: "LINEMO乗り換えで最大20,000円相当PayPayポイント＋事務手数料無料"
+summary_ja: "2027年1月11日まで、他社からLINEMOベストプランVへ乗り換えるとPayPayポイント20,000円相当（ベストプランは14,000円相当）と契約事務手数料3,850円無料"
+category: telecom-infra
+tags: ["携帯電話", "MNP", "PayPayポイント"]
+merchant: "LINEMO（ソフトバンク）"
+grade: S
+value_jpy_estimate: 20000
+start_at: "2026-12-25T00:00:00+09:00"
+end_at: "2027-01-11T23:59:59+09:00"
+region: "全国"
+eligibility:
+  - "他社から乗り換え、または新しい電話番号で契約する方"
+  - "ソフトバンク・ワイモバイル・LINEモバイルからの乗り換えはポイント特典の対象外"
+steps:
+  - "公式ページからLINEMOベストプラン／ベストプランVに申し込む"
+  - "キャンペーン対象期間内に開通（利用開始）する"
+  - "特典付与時期にメールで届くPayPayポイントコードを受け取る"
+risk_notes:
+  - "期間限定（2026年12月25日〜2027年1月11日）。週替わりキャンペーンのため次週以降は内容が変わる可能性が高い"
+  - "PayPayポイントは出金・譲渡不可。付与は開通月の7カ月後の上旬予定と長期"
+  - "オンライン専用プランで、時間帯により速度制御の場合がある"
+source_urls:
+  - "https://linemo.jp/campaign/syukakusai/202612/1225"
+verified_at: "2026-12-30"
+verified_by: "tokupedia-team"
+status: active
+related_ids: []

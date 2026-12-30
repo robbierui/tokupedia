@@ -1,0 +1,28 @@
+id: deal-smbc-card-nl-smart-touch
+type: deal
+title_ja: "三井住友カード（NL）新規入会＆スマホタッチ決済1回で5,000円分"
+summary_ja: "三井住友カード（NL）に新規入会し、入会月の1ヵ月後末までにスマホのタッチ決済を1回以上利用するとVポイントPayギフト5,000円分がもらえる（ゴールド（NL）は7,000円分）"
+category: points
+tags: ["クレジットカード", "Vポイント", "新規入会"]
+merchant: "三井住友カード"
+grade: A
+value_jpy_estimate: 5000
+start_at: "2026-01-07T00:00:00+09:00"
+region: "全国"
+eligibility:
+  - "対象カードに新規入会する本会員"
+  - "スマホのVisaのタッチ決済またはMastercardタッチ決済が利用できる方"
+steps:
+  - "公式ページから三井住友カード（NL）等に申し込む"
+  - "カードをApple Pay／Google Pay等に設定する"
+  - "入会月の1ヵ月後末までにスマホのタッチ決済を1回以上利用する"
+risk_notes:
+  - "常青型（スマートタッチプラン、2026年1月7日開始・終了日未定）。2027年2月中に特典付与条件の変更が公式に予告されているため要確認"
+  - "特典はVポイントPayギフトで、VポイントPayアプリへのチャージが必要"
+  - "対象カードを複数発行しても特典付与は1回限り"
+source_urls:
+  - "https://www.smbc-card.com/nyukai/campaign/cardinfo3010537.jsp"
+verified_at: "2026-12-30"
+verified_by: "tokupedia-team"
+status: active
+related_ids: []

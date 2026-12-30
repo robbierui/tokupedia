@@ -1,0 +1,27 @@
+id: deal-ahamo-mnp-20000
+type: deal
+title_ja: "ahamoへ他社から乗り換えでdポイント合計20,000ポイント"
+summary_ja: "要エントリー。ahamoへ他社から乗り換えると、dポイント（期間・用途限定）4,000円分を5ヶ月間毎月、合計20,000ポイントが進呈される"
+category: telecom-infra
+tags: ["携帯電話", "MNP", "dポイント"]
+merchant: "ahamo（NTTドコモ）"
+grade: S
+value_jpy_estimate: 20000
+region: "全国"
+eligibility:
+  - "他社からahamoへ乗り換える方"
+  - "dアカウントを持ち、エントリーできる方"
+steps:
+  - "公式ページでキャンペーンにエントリーする（dアカウントが必要）"
+  - "エントリー翌月末までにahamoの利用を開始する"
+  - "条件達成後、毎月4,000ポイントずつ5ヶ月間進呈される"
+risk_notes:
+  - "常青型キャンペーンで終了日未定。進呈ポイント数・変更日程は今後改定される場合があると公式に記載"
+  - "dポイント（期間・用途限定）は進呈日から94日間有効で、用途も限定される"
+  - "他の重複不可キャンペーンと併用できない場合がある"
+source_urls:
+  - "https://ahamo.com/special/lp/dpointcp/001.html"
+verified_at: "2026-12-30"
+verified_by: "tokupedia-team"
+status: active
+related_ids: []

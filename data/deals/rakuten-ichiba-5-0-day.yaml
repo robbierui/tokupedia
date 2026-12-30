@@ -1,0 +1,25 @@
+id: deal-rakuten-ichiba-5-0-day
+type: deal
+title_ja: "楽天市場5と0のつく日：エントリー＆楽天カード利用でポイント4倍"
+summary_ja: "毎月5・10・15・20・25・30日は、エントリーのうえ楽天カードで買い物すると楽天市場でのポイントが4倍になる"
+category: shopping-food
+tags: ["ネットショッピング", "楽天ポイント", "楽天カード"]
+merchant: "楽天市場"
+grade: B
+value_jpy_estimate: 1000
+region: "全国"
+eligibility:
+  - "楽天カード会員で、開催日ごとにエントリーする方"
+steps:
+  - "5と0のつく日に公式ページでエントリーする"
+  - "同日に楽天市場で楽天カード決済で買い物する"
+risk_notes:
+  - "常青型の毎月開催で期限未定。倍率・進呈上限・条件は回ごとに変わる場合があるため当日公式ページで要確認"
+  - "特典は期間限定ポイントを含む"
+  - "エントリー前の同日の買い物も対象になる場合がある"
+source_urls:
+  - "https://event.rakuten.co.jp/card/pointday"
+verified_at: "2026-12-30"
+verified_by: "tokupedia-team"
+status: active
+related_ids: []

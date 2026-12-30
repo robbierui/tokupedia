@@ -1,0 +1,27 @@
+id: deal-nisa-tax-free-investment
+type: deal
+title_ja: "新NISA：年間360万円まで非課税で投資できる"
+summary_ja: "つみたて投資枠120万円＋成長投資枠240万円の合計年間360万円、非課税保有限度額1,800万円まで、運用益が非課税になる制度"
+category: money
+tags: ["NISA", "資産形成", "非課税"]
+merchant: "金融庁（制度）"
+grade: S
+value_jpy_estimate: 20000
+region: "全国"
+eligibility:
+  - "日本国内在住の18歳以上の方（2027年1月からは0〜17歳向けの枠も新設予定）"
+  - "証券会社・銀行等でNISA口座を開設できる方"
+steps:
+  - "証券会社等でNISA口座を開設する（マイナンバー等の本人確認が必要）"
+  - "つみたて投資枠・成長投資枠で投資信託や上場株式等を購入する"
+  - "売却益・配当等が非課税で受け取れる"
+risk_notes:
+  - "常青型の制度で期限未定。投資には元本割れのリスクがあり、非課税の恩恵は運用益が出た場合のみ"
+  - "value_jpy_estimateは運用益に対する税負担（約20%）の軽減額の試算であり、要確認・個人差が大きい"
+  - "NISA口座は1人1口座のみ"
+source_urls:
+  - "https://fsa.go.jp/policy/nisa2/know"
+verified_at: "2026-12-30"
+verified_by: "tokupedia-team"
+status: active
+related_ids: []
