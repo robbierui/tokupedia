@@ -26,6 +26,10 @@ const { title, url } = Astro.props;
     <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.7-1.6h1.5V4.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.7H7.8V14h2.7v8h3z"/></svg>
     <span>Facebook</span>
   </a>
+  <a class="share-btn hatena" data-share-hatena target="_blank" rel="noopener" aria-label="はてなブックマークでシェア">
+    <span class="hatena-b">B!</span>
+    <span>はてブ</span>
+  </a>
   <button class="share-btn copy" type="button" data-share-copy aria-label="リンクをコピー">
     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7-7.1L11.4 5.6"/><path d="M14 10a5 5 0 0 0-7.1 0L4.1 12.8a5 5 0 0 0 7 7.1l1.5-1.5"/></svg>
     <span data-copy-label>コピー</span>
@@ -53,6 +57,8 @@ const { title, url } = Astro.props;
       if (th) th.href = "https://www.threads.net/intent/post?text=" + enc(text + "\n" + url);
       var fb = root.querySelector("[data-share-fb]");
       if (fb) fb.href = "https://www.facebook.com/sharer/sharer.php?u=" + enc(url);
+      var hb = root.querySelector("[data-share-hatena]");
+      if (hb) hb.href = "https://b.hatena.ne.jp/entry/panel/?url=" + enc(url);
       var copy = root.querySelector("[data-share-copy]");
       if (copy) {
         copy.addEventListener("click", function () {
@@ -94,4 +100,6 @@ const { title, url } = Astro.props;
   .share-btn.line { background: #06c755; color: #fff; border-color: #06c755; }
   .share-btn.threads { background: #101010; color: #fff; border-color: #101010; }
   .share-btn.fb { background: #1877f2; color: #fff; border-color: #1877f2; }
+  .share-btn.hatena { background: #00a4de; color: #fff; border-color: #00a4de; }
+  .hatena-b { font-weight: 800; font-style: italic; }
 </style>
