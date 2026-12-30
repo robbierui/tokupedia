@@ -1,3 +1,4 @@
+schema_version: 1
 id: deal-rakuten-card-new-member
 type: deal
 title_ja: "楽天カード新規入会＆3回利用で5,000ポイント"
@@ -6,23 +7,35 @@ category: points
 tags: ["クレジットカード", "楽天ポイント", "新規入会"]
 merchant: "楽天カード"
 grade: A
-value_jpy_estimate: 5000
+value_min_jpy: 5000
+value_max_jpy: 5000
+required_spend_jpy: null
+certainty: certain
+deadlines: []
 region: "全国"
 eligibility:
-  - "楽天カードに初めて申し込む方"
-  - "日本国内在住で口座振替設定ができる方"
+- "楽天カードに初めて申し込む方"
+- "日本国内在住で口座振替設定ができる方"
+eligibility_structured:
+  region_codes: [JP]
+  new_customer_only: true
+  requires: []
+  household: null
 steps:
-  - "公式ページから楽天カードに申し込む"
-  - "カード到着後、楽天e-NAVIに初回登録する（入会特典2,000ポイント）"
-  - "申し込み翌月末までにカードショッピングを3回以上利用し、口座振替設定を完了する（利用特典3,000ポイント）"
+- "公式ページから楽天カードに申し込む"
+- "カード到着後、楽天e-NAVIに初回登録する（入会特典2,000ポイント）"
+- "申し込み翌月末までにカードショッピングを3回以上利用し、口座振替設定を完了する（利用特典3,000ポイント）"
 risk_notes:
-  - "常青型の常時開催キャンペーンで期限未定。2027年2月8日10時から条件が「新規入会＆1回利用で5,000ポイント」に変更予定と公式に告知されている"
-  - "利用特典3,000ポイントは期間限定ポイント"
-  - "過去に楽天カードを申し込んだことがある方は対象外の場合がある"
+- "常青型の常時開催キャンペーンで期限未定。2027年2月8日10時から条件が「新規入会＆1回利用で5,000ポイント」に変更予定と公式に告知されている"
+- "利用特典3,000ポイントは期間限定ポイント"
+- "過去に楽天カードを申し込んだことがある方は対象外の場合がある"
 source_urls:
-  - "https://rakuten-card.co.jp/campaign/rakuten_card/rakuten"
-  - "https://rakuten-card.co.jp/card/rakuten-card"
+- "https://rakuten-card.co.jp/campaign/rakuten_card/rakuten"
+- "https://rakuten-card.co.jp/card/rakuten-card"
+verification_status: verified
 verified_at: "2026-12-30"
-verified_by: "tokupedia-team"
+verified_by: tokupedia-team
+created_at: "2026-12-30T00:00:00+09:00"
+updated_at: "2026-12-30T00:00:00+09:00"
 status: active
 related_ids: []

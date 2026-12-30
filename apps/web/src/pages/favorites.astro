@@ -1,0 +1,62 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="お気に入り" description="星マークを付けたお得情報と攻略ガイドの一覧。" current="favorites" noIndex>
+  <h1>お気に入り</h1>
+  <p class="lead">星マークを付けた情報の一覧です。この端末のブラウザ内にだけ保存されます。</p>
+  <ul class="card-list" id="fav-list"></ul>
+  <p class="empty-note" id="fav-empty" hidden>
+    まだお気に入りはありません。<a href="/deals/">お得情報</a>や<a href="/guides/">攻略ガイド</a>の星マークから追加できます。
+  </p>
+
+  <script is:inline>
+    (function () {
+      var KEY = "tokupedia:favorites:v1";
+      var listEl = document.getElementById("fav-list");
+      var emptyEl = document.getElementById("fav-empty");
+      function load() {
+        try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+        catch (e) { return []; }
+      }
+      function render() {
+        var favs = load();
+        listEl.innerHTML = "";
+        emptyEl.hidden = favs.length !== 0;
+        favs.forEach(function (fav) {
+          var li = document.createElement("li");
+          var article = document.createElement("article");
+          article.className = "card";
+          var meta = document.createElement("div");
+          meta.className = "meta";
+          var badge = document.createElement("span");
+          badge.className = "badge plain";
+          badge.textContent = fav.type === "guide" ? "攻略ガイド" : "お得情報";
+          meta.appendChild(badge);
+          var h3 = document.createElement("h3");
+          var a = document.createElement("a");
+          a.href = fav.url;
+          a.textContent = fav.title;
+          h3.appendChild(a);
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "fav-btn";
+          btn.setAttribute("data-fav-id", fav.id);
+          btn.setAttribute("data-fav-type", fav.type || "");
+          btn.setAttribute("data-fav-title", fav.title);
+          btn.setAttribute("data-fav-url", fav.url);
+          btn.setAttribute("aria-pressed", "true");
+          btn.setAttribute("aria-label", "お気に入りから外す");
+          btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"></path></svg>';
+          article.appendChild(meta);
+          article.appendChild(h3);
+          article.appendChild(btn);
+          li.appendChild(article);
+          listEl.appendChild(li);
+        });
+      }
+      document.addEventListener("tokupedia:favorites-changed", render);
+      render();
+    })();
+  </script>
+</Base>

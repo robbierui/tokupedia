@@ -4,8 +4,14 @@
   "version": "0.1.0",
   "description": "トクペディア — 日本在住者向けお得情報 + くらしの攻略",
   "license": "MIT",
-  "workspaces": ["packages/*", "apps/*"],
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
+    "dev": "npm run dev -w @tokupedia/web",
+    "build": "npm run build -w @tokupedia/web",
+    "preview": "npm run preview -w @tokupedia/web",
     "validate": "python3 tools/validate.py"
   }
 }

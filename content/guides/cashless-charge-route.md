@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: guide-cashless-charge-route
 type: guide
 title_ja: "キャッシュレスチャージ路線図"
@@ -6,16 +7,18 @@ summary_ja: "クレジットカードから電子マネー・QR決済へのチ�
 category: points
 tags: ["チャージ", "電子マネー", "QR決済", "還元率"]
 source_urls:
-  - "https://pay.rakuten.co.jp/"
-  - "https://paypay.ne.jp/"
-  - "https://service.smt.docomo.ne.jp/keitai_payment/"
-  - "https://aupay.wallet.auone.jp/"
-  - "https://www.jreast.co.jp/suica/"
-  - "https://www.waon.net/"
-  - "https://www.nanaco-net.jp/"
+- "https://pay.rakuten.co.jp/"
+- "https://paypay.ne.jp/"
+- "https://service.smt.docomo.ne.jp/keitai_payment/"
+- "https://aupay.wallet.auone.jp/"
+- "https://www.jreast.co.jp/suica/"
+- "https://www.waon.net/"
+- "https://www.nanaco-net.jp/"
+verification_status: verified
 verified_at: "2026-12-30"
-verified_by: "tokupedia-team"
-updated_at: "2026-12-30"
+verified_by: tokupedia-team
+created_at: "2026-12-30T00:00:00+09:00"
+updated_at: "2026-12-30T00:00:00+09:00"
 status: published
 ---
 # キャッシュレスチャージ路線図

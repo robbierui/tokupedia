@@ -1,3 +1,4 @@
+schema_version: 1
 id: deal-rakuten-ichiba-5-0-day
 type: deal
 title_ja: "楽天市場5と0のつく日：エントリー＆楽天カード利用でポイント4倍"
@@ -6,20 +7,32 @@ category: shopping-food
 tags: ["ネットショッピング", "楽天ポイント", "楽天カード"]
 merchant: "楽天市場"
 grade: B
-value_jpy_estimate: 1000
+value_min_jpy: null
+value_max_jpy: 1000
+required_spend_jpy: null
+certainty: estimated
+deadlines: []
 region: "全国"
 eligibility:
-  - "楽天カード会員で、開催日ごとにエントリーする方"
+- "楽天カード会員で、開催日ごとにエントリーする方"
+eligibility_structured:
+  region_codes: [JP]
+  new_customer_only: false
+  requires: ["card:rakuten-card"]
+  household: null
 steps:
-  - "5と0のつく日に公式ページでエントリーする"
-  - "同日に楽天市場で楽天カード決済で買い物する"
+- "5と0のつく日に公式ページでエントリーする"
+- "同日に楽天市場で楽天カード決済で買い物する"
 risk_notes:
-  - "常青型の毎月開催で期限未定。倍率・進呈上限・条件は回ごとに変わる場合があるため当日公式ページで要確認"
-  - "特典は期間限定ポイントを含む"
-  - "エントリー前の同日の買い物も対象になる場合がある"
+- "常青型の毎月開催で期限未定。倍率・進呈上限・条件は回ごとに変わる場合があるため当日公式ページで要確認"
+- "特典は期間限定ポイントを含む"
+- "エントリー前の同日の買い物も対象になる場合がある"
 source_urls:
-  - "https://event.rakuten.co.jp/card/pointday"
+- "https://event.rakuten.co.jp/card/pointday"
+verification_status: verified
 verified_at: "2026-12-30"
-verified_by: "tokupedia-team"
+verified_by: tokupedia-team
+created_at: "2026-12-30T00:00:00+09:00"
+updated_at: "2026-12-30T00:00:00+09:00"
 status: active
 related_ids: []

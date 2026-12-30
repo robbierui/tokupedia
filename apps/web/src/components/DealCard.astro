@@ -1,0 +1,48 @@
+---
+import {
+  CERTAINTY_LABEL,
+  STATUS_LABEL,
+  categoryLabel,
+  daysUntil,
+  dealUrl,
+  effectiveStatus,
+  fmtDate,
+  valueRangeLabel,
+  type Deal,
+} from "../lib/data";
+import FavButton from "./FavButton.astro";
+
+interface Props { deal: Deal }
+const { deal } = Astro.props;
+const status = effectiveStatus(deal);
+const ended = status === "expired" || status === "archived";
+const days = daysUntil(deal.end_at);
+const url = dealUrl(deal);
+---
+
+<li>
+  <article class:list={["card", { "is-ended": ended }]} data-category={deal.category} data-status={status}>
+    <div class="meta">
+      {deal.grade && <span class:list={["badge", "grade", `grade-${deal.grade}`]}>{deal.grade}</span>}
+      <span class="badge plain">{categoryLabel(deal.category)}</span>
+      <span>{deal.merchant}</span>
+      {ended && <span class="badge ended">{STATUS_LABEL[status]}</span>}
+      {status === "needs_review" && <span class="badge review">{STATUS_LABEL[status]}</span>}
+    </div>
+    <h3><a href={url}>{deal.title_ja}</a></h3>
+    <p class="summary">{deal.summary_ja}</p>
+    <div class="foot">
+      <span class="value">
+        {valueRangeLabel(deal)}
+        <small>（{CERTAINTY_LABEL[deal.certainty] ?? deal.certainty}）</small>
+      </span>
+      <span>{deal.region}</span>
+      {deal.end_at && (
+        <span class:list={[{ "deadline-soon": !ended && days !== null && days <= 14 }]}>
+          {ended ? `${fmtDate(deal.end_at)} 終了` : `${fmtDate(deal.end_at)}まで${days !== null && days >= 0 ? `（あと${days}日）` : ""}`}
+        </span>
+      )}
+    </div>
+    <FavButton id={deal.id} type="deal" title={deal.title_ja} url={url} />
+  </article>
+</li>

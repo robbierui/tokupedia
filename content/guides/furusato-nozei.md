@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: guide-furusato-nozei
 type: guide
 title_ja: "ふるさと納税完全ガイド"
@@ -6,14 +7,16 @@ summary_ja: "控除上限の目安、ワンストップ特例と確定申告の�
 category: shopping-food
 tags: ["ふるさと納税", "控除", "ワンストップ特例", "確定申告"]
 source_urls:
-  - "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/about/"
-  - "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1155.htm"
-  - "https://event.rakuten.co.jp/furusato/"
-  - "https://www.satofull.jp/"
-  - "https://furunavi.jp/"
+- "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/about/"
+- "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1155.htm"
+- "https://event.rakuten.co.jp/furusato/"
+- "https://www.satofull.jp/"
+- "https://furunavi.jp/"
+verification_status: verified
 verified_at: "2026-12-30"
-verified_by: "tokupedia-team"
-updated_at: "2026-12-30"
+verified_by: tokupedia-team
+created_at: "2026-12-30T00:00:00+09:00"
+updated_at: "2026-12-30T00:00:00+09:00"
 status: published
 ---
 # ふるさと納税完全ガイド

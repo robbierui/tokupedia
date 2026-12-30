@@ -1,27 +1,40 @@
+schema_version: 1
 id: deal-spotify-premium-3months-free
 type: deal
 title_ja: "Spotify Premium Standardを3ヶ月間0円で体験"
 summary_ja: "Premiumを初めて利用する方は、Premium Standard（月額1,080円）を3ヶ月間0円で体験できる"
 category: subscription
 tags: ["音楽配信", "無料トライアル"]
-merchant: "Spotify"
+merchant: Spotify
 grade: B
-value_jpy_estimate: 3240
+value_min_jpy: 3240
+value_max_jpy: 3240
+required_spend_jpy: 0
+certainty: certain
+deadlines: []
 region: "全国"
 eligibility:
-  - "Spotify Premiumを初めて利用する方"
-  - "支払い方法の登録が必要"
+- "Spotify Premiumを初めて利用する方"
+- "支払い方法の登録が必要"
+eligibility_structured:
+  region_codes: [JP]
+  new_customer_only: true
+  requires: []
+  household: null
 steps:
-  - "公式ページからPremium Standardの無料体験に申し込む"
-  - "3ヶ月間、広告なし・オフライン再生等を利用する"
-  - "継続しない場合は無料期間終了前にキャンセルする"
+- "公式ページからPremium Standardの無料体験に申し込む"
+- "3ヶ月間、広告なし・オフライン再生等を利用する"
+- "継続しない場合は無料期間終了前にキャンセルする"
 risk_notes:
-  - "無料体験の実施期限は公式ページで要確認（時期により1ヶ月等に変わる場合がある）"
-  - "無料期間終了後は月額1,080円で自動更新される"
-  - "過去にPremiumを利用したことがある方は対象外の場合がある"
+- "無料体験の実施期限は公式ページで要確認（時期により1ヶ月等に変わる場合がある）"
+- "無料期間終了後は月額1,080円で自動更新される"
+- "過去にPremiumを利用したことがある方は対象外の場合がある"
 source_urls:
-  - "https://spotify.com/jp/premium"
+- "https://spotify.com/jp/premium"
+verification_status: verified
 verified_at: "2026-12-30"
-verified_by: "tokupedia-team"
+verified_by: tokupedia-team
+created_at: "2026-12-30T00:00:00+09:00"
+updated_at: "2026-12-30T00:00:00+09:00"
 status: active
 related_ids: []

@@ -1,3 +1,4 @@
+schema_version: 1
 id: deal-smart-ex-hayatoku-21
 type: deal
 title_ja: "スマートEX「EX早特21」：21日前までの予約で新幹線が割引価格に"
@@ -6,21 +7,33 @@ category: travel-leisure
 tags: ["新幹線", "早割", "スマートEX"]
 merchant: "JR東海（スマートEX）"
 grade: B
-value_jpy_estimate: 1700
+value_min_jpy: null
+value_max_jpy: 1700
+required_spend_jpy: null
+certainty: estimated
+deadlines: []
 region: "全国"
 eligibility:
-  - "スマートEX会員（年会費無料）で、21日前までに予約できる方"
+- "スマートEX会員（年会費無料）で、21日前までに予約できる方"
+eligibility_structured:
+  region_codes: [JP]
+  new_customer_only: false
+  requires: ["membership:smart-ex"]
+  household: null
 steps:
-  - "スマートEXに会員登録する"
-  - "乗車日21日前の23:30までにEX早特21で予約する"
-  - "交通系ICカード等でチケットレス乗車する"
+- "スマートEXに会員登録する"
+- "乗車日21日前の23:30までにEX早特21で予約する"
+- "交通系ICカード等でチケットレス乗車する"
 risk_notes:
-  - "常青型の商品で期限未定。列車・区間ごとに発売数に限りがあり、設定区間・価格は改定される場合がある"
-  - "value_jpy_estimateは東京〜新大阪の通常価格との差額の概算であり要確認"
-  - "変更・払戻しには条件がある"
+- "常青型の商品で期限未定。列車・区間ごとに発売数に限りがあり、設定区間・価格は改定される場合がある"
+- "金額は東京〜新大阪の通常価格との差額の概算であり要確認"
+- "変更・払戻しには条件がある"
 source_urls:
-  - "https://smart-ex.jp/product/hayatoku21"
+- "https://smart-ex.jp/product/hayatoku21"
+verification_status: verified
 verified_at: "2026-12-30"
-verified_by: "tokupedia-team"
+verified_by: tokupedia-team
+created_at: "2026-12-30T00:00:00+09:00"
+updated_at: "2026-12-30T00:00:00+09:00"
 status: active
 related_ids: []

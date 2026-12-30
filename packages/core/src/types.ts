@@ -1,10 +1,42 @@
 import type { CategoryId } from "./categories";
 
+export const SCHEMA_VERSION = 1;
+
 export type ContentType = "deal" | "guide" | "calendar" | "reference";
 export type Grade = "S" | "A" | "B" | "C";
-export type DealStatus = "active" | "expired" | "archived";
+/** Manual lifecycle flag stored in data. `expired` is derived from end_at, never stored. */
+export type DealManualStatus = "active" | "archived" | "needs_review";
+export type DealStatus = DealManualStatus | "expired";
+export type GuideStatus = "draft" | "published" | "archived" | "needs_review";
+export type VerificationStatus = "pending" | "verified" | "rejected";
+export type DeadlineKind = "entry" | "purchase" | "use" | "grant" | "other";
+export type ValueCertainty = "certain" | "estimated" | "lottery";
+
+export interface Deadline {
+  kind: DeadlineKind;
+  /** ISO 8601 datetime with +09:00 offset */
+  at: string;
+  label_ja?: string;
+}
+
+/** Machine-judgeable eligibility, for AI assistants matching an owner's profile. */
+export interface EligibilityStructured {
+  /** ISO 3166-2:JP codes, e.g. ["JP"] nationwide, ["JP-13"] Tokyo. Empty = unknown. */
+  region_codes: string[];
+  /** true = new customers only, false = existing customers OK, null = unknown */
+  new_customer_only: boolean | null;
+  /** e.g. "card:rakuten-card", "carrier:mnp", "account:rakuten-bank", "mynumber-card" */
+  requires: string[];
+  household?: {
+    has_child?: boolean;
+    has_pet?: boolean;
+    has_car?: boolean;
+    homeowner?: boolean;
+  } | null;
+}
 
 export interface BaseContent {
+  schema_version: number;
   id: string;
   type: ContentType;
   title_ja: string;
@@ -12,8 +44,12 @@ export interface BaseContent {
   category: CategoryId;
   tags: string[];
   source_urls: string[];
-  verified_at: string; // ISO date (JST)
-  verified_by: string;
+  verification_status: VerificationStatus;
+  /** ISO date (JST). Optional while verification_status is pending. */
+  verified_at?: string;
+  verified_by?: string;
+  created_at: string; // ISO datetime with +09:00
+  updated_at: string; // ISO datetime with +09:00
   risk_notes?: string[];
   related_ids?: string[];
 }
@@ -21,17 +57,36 @@ export interface BaseContent {
 export interface Deal extends BaseContent {
   type: "deal";
   merchant: string;
-  grade: Grade;
-  value_jpy_estimate?: number;
+  /** Optional: community submissions may be ungraded until verified. */
+  grade?: Grade;
+  /** JPY value range; null = not calculable (never fabricate). */
+  value_min_jpy: number | null;
+  value_max_jpy: number | null;
+  required_spend_jpy: number | null;
+  certainty: ValueCertainty;
   start_at?: string; // ISO datetime with +09:00
   end_at?: string;
-  region: string; // 全国 / 都道府県 / 市区町村
-  eligibility: string[]; // 新規限定・在住・カード必須・自動更新 など
+  deadlines: Deadline[];
+  region: string; // 全国 / 都道府県 / 市区町村 (display text)
+  eligibility: string[]; // human-readable conditions
+  eligibility_structured: EligibilityStructured;
   steps: string[];
-  status: DealStatus;
+  /** Stored manual flag; use dealStatus() for the effective status. */
+  status: DealManualStatus;
 }
 
 export interface Guide extends BaseContent {
   type: "guide";
-  updated_at: string;
+  status: GuideStatus;
+}
+
+/** Effective status: archived/needs_review are manual; expired derives from end_at. */
+export function dealStatus(deal: Deal, now: Date = new Date()): DealStatus {
+  if (deal.status === "archived" || deal.status === "needs_review") return deal.status;
+  if (deal.end_at && new Date(deal.end_at).getTime() < now.getTime()) return "expired";
+  return "active";
+}
+
+export function isUpcoming(deal: Deal, now: Date = new Date()): boolean {
+  return !!deal.start_at && new Date(deal.start_at).getTime() > now.getTime();
 }

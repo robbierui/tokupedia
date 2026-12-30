@@ -1,0 +1,297 @@
+/**
+ * Web-side data access. All content comes through @tokupedia/core loaders;
+ * this module only normalizes optional/missing fields (data migration may
+ * lag behind the schema) and provides display helpers.
+ */
+import {
+  CATEGORIES,
+  dealStatus,
+  loadDeals,
+  loadGuides,
+  slugOf,
+  sortDeals,
+  type CategoryId,
+  type Deal,
+  type DealStatus,
+  type Guide,
+} from "@tokupedia/core";
+
+export const SITE_URL = "https://tokupedia.pages.dev";
+export { CATEGORIES, slugOf };
+export type { CategoryId, Deal, DealStatus, Guide };
+
+type Raw = Record<string, any>;
+
+/** Fill schema defaults so pre-migration YAML renders the same as migrated data. */
+function normalizeDeal(raw: Raw): Deal {
+  const legacyValue =
+    typeof raw.value_jpy_estimate === "number" ? raw.value_jpy_estimate : null;
+  const status = ["active", "archived", "needs_review"].includes(raw.status)
+    ? raw.status
+    : "active"; // legacy "expired" (if any) is derived from end_at instead
+  return {
+    ...raw,
+    schema_version: raw.schema_version ?? 1,
+    tags: raw.tags ?? [],
+    source_urls: raw.source_urls ?? [],
+    risk_notes: raw.risk_notes ?? [],
+    related_ids: raw.related_ids ?? [],
+    verification_status:
+      raw.verification_status ?? (raw.verified_at ? "verified" : "pending"),
+    created_at: raw.created_at ?? raw.updated_at ?? raw.verified_at ?? "",
+    updated_at: raw.updated_at ?? raw.verified_at ?? raw.created_at ?? "",
+    value_min_jpy: raw.value_min_jpy ?? legacyValue,
+    value_max_jpy: raw.value_max_jpy ?? legacyValue,
+    required_spend_jpy: raw.required_spend_jpy ?? null,
+    certainty: raw.certainty ?? "estimated",
+    deadlines: raw.deadlines ?? [],
+    eligibility: raw.eligibility ?? [],
+    eligibility_structured: raw.eligibility_structured ?? {
+      region_codes: [],
+      new_customer_only: null,
+      requires: [],
+      household: null,
+    },
+    steps: raw.steps ?? [],
+    status,
+  } as Deal;
+}
+
+function normalizeGuide(raw: Raw): Guide {
+  return {
+    ...raw,
+    schema_version: raw.schema_version ?? 1,
+    tags: raw.tags ?? [],
+    source_urls: raw.source_urls ?? [],
+    risk_notes: raw.risk_notes ?? [],
+    related_ids: raw.related_ids ?? [],
+    verification_status:
+      raw.verification_status ?? (raw.verified_at ? "verified" : "pending"),
+    created_at: raw.created_at ?? raw.updated_at ?? raw.verified_at ?? "",
+    updated_at: raw.updated_at ?? raw.verified_at ?? raw.created_at ?? "",
+    status: raw.status ?? "published",
+  } as Guide;
+}
+
+let dealsCache: Deal[] | undefined;
+let guidesCache: { guide: Guide; body: string; slug: string }[] | undefined;
+
+export function getDeals(): Deal[] {
+  dealsCache ??= sortDeals(loadDeals().map((d) => normalizeDeal(d as Raw)));
+  return dealsCache;
+}
+
+export function getGuides() {
+  guidesCache ??= loadGuides()
+    .map((doc) => ({
+      guide: normalizeGuide(doc.guide as Raw),
+      body: doc.body,
+      slug: slugOf(doc.guide.id) || doc.slug,
+    }))
+    .filter((doc) => doc.guide.status === "published");
+  return guidesCache;
+}
+
+export const dealUrl = (deal: Deal) => `/deals/${slugOf(deal.id)}/`;
+export const guideUrl = (guide: Guide) => `/guides/${slugOf(guide.id)}/`;
+
+export function effectiveStatus(deal: Deal): DealStatus {
+  return dealStatus(deal);
+}
+
+export function categoryLabel(id: string): string {
+  return CATEGORIES.find((c) => c.id === id)?.label_ja ?? id;
+}
+
+/** Categories that actually have deals (empty shelves are not displayed). */
+export function categoriesWithDeals() {
+  const deals = getDeals();
+  return CATEGORIES.map((c) => ({
+    ...c,
+    dealCount: deals.filter((d) => d.category === c.id).length,
+    guideCount: getGuides().filter((g) => g.guide.category === c.id).length,
+  })).filter((c) => c.dealCount > 0);
+}
+
+export interface RelatedItem {
+  id: string;
+  type: "deal" | "guide";
+  title_ja: string;
+  url: string;
+}
+
+export function resolveRelated(ids: string[] | undefined): RelatedItem[] {
+  if (!ids?.length) return [];
+  const deals = getDeals();
+  const guides = getGuides();
+  const out: RelatedItem[] = [];
+  for (const id of ids) {
+    const deal = deals.find((d) => d.id === id);
+    if (deal) {
+      out.push({ id, type: "deal", title_ja: deal.title_ja, url: dealUrl(deal) });
+      continue;
+    }
+    const doc = guides.find((g) => g.guide.id === id);
+    if (doc) {
+      out.push({ id, type: "guide", title_ja: doc.guide.title_ja, url: guideUrl(doc.guide) });
+    }
+  }
+  return out;
+}
+
+// ---------- formatting ----------
+
+const jpy = new Intl.NumberFormat("ja-JP");
+export const fmtJPY = (n: number) => `¥${jpy.format(n)}`;
+
+export function valueRangeLabel(deal: Deal): string {
+  const { value_min_jpy: min, value_max_jpy: max } = deal;
+  if (min == null && max == null) return "金額換算なし";
+  if (min != null && max != null) {
+    return min === max ? fmtJPY(min) : `${fmtJPY(min)}〜${fmtJPY(max)}`;
+  }
+  return min != null ? `${fmtJPY(min)}〜` : `〜${fmtJPY(max as number)}`;
+}
+
+export const CERTAINTY_LABEL: Record<string, string> = {
+  certain: "確実",
+  estimated: "見込み",
+  lottery: "抽選",
+};
+
+export const STATUS_LABEL: Record<string, string> = {
+  active: "開催中",
+  expired: "終了済み",
+  archived: "アーカイブ",
+  needs_review: "要再確認",
+};
+
+export const DEADLINE_KIND_LABEL: Record<string, string> = {
+  entry: "申込締切",
+  purchase: "購入締切",
+  use: "利用締切",
+  grant: "付与予定",
+  other: "締切",
+  end: "終了",
+};
+
+const dateFmt = new Intl.DateTimeFormat("ja-JP", {
+  timeZone: "Asia/Tokyo",
+  year: "numeric",
+  month: "numeric",
+  day: "numeric",
+});
+const dateTimeFmt = new Intl.DateTimeFormat("ja-JP", {
+  timeZone: "Asia/Tokyo",
+  year: "numeric",
+  month: "numeric",
+  day: "numeric",
+  hour: "numeric",
+  minute: "2-digit",
+});
+
+export function fmtDate(iso?: string | null): string {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? iso : dateFmt.format(d);
+}
+
+export function fmtDateTime(iso?: string | null): string {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? iso : dateTimeFmt.format(d);
+}
+
+/** Days from today (JST) until the given datetime; negative = past. */
+export function daysUntil(iso?: string | null, now = new Date()): number | null {
+  if (!iso) return null;
+  const t = new Date(iso).getTime();
+  if (Number.isNaN(t)) return null;
+  return Math.ceil((t - now.getTime()) / 86_400_000);
+}
+
+/** ISO 8601 timestamp with +09:00 offset, for generated_at fields. */
+export function nowJST(now = new Date()): string {
+  return new Date(now.getTime() + 9 * 3_600_000)
+    .toISOString()
+    .replace(/\.\d{3}Z$/, "+09:00");
+}
+
+// ---------- eligibility badges ----------
+
+const REGION_LABEL: Record<string, string> = {
+  JP: "全国",
+  "JP-01": "北海道",
+  "JP-04": "宮城県",
+  "JP-11": "埼玉県",
+  "JP-12": "千葉県",
+  "JP-13": "東京都",
+  "JP-14": "神奈川県",
+  "JP-23": "愛知県",
+  "JP-26": "京都府",
+  "JP-27": "大阪府",
+  "JP-28": "兵庫県",
+  "JP-40": "福岡県",
+};
+
+const REQUIRES_LABEL: Record<string, string> = {
+  "mynumber-card": "マイナンバーカード必須",
+  "carrier:mnp": "MNP（乗り換え）",
+};
+
+export function eligibilityBadges(deal: Deal): string[] {
+  const es = deal.eligibility_structured;
+  if (!es) return [];
+  const badges: string[] = [];
+  for (const code of es.region_codes ?? []) {
+    badges.push(`対象地域: ${REGION_LABEL[code] ?? code}`);
+  }
+  if (es.new_customer_only === true) badges.push("新規限定");
+  if (es.new_customer_only === false) badges.push("既存の方も対象");
+  for (const req of es.requires ?? []) {
+    badges.push(REQUIRES_LABEL[req] ?? req);
+  }
+  const h = es.household;
+  if (h?.has_child) badges.push("子育て世帯向け");
+  if (h?.has_pet) badges.push("ペットがいる世帯向け");
+  if (h?.has_car) badges.push("車をお持ちの方向け");
+  if (h?.homeowner) badges.push("持ち家の方");
+  return badges;
+}
+
+// ---------- calendar ----------
+
+export interface CalendarEvent {
+  deal: Deal;
+  at: string;
+  kind: string;
+  label_ja: string;
+}
+
+export function calendarEvents(): CalendarEvent[] {
+  const events: CalendarEvent[] = [];
+  for (const deal of getDeals()) {
+    const seen = new Set<string>();
+    for (const dl of deal.deadlines ?? []) {
+      if (!dl?.at) continue;
+      seen.add(dl.at);
+      events.push({
+        deal,
+        at: dl.at,
+        kind: dl.kind ?? "other",
+        label_ja: dl.label_ja ?? DEADLINE_KIND_LABEL[dl.kind] ?? "締切",
+      });
+    }
+    if (deal.end_at && !seen.has(deal.end_at)) {
+      events.push({ deal, at: deal.end_at, kind: "end", label_ja: "終了" });
+    }
+  }
+  return events.sort((a, b) => new Date(a.at).getTime() - new Date(b.at).getTime());
+}
+
+export function upcomingEvents(limit: number): CalendarEvent[] {
+  const now = Date.now();
+  return calendarEvents()
+    .filter((e) => new Date(e.at).getTime() >= now)
+    .slice(0, limit);
+}

@@ -1,27 +1,41 @@
+schema_version: 1
 id: deal-cev-ev-subsidy-2027
 type: deal
 title_ja: "CEV補助金再開：2026年12月25日以降登録のEV等が補助対象に"
 summary_ja: "クリーンエネルギー自動車導入促進補助金が再開され、2026年12月25日以降に新車登録したEV・PHV・FCV等が補助対象になる（EVは最大78万円程度と報道）"
 category: car
-tags: ["電気自動車", "補助金", "EV"]
+tags: ["電気自動車", "補助金", EV]
 merchant: "経済産業省"
 grade: S
-value_jpy_estimate: 780000
+value_min_jpy: null
+value_max_jpy: 780000
+required_spend_jpy: null
+certainty: estimated
 start_at: "2026-12-25T00:00:00+09:00"
+deadlines: []
 region: "全国"
 eligibility:
-  - "対象車種の新車を購入し、2026年12月25日以降に新規登録する方"
+- "対象車種の新車を購入し、2026年12月25日以降に新規登録する方"
+eligibility_structured:
+  region_codes: [JP]
+  new_customer_only: null
+  requires: []
+  household:
+    has_car: true
 steps:
-  - "補助対象車種・車両ごとの補助額を公式情報で確認する"
-  - "対象車を購入・登録する"
-  - "2027年4月以降に開始予定の申請受付で申請する"
+- "補助対象車種・車両ごとの補助額を公式情報で確認する"
+- "対象車を購入・登録する"
+- "2027年4月以降に開始予定の申請受付で申請する"
 risk_notes:
-  - "令和9年度当初予算の成立が前提で、申請受付は2027年4月以降の予定"
-  - "最大78万円という上限額は報道ベースであり、車両ごとの補助単価は公式の単価表で要確認"
-  - "2027年4月下旬以降の登録分は補助単価が見直される予定"
+- "令和9年度当初予算の成立が前提で、申請受付は2027年4月以降の予定"
+- "最大78万円という上限額は報道ベースであり、車両ごとの補助単価は公式の単価表で要確認"
+- "2027年4月下旬以降の登録分は補助単価が見直される予定"
 source_urls:
-  - "https://www.meti.go.jp/policy/mono_info_service/mono/automobile/cev/cleanenergyvehicle/r9_cev/information.html"
+- "https://www.meti.go.jp/policy/mono_info_service/mono/automobile/cev/cleanenergyvehicle/r9_cev/information.html"
+verification_status: verified
 verified_at: "2026-12-30"
-verified_by: "tokupedia-team"
+verified_by: tokupedia-team
+created_at: "2026-12-30T00:00:00+09:00"
+updated_at: "2026-12-30T00:00:00+09:00"
 status: active
 related_ids: []

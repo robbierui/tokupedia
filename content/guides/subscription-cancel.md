@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: guide-subscription-cancel
 type: guide
 title_ja: "サブスク解約・自動更新の注意点大全"
@@ -6,13 +7,15 @@ summary_ja: "主要サブスクの解約入口、無料トライアルの解約�
 category: subscription
 tags: ["サブスク", "解約", "自動更新", "無料トライアル"]
 source_urls:
-  - "https://www.netflix.com/"
-  - "https://www.amazon.co.jp/amazonprime"
-  - "https://video.unext.jp/"
-  - "https://www.spotify.com/jp/"
+- "https://www.netflix.com/"
+- "https://www.amazon.co.jp/amazonprime"
+- "https://video.unext.jp/"
+- "https://www.spotify.com/jp/"
+verification_status: verified
 verified_at: "2026-12-30"
-verified_by: "tokupedia-team"
-updated_at: "2026-12-30"
+verified_by: tokupedia-team
+created_at: "2026-12-30T00:00:00+09:00"
+updated_at: "2026-12-30T00:00:00+09:00"
 status: published
 ---
 # サブスク解約・自動更新の注意点大全

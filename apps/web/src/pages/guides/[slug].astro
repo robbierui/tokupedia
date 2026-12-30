@@ -1,0 +1,113 @@
+---
+import { marked } from "marked";
+import Base from "../../layouts/Base.astro";
+import FavButton from "../../components/FavButton.astro";
+import {
+  categoryLabel,
+  fmtDate,
+  getGuides,
+  guideUrl,
+  resolveRelated,
+  type Guide,
+} from "../../lib/data";
+
+export function getStaticPaths() {
+  return getGuides().map((doc) => ({
+    params: { slug: doc.slug },
+    props: { guide: doc.guide, body: doc.body },
+  }));
+}
+
+interface Props { guide: Guide; body: string }
+const { guide, body } = Astro.props;
+
+function slugify(text: string): string {
+  return text
+    .trim()
+    .toLowerCase()
+    .replace(/[*_`[\]()]/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+// Drop the leading H1 (the page renders the title itself).
+const markdown = body.replace(/^\s*#\s+.*\n/, "");
+
+// Table of contents from level-2 headings.
+const toc = [...markdown.matchAll(/^##\s+(.+)$/gm)].map((m) => {
+  const text = m[1].replace(/[*_`]/g, "").trim();
+  return { text, id: slugify(text) };
+});
+
+const rendered = await marked.parse(markdown, { gfm: true, breaks: false });
+// Add anchor ids to level-2 headings so the TOC links work.
+const html = rendered.replace(/<h2>([\s\S]*?)<\/h2>/g, (_m, inner: string) => {
+  const text = inner.replace(/<[^>]+>/g, "");
+  return `<h2 id="${slugify(text)}">${inner}</h2>`;
+});
+
+const related = resolveRelated(guide.related_ids);
+const hostOf = (u: string) => {
+  try { return new URL(u).hostname; } catch { return u; }
+};
+---
+
+<Base title={guide.title_ja} description={guide.summary_ja} current="guides">
+  <p class="breadcrumb"><a href="/guides/">攻略ガイド</a> / {categoryLabel(guide.category)}</p>
+
+  <div class="detail-head">
+    <div class="meta">
+      <span class="badge">攻略ガイド</span>
+      <span class="badge plain">{categoryLabel(guide.category)}</span>
+      {guide.verified_at && <span>確認日 {fmtDate(guide.verified_at)}</span>}
+      {guide.updated_at && <span>更新日 {fmtDate(guide.updated_at)}</span>}
+    </div>
+    <h1>{guide.title_ja}</h1>
+    <p class="lead">{guide.summary_ja}</p>
+    <div class="detail-actions">
+      <FavButton id={guide.id} type="guide" title={guide.title_ja} url={guideUrl(guide)} inline />
+    </div>
+  </div>
+
+  {toc.length >= 3 && (
+    <nav class="toc" aria-label="目次" data-pagefind-ignore>
+      <p>目次</p>
+      <ul>
+        {toc.map((item) => <li><a href={`#${item.id}`}>{item.text}</a></li>)}
+      </ul>
+    </nav>
+  )}
+
+  <article class="guide-body" set:html={html} />
+
+  {guide.source_urls.length > 0 && (
+    <>
+      <h2>公式ソース・参考</h2>
+      <ul class="tight source-list">
+        {guide.source_urls.map((u) => (
+          <li><a href={u} rel="noopener noreferrer" target="_blank">{hostOf(u)}</a> — {u}</li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  {related.length > 0 && (
+    <>
+      <h2>関連情報</h2>
+      <ul class="tight">
+        {related.map((r) => (
+          <li>
+            <span class="badge plain">{r.type === "guide" ? "攻略ガイド" : "お得情報"}</span>{" "}
+            <a href={r.url}>{r.title_ja}</a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  <p class="verified-note">
+    確認日: {guide.verified_at ? fmtDate(guide.verified_at) : "未確認"}。
+    制度・条件は変更されることがあります。手続き前に公式ソースで最新情報をご確認ください。
+    広告・アフィリエイトリンクは含まれていません。
+  </p>
+</Base>

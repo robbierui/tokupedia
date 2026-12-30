@@ -1,25 +1,38 @@
+schema_version: 1
 id: deal-aeon-thanks-day-5off
 type: deal
 title_ja: "イオンお客さま感謝デー：毎月20日・30日は5%OFF"
 summary_ja: "毎月20日・30日にイオン等でイオンマークのカード払い・AEON Pay・電子マネーWAONで支払うと、お買い物代金が5%OFFになる"
 category: shopping-food
-tags: ["スーパー", "割引デー", "WAON"]
+tags: ["スーパー", "割引デー", WAON]
 merchant: "イオン"
 grade: B
-value_jpy_estimate: 1000
+value_min_jpy: null
+value_max_jpy: 1000
+required_spend_jpy: null
+certainty: estimated
+deadlines: []
 region: "全国"
 eligibility:
-  - "イオンマークのカード、AEON Pay、電子マネーWAON等で支払う方"
+- "イオンマークのカード、AEON Pay、電子マネーWAON等で支払う方"
+eligibility_structured:
+  region_codes: [JP]
+  new_customer_only: false
+  requires: ["payment:aeon-card-or-waon"]
+  household: null
 steps:
-  - "毎月20日または30日にイオン・マックスバリュ等の対象店舗で買い物する"
-  - "対象の支払い方法で決済し、レジで5%OFFを受ける"
+- "毎月20日または30日にイオン・マックスバリュ等の対象店舗で買い物する"
+- "対象の支払い方法で決済し、レジで5%OFFを受ける"
 risk_notes:
-  - "常青型で期限未定。一部対象外店舗・対象外商品がある"
-  - "value_jpy_estimateは月20,000円の買い物で5%OFFの場合の試算"
-  - "55歳以上向けのG.G感謝デー（毎月15日・5%割引）も別途ある"
+- "常青型で期限未定。一部対象外店舗・対象外商品がある"
+- "金額は月20,000円の買い物で5%OFFの場合の試算"
+- "55歳以上向けのG.G感謝デー（毎月15日・5%割引）も別途ある"
 source_urls:
-  - "https://aeon.co.jp/merit/thanks_day"
+- "https://aeon.co.jp/merit/thanks_day"
+verification_status: verified
 verified_at: "2026-12-30"
-verified_by: "tokupedia-team"
+verified_by: tokupedia-team
+created_at: "2026-12-30T00:00:00+09:00"
+updated_at: "2026-12-30T00:00:00+09:00"
 status: active
 related_ids: []

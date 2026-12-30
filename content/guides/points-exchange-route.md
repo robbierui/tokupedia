@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: guide-points-exchange-route
 type: guide
 title_ja: "ポイント交換路線図"
@@ -6,16 +7,18 @@ summary_ja: "楽天・d・Ponta・V・PayPay・JREなど主要ポイント間の
 category: points
 tags: ["ポイント交換", "マイル", "有効期限", "失効防止"]
 source_urls:
-  - "https://point.rakuten.co.jp/"
-  - "https://dpoint.docomo.ne.jp/"
-  - "https://www.ponta.jp/"
-  - "https://paypay.ne.jp/guide/point/"
-  - "https://www.jrepoint.jp/"
-  - "https://www.jal.co.jp/jp/ja/jmb/"
-  - "https://www.ana.co.jp/ja/jp/amc/"
+- "https://point.rakuten.co.jp/"
+- "https://dpoint.docomo.ne.jp/"
+- "https://www.ponta.jp/"
+- "https://paypay.ne.jp/guide/point/"
+- "https://www.jrepoint.jp/"
+- "https://www.jal.co.jp/jp/ja/jmb/"
+- "https://www.ana.co.jp/ja/jp/amc/"
+verification_status: verified
 verified_at: "2026-12-30"
-verified_by: "tokupedia-team"
-updated_at: "2026-12-30"
+verified_by: tokupedia-team
+created_at: "2026-12-30T00:00:00+09:00"
+updated_at: "2026-12-30T00:00:00+09:00"
 status: published
 ---
 # ポイント交換路線図

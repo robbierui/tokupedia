@@ -1,3 +1,4 @@
+schema_version: 1
 id: deal-window-renovation-2026
 type: deal
 title_ja: "先進的窓リノベ2026：断熱窓リフォームに1戸最大100万円補助"
@@ -6,23 +7,39 @@ category: housing
 tags: ["リフォーム", "補助金", "省エネ"]
 merchant: "環境省"
 grade: S
-value_jpy_estimate: 1000000
+value_min_jpy: null
+value_max_jpy: 1000000
+required_spend_jpy: null
+certainty: estimated
 end_at: "2026-12-31T23:59:59+09:00"
+deadlines:
+- kind: entry
+  at: "2026-12-31T23:59:59+09:00"
+  label_ja: "交付申請期限"
 region: "全国"
 eligibility:
-  - "対象工事を行う住宅の所有者等（申請は登録事業者が行う）"
-  - "1申請あたりの合計補助額が5万円以上の工事"
+- "対象工事を行う住宅の所有者等（申請は登録事業者が行う）"
+- "1申請あたりの合計補助額が5万円以上の工事"
+eligibility_structured:
+  region_codes: [JP]
+  new_customer_only: null
+  requires: []
+  household:
+    homeowner: true
 steps:
-  - "登録された窓リノベ事業者に相談・見積もりを依頼する"
-  - "対象性能の窓で工事を行う"
-  - "事業者が交付申請を行う"
+- "登録された窓リノベ事業者に相談・見積もりを依頼する"
+- "対象性能の窓で工事を行う"
+- "事業者が交付申請を行う"
 risk_notes:
-  - "交付申請期限は遅くとも2026年12月31日までで、締切直前。予算上限に達した場合はその時点で終了"
-  - "補助額は窓の性能・サイズにより決まり、最大100万円は上限額"
-  - "過去の窓リノベ事業で補助を受けた開口部は対象外"
+- "交付申請期限は遅くとも2026年12月31日までで、締切直前。予算上限に達した場合はその時点で終了"
+- "補助額は窓の性能・サイズにより決まり、最大100万円は上限額"
+- "過去の窓リノベ事業で補助を受けた開口部は対象外"
 source_urls:
-  - "https://window-renovation2026.env.go.jp/about"
+- "https://window-renovation2026.env.go.jp/about"
+verification_status: verified
 verified_at: "2026-12-30"
-verified_by: "tokupedia-team"
+verified_by: tokupedia-team
+created_at: "2026-12-30T00:00:00+09:00"
+updated_at: "2026-12-30T00:00:00+09:00"
 status: active
 related_ids: []

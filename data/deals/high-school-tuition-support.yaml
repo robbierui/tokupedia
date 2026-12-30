@@ -1,3 +1,4 @@
+schema_version: 1
 id: deal-high-school-tuition-support
 type: deal
 title_ja: "高校授業料の支援拡充：私立全日制は年額最大457,200円、所得制限なし"
@@ -6,21 +7,34 @@ category: government
 tags: ["高校無償化", "就学支援金", "教育"]
 merchant: "文部科学省（制度）"
 grade: S
-value_jpy_estimate: 457200
+value_min_jpy: null
+value_max_jpy: 457200
+required_spend_jpy: null
+certainty: estimated
 start_at: "2026-04-01T00:00:00+09:00"
+deadlines: []
 region: "全国"
 eligibility:
-  - "高等学校等に在学する生徒の保護者等（世帯年収による所得制限なし）"
+- "高等学校等に在学する生徒の保護者等（世帯年収による所得制限なし）"
+eligibility_structured:
+  region_codes: [JP]
+  new_customer_only: false
+  requires: []
+  household:
+    has_child: true
 steps:
-  - "学校を通じて就学支援金の申請手続きをする"
-  - "支援金は授業料に充当される形で支給される"
+- "学校を通じて就学支援金の申請手続きをする"
+- "支援金は授業料に充当される形で支給される"
 risk_notes:
-  - "常青型の制度で期限未定。支援は授業料が対象で、入学金・施設費等は対象外"
-  - "value_jpy_estimateは私立全日制の年額上限であり、実際の支給額は授業料の範囲内"
-  - "申請をしないと支給されないため手続き漏れに注意"
+- "常青型の制度で期限未定。支援は授業料が対象で、入学金・施設費等は対象外"
+- "金額は私立全日制の年額上限であり、実際の支給額は授業料の範囲内"
+- "申請をしないと支給されないため手続き漏れに注意"
 source_urls:
-  - "https://gov-online.go.jp/tokusyu/mushouka_r8/index_html.html"
+- "https://gov-online.go.jp/tokusyu/mushouka_r8/index_html.html"
+verification_status: verified
 verified_at: "2026-12-30"
-verified_by: "tokupedia-team"
+verified_by: tokupedia-team
+created_at: "2026-12-30T00:00:00+09:00"
+updated_at: "2026-12-30T00:00:00+09:00"
 status: active
 related_ids: []

@@ -1,0 +1,136 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  current?: "deals" | "guides" | "calendar" | "search" | "favorites" | "home";
+  /** Exclude this page from the Pagefind index (search/favorites). */
+  noIndex?: boolean;
+}
+
+const { title, description, current, noIndex = false } = Astro.props;
+const pageTitle =
+  title === "トクペディア"
+    ? "トクペディア | 日本在住者向けお得情報とくらしの攻略"
+    : `${title} | トクペディア`;
+const desc =
+  description ??
+  "日本在住者向けのお得情報とくらしの攻略ガイド。広告・アフィリエイトなし、公式ソースと確認日つき。";
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#0f766e" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="トクペディア" />
+    <link rel="alternate" type="application/rss+xml" title="トクペディア RSS" href="/rss.xml" />
+  </head>
+  <body>
+    <header class="site-header" data-pagefind-ignore>
+      <div class="wrap header-inner">
+        <a class="logo" href="/">
+          <img src="/icons/icon.svg" alt="" width="32" height="32" />
+          <span>トクペディア<br /><small>TOKUPEDIA</small></span>
+        </a>
+        <nav class="main-nav" aria-label="メインナビゲーション">
+          <a href="/deals/" aria-current={current === "deals" ? "page" : undefined}>お得情報</a>
+          <a href="/guides/" aria-current={current === "guides" ? "page" : undefined}>攻略ガイド</a>
+          <a href="/calendar/" aria-current={current === "calendar" ? "page" : undefined}>カレンダー</a>
+          <a class="icon-link" href="/search/" aria-label="検索" aria-current={current === "search" ? "page" : undefined}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
+          </a>
+          <a class="icon-link" href="/favorites/" aria-label="お気に入り" aria-current={current === "favorites" ? "page" : undefined}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"></path></svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap" {...(noIndex ? { "data-pagefind-ignore": true } : { "data-pagefind-body": true })}>
+      <slot />
+    </main>
+
+    <footer class="site-footer" data-pagefind-ignore>
+      <div class="wrap">
+        <div class="links">
+          <a href="/deals/">お得情報</a>
+          <a href="/guides/">攻略ガイド</a>
+          <a href="/calendar/">カレンダー</a>
+          <a href="/search/">検索</a>
+          <a href="/favorites/">お気に入り</a>
+          <a href="/rss.xml">RSS</a>
+          <a href="/api/deals.json">JSON API</a>
+          <a href="/llms.txt">AIアシスタント向け案内</a>
+        </div>
+        <p>
+          トクペディアは広告・アフィリエイトなしのオープンソースプロジェクトです。
+          各情報には公式ソースと確認日を付けています。条件は変わることがあるため、申し込み前に必ず公式ページで最新情報をご確認ください。
+        </p>
+        <p>コード: MIT / データ・コンテンツ: CC BY 4.0</p>
+      </div>
+    </footer>
+
+    <script is:inline>
+      // ---- favorites (localStorage) ----
+      (function () {
+        var KEY = "tokupedia:favorites:v1";
+        function load() {
+          try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+          catch (e) { return []; }
+        }
+        function save(list) {
+          try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
+        }
+        function sync() {
+          var ids = {};
+          load().forEach(function (f) { ids[f.id] = true; });
+          document.querySelectorAll("[data-fav-id]").forEach(function (btn) {
+            var on = !!ids[btn.getAttribute("data-fav-id")];
+            btn.setAttribute("aria-pressed", on ? "true" : "false");
+            btn.setAttribute("aria-label", on ? "お気に入りから外す" : "お気に入りに追加");
+            var label = btn.querySelector("[data-fav-label]");
+            if (label) label.textContent = on ? "お気に入り済み" : "お気に入り";
+          });
+        }
+        document.addEventListener("click", function (ev) {
+          var btn = ev.target.closest("[data-fav-id]");
+          if (!btn) return;
+          var id = btn.getAttribute("data-fav-id");
+          var list = load();
+          var idx = list.findIndex(function (f) { return f.id === id; });
+          if (idx >= 0) {
+            list.splice(idx, 1);
+          } else {
+            list.unshift({
+              id: id,
+              type: btn.getAttribute("data-fav-type") || "",
+              title: btn.getAttribute("data-fav-title") || id,
+              url: btn.getAttribute("data-fav-url") || location.pathname,
+              added_at: new Date().toISOString(),
+            });
+          }
+          save(list);
+          sync();
+          document.dispatchEvent(new CustomEvent("tokupedia:favorites-changed"));
+        });
+        sync();
+      })();
+
+      // ---- service worker ----
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("/sw.js").catch(function () {});
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,3 +1,4 @@
+schema_version: 1
 id: deal-smbc-card-nl-smart-touch
 type: deal
 title_ja: "三井住友カード（NL）新規入会＆スマホタッチ決済1回で5,000円分"
@@ -6,23 +7,35 @@ category: points
 tags: ["クレジットカード", "Vポイント", "新規入会"]
 merchant: "三井住友カード"
 grade: A
-value_jpy_estimate: 5000
+value_min_jpy: 5000
+value_max_jpy: 5000
+required_spend_jpy: null
+certainty: certain
 start_at: "2026-01-07T00:00:00+09:00"
+deadlines: []
 region: "全国"
 eligibility:
-  - "対象カードに新規入会する本会員"
-  - "スマホのVisaのタッチ決済またはMastercardタッチ決済が利用できる方"
+- "対象カードに新規入会する本会員"
+- "スマホのVisaのタッチ決済またはMastercardタッチ決済が利用できる方"
+eligibility_structured:
+  region_codes: [JP]
+  new_customer_only: true
+  requires: []
+  household: null
 steps:
-  - "公式ページから三井住友カード（NL）等に申し込む"
-  - "カードをApple Pay／Google Pay等に設定する"
-  - "入会月の1ヵ月後末までにスマホのタッチ決済を1回以上利用する"
+- "公式ページから三井住友カード（NL）等に申し込む"
+- "カードをApple Pay／Google Pay等に設定する"
+- "入会月の1ヵ月後末までにスマホのタッチ決済を1回以上利用する"
 risk_notes:
-  - "常青型（スマートタッチプラン、2026年1月7日開始・終了日未定）。2027年2月中に特典付与条件の変更が公式に予告されているため要確認"
-  - "特典はVポイントPayギフトで、VポイントPayアプリへのチャージが必要"
-  - "対象カードを複数発行しても特典付与は1回限り"
+- "常青型（スマートタッチプラン、2026年1月7日開始・終了日未定）。2027年2月中に特典付与条件の変更が公式に予告されているため要確認"
+- "特典はVポイントPayギフトで、VポイントPayアプリへのチャージが必要"
+- "対象カードを複数発行しても特典付与は1回限り"
 source_urls:
-  - "https://www.smbc-card.com/nyukai/campaign/cardinfo3010537.jsp"
+- "https://www.smbc-card.com/nyukai/campaign/cardinfo3010537.jsp"
+verification_status: verified
 verified_at: "2026-12-30"
-verified_by: "tokupedia-team"
+verified_by: tokupedia-team
+created_at: "2026-12-30T00:00:00+09:00"
+updated_at: "2026-12-30T00:00:00+09:00"
 status: active
 related_ids: []

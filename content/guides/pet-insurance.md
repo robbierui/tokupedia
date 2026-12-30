@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: guide-pet-insurance
 type: guide
 title_ja: "ペット保険の選び方"
@@ -6,13 +7,15 @@ summary_ja: "補償割合・免責・上限・対象外の見方、主要ペッ�
 category: pet
 tags: ["ペット保険", "犬", "猫", "補償"]
 source_urls:
-  - "https://www.anicom-sompo.co.jp/"
-  - "https://www.ipet-ins.com/"
-  - "https://www.pshoken.co.jp/"
-  - "https://www.fpc-pet.co.jp/"
+- "https://www.anicom-sompo.co.jp/"
+- "https://www.ipet-ins.com/"
+- "https://www.pshoken.co.jp/"
+- "https://www.fpc-pet.co.jp/"
+verification_status: verified
 verified_at: "2026-12-30"
-verified_by: "tokupedia-team"
-updated_at: "2026-12-30"
+verified_by: tokupedia-team
+created_at: "2026-12-30T00:00:00+09:00"
+updated_at: "2026-12-30T00:00:00+09:00"
 status: published
 ---
 # ペット保険の選び方

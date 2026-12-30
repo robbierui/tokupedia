@@ -1,0 +1,81 @@
+---
+import Base from "../layouts/Base.astro";
+import DealCard from "../components/DealCard.astro";
+import GuideCard from "../components/GuideCard.astro";
+import {
+  DEADLINE_KIND_LABEL,
+  categoriesWithDeals,
+  dealUrl,
+  effectiveStatus,
+  fmtDate,
+  getDeals,
+  getGuides,
+  upcomingEvents,
+} from "../lib/data";
+
+const deals = getDeals();
+const guides = getGuides();
+const active = deals.filter((d) => effectiveStatus(d) === "active");
+const featured = active.filter((d) => d.grade === "S" || d.grade === "A").slice(0, 6);
+const soon = upcomingEvents(5);
+const cats = categoriesWithDeals();
+---
+
+<Base title="トクペディア" current="home">
+  <section class="hero">
+    <h1>日本で暮らす人のための、お得と攻略。</h1>
+    <p>
+      期限のあるキャンペーン・特典と、いつでも使える定番の攻略ガイドを、公式ソースと確認日つきで整理しています。
+      広告・アフィリエイトはありません。
+    </p>
+    <div class="stats">
+      <span><b>{active.length}件</b>開催中のお得情報</span>
+      <span><b>{guides.length}本</b>攻略ガイド</span>
+      <span><b>{cats.length}カテゴリ</b>掲載中</span>
+    </div>
+    <a class="cta" href="/deals/">お得情報を見る</a>
+  </section>
+
+  <h2>注目の精選（S・Aランク）</h2>
+  {featured.length > 0 ? (
+    <ul class="card-list two">
+      {featured.map((deal) => <DealCard deal={deal} />)}
+    </ul>
+  ) : (
+    <p class="empty-note">現在、精選のお得情報はありません。</p>
+  )}
+  <a class="more-link" href="/deals/">お得情報をすべて見る →</a>
+
+  {soon.length > 0 && (
+    <>
+      <h2>まもなく締切</h2>
+      <ul class="cal-list">
+        {soon.map((e) => (
+          <li class="cal-item">
+            <span class="cal-date">{fmtDate(e.at)}<small>{e.label_ja || DEADLINE_KIND_LABEL[e.kind]}</small></span>
+            <span class="cal-body">
+              <a class="title" href={dealUrl(e.deal)}>{e.deal.title_ja}</a>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <a class="more-link" href="/calendar/">カレンダーで締切を一覧する →</a>
+    </>
+  )}
+
+  <h2>カテゴリから探す</h2>
+  <ul class="chips">
+    {cats.map((c) => (
+      <li>
+        <a class="chip" href={`/deals/?cat=${c.id}`}>{c.label_ja}<span class="count">{c.dealCount}件</span></a>
+      </li>
+    ))}
+  </ul>
+
+  <h2>攻略ガイド</h2>
+  <p class="lead">決済手段の選び方、チャージ路線図、ポイント交換など、長く使える定番コンテンツです。</p>
+  <ul class="card-list two">
+    {guides.slice(0, 4).map((doc) => <GuideCard guide={doc.guide} />)}
+  </ul>
+  <a class="more-link" href="/guides/">攻略ガイドをすべて見る →</a>
+</Base>

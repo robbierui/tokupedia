@@ -1,0 +1,19 @@
+{
+  "name": "@tokupedia/web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@tokupedia/core": "*",
+    "astro": "^7.5.5",
+    "marked": "^18.4.5"
+  },
+  "devDependencies": {
+    "pagefind": "^1.6.0"
+  }
+}

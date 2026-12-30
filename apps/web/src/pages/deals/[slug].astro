@@ -1,0 +1,190 @@
+---
+import Base from "../../layouts/Base.astro";
+import DealCard from "../../components/DealCard.astro";
+import FavButton from "../../components/FavButton.astro";
+import {
+  CERTAINTY_LABEL,
+  DEADLINE_KIND_LABEL,
+  STATUS_LABEL,
+  categoryLabel,
+  dealUrl,
+  effectiveStatus,
+  eligibilityBadges,
+  fmtDate,
+  fmtDateTime,
+  fmtJPY,
+  getDeals,
+  resolveRelated,
+  slugOf,
+  valueRangeLabel,
+  type Deal,
+} from "../../lib/data";
+
+export function getStaticPaths() {
+  return getDeals().map((deal) => ({
+    params: { slug: slugOf(deal.id) },
+    props: { deal },
+  }));
+}
+
+interface Props { deal: Deal }
+const { deal } = Astro.props;
+const status = effectiveStatus(deal);
+const badges = eligibilityBadges(deal);
+const related = resolveRelated(deal.related_ids);
+const sameCategory = getDeals()
+  .filter((d) => d.category === deal.category && d.id !== deal.id)
+  .slice(0, 3);
+const hostOf = (u: string) => {
+  try { return new URL(u).hostname; } catch { return u; }
+};
+---
+
+<Base title={deal.title_ja} description={deal.summary_ja} current="deals">
+  <p class="breadcrumb"><a href="/deals/">お得情報</a> / {categoryLabel(deal.category)}</p>
+
+  <div class="detail-head">
+    <div class="meta">
+      {deal.grade && <span class:list={["badge", "grade", `grade-${deal.grade}`]}>{deal.grade}ランク</span>}
+      <span class="badge plain">{categoryLabel(deal.category)}</span>
+      <span>{deal.merchant}</span>
+      <span class:list={["badge", status === "active" ? "" : status === "needs_review" ? "review" : "ended"]}>
+        {STATUS_LABEL[status]}
+      </span>
+    </div>
+    <h1>{deal.title_ja}</h1>
+    <p class="lead">{deal.summary_ja}</p>
+    <div class="detail-actions">
+      <FavButton id={deal.id} type="deal" title={deal.title_ja} url={dealUrl(deal)} inline />
+    </div>
+  </div>
+
+  <h2>概要</h2>
+  <table class="info-table">
+    <tbody>
+      <tr>
+        <th>お得額の目安</th>
+        <td>
+          <span class="value">{valueRangeLabel(deal)}</span>
+          （{CERTAINTY_LABEL[deal.certainty] ?? deal.certainty}）
+        </td>
+      </tr>
+      <tr>
+        <th>必要な支出</th>
+        <td>{deal.required_spend_jpy != null ? fmtJPY(deal.required_spend_jpy) : "条件により異なる（下記の手順・注意点をご確認ください）"}</td>
+      </tr>
+      <tr><th>対象地域</th><td>{deal.region}</td></tr>
+      {(deal.start_at || deal.end_at) && (
+        <tr>
+          <th>期間</th>
+          <td>
+            {deal.start_at ? fmtDateTime(deal.start_at) : "開始日未定"}
+            〜
+            {deal.end_at ? fmtDateTime(deal.end_at) : "終了日未定"}
+          </td>
+        </tr>
+      )}
+      <tr>
+        <th>確認日</th>
+        <td>
+          {deal.verified_at ? fmtDate(deal.verified_at) : "未確認"}
+          {deal.verification_status === "pending" && "（確認待ち）"}
+        </td>
+      </tr>
+      {deal.tags.length > 0 && (
+        <tr><th>タグ</th><td>{deal.tags.join(" / ")}</td></tr>
+      )}
+    </tbody>
+  </table>
+
+  <h2>対象条件</h2>
+  {badges.length > 0 && (
+    <p>
+      {badges.map((b) => <span class="badge" style="margin:0 6px 6px 0">{b}</span>)}
+    </p>
+  )}
+  {deal.eligibility.length > 0 ? (
+    <ul class="tight">
+      {deal.eligibility.map((item) => <li>{item}</li>)}
+    </ul>
+  ) : (
+    <p>対象条件の詳細は公式ページをご確認ください。</p>
+  )}
+
+  {deal.steps.length > 0 && (
+    <>
+      <h2>手順</h2>
+      <ol class="tight">
+        {deal.steps.map((step) => <li>{step}</li>)}
+      </ol>
+    </>
+  )}
+
+  {deal.deadlines.length > 0 && (
+    <>
+      <h2>締切</h2>
+      <table class="info-table">
+        <tbody>
+          {deal.deadlines.map((dl) => (
+            <tr>
+              <th>{dl.label_ja ?? DEADLINE_KIND_LABEL[dl.kind] ?? "締切"}</th>
+              <td>{fmtDateTime(dl.at)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p><a href="/calendar/">カレンダーで締切を一覧する →</a>（<a href="/api/calendar.ics">ICSをダウンロード</a>）</p>
+    </>
+  )}
+
+  {(deal.risk_notes?.length ?? 0) > 0 && (
+    <>
+      <h2>注意点</h2>
+      <div class="note-box">
+        <ul>
+          {deal.risk_notes?.map((note) => <li>{note}</li>)}
+        </ul>
+      </div>
+    </>
+  )}
+
+  {deal.source_urls.length > 0 && (
+    <>
+      <h2>公式ソース</h2>
+      <ul class="tight source-list">
+        {deal.source_urls.map((u) => (
+          <li><a href={u} rel="noopener noreferrer" target="_blank">{hostOf(u)}</a> — {u}</li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  {related.length > 0 && (
+    <>
+      <h2>関連情報</h2>
+      <ul class="tight">
+        {related.map((r) => (
+          <li>
+            <span class="badge plain">{r.type === "guide" ? "攻略ガイド" : "お得情報"}</span>{" "}
+            <a href={r.url}>{r.title_ja}</a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  {sameCategory.length > 0 && (
+    <>
+      <h2>同じカテゴリのお得情報</h2>
+      <ul class="card-list">
+        {sameCategory.map((d) => <DealCard deal={d} />)}
+      </ul>
+    </>
+  )}
+
+  <p class="verified-note">
+    確認日: {deal.verified_at ? fmtDate(deal.verified_at) : "未確認"}。
+    条件・金額は変更されることがあります。申し込み前に公式ソースで最新情報をご確認ください。
+    広告・アフィリエイトリンクは含まれていません。
+  </p>
+</Base>

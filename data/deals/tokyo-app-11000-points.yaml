@@ -1,3 +1,4 @@
+schema_version: 1
 id: deal-tokyo-app-11000-points
 type: deal
 title_ja: "東京アプリ生活応援事業：都民に東京ポイント11,000ポイント"
@@ -6,24 +7,39 @@ category: government
 tags: ["東京都", "マイナンバーカード", "ポイント"]
 merchant: "東京都"
 grade: S
-value_jpy_estimate: 11000
+value_min_jpy: 11000
+value_max_jpy: 11000
+required_spend_jpy: null
+certainty: certain
 start_at: "2026-02-02T13:00:00+09:00"
 end_at: "2027-04-01T23:59:59+09:00"
+deadlines:
+- kind: entry
+  at: "2027-04-01T23:59:59+09:00"
+  label_ja: "申込期限"
 region: "東京都"
 eligibility:
-  - "東京都に住民登録がある15歳以上の方"
-  - "マイナンバーカードを持っている方"
+- "東京都に住民登録がある15歳以上の方"
+- "マイナンバーカードを持っている方"
+eligibility_structured:
+  region_codes: [JP-13]
+  new_customer_only: null
+  requires: [mynumber-card]
+  household: null
 steps:
-  - "東京アプリとマイナアプリをダウンロードする"
-  - "マイナンバーカードで本人確認をする"
-  - "東京ポイントを申し込む（付与まで数日から1週間程度）"
+- "東京アプリとマイナアプリをダウンロードする"
+- "マイナンバーカードで本人確認をする"
+- "東京ポイントを申し込む（付与まで数日から1週間程度）"
 risk_notes:
-  - "申し込み期限は2027年4月1日まで。期限間際は混雑が予想される"
-  - "東京ポイントはau PAY残高・PayPayポイント・楽天キャッシュ等へ交換して使う"
-  - "15歳未満の子ども向けには別途11,000円支給の事業がある"
+- "申し込み期限は2027年4月1日まで。期限間際は混雑が予想される"
+- "東京ポイントはau PAY残高・PayPayポイント・楽天キャッシュ等へ交換して使う"
+- "15歳未満の子ども向けには別途11,000円支給の事業がある"
 source_urls:
-  - "https://tokyoapp.metro.tokyo.lg.jp/tokyoapp-seikatsu-support"
+- "https://tokyoapp.metro.tokyo.lg.jp/tokyoapp-seikatsu-support"
+verification_status: verified
 verified_at: "2026-12-30"
-verified_by: "tokupedia-team"
+verified_by: tokupedia-team
+created_at: "2026-12-30T00:00:00+09:00"
+updated_at: "2026-12-30T00:00:00+09:00"
 status: active
 related_ids: []

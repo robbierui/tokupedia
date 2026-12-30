@@ -1,3 +1,4 @@
+schema_version: 1
 id: deal-furusato-nozei
 type: deal
 title_ja: "ふるさと納税：自己負担2,000円で返礼品がもらえる寄附金控除制度"
@@ -6,22 +7,34 @@ category: government
 tags: ["ふるさと納税", "節税", "返礼品"]
 merchant: "総務省（制度）"
 grade: A
-value_jpy_estimate: 10000
+value_min_jpy: null
+value_max_jpy: 10000
+required_spend_jpy: null
+certainty: estimated
+deadlines: []
 region: "全国"
 eligibility:
-  - "日本国内在住で所得税・住民税を納めている方"
-  - "控除上限額は年収・家族構成等により異なる"
+- "日本国内在住で所得税・住民税を納めている方"
+- "控除上限額は年収・家族構成等により異なる"
+eligibility_structured:
+  region_codes: [JP]
+  new_customer_only: false
+  requires: []
+  household: null
 steps:
-  - "控除上限額の目安をシミュレーションで確認する"
-  - "自治体・返礼品を選んで寄附する"
-  - "ワンストップ特例申請（5自治体以内）または確定申告で控除手続きをする"
+- "控除上限額の目安をシミュレーションで確認する"
+- "自治体・返礼品を選んで寄附する"
+- "ワンストップ特例申請（5自治体以内）または確定申告で控除手続きをする"
 risk_notes:
-  - "常青型の制度で期限未定。1年間の寄附総額に対して自己負担2,000円が必要"
-  - "上限額を超えた寄附分は自己負担になる"
-  - "value_jpy_estimateは寄附額に対する返礼品価値の概算であり要確認"
+- "常青型の制度で期限未定。1年間の寄附総額に対して自己負担2,000円が必要"
+- "上限額を超えた寄附分は自己負担になる"
+- "金額は寄附額に対する返礼品価値の概算であり要確認"
 source_urls:
-  - "http://soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/about.html"
+- "http://soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/about.html"
+verification_status: verified
 verified_at: "2026-12-30"
-verified_by: "tokupedia-team"
+verified_by: tokupedia-team
+created_at: "2026-12-30T00:00:00+09:00"
+updated_at: "2026-12-30T00:00:00+09:00"
 status: active
 related_ids: []

@@ -1,3 +1,4 @@
+schema_version: 1
 id: deal-child-allowance-expanded
 type: deal
 title_ja: "児童手当拡充：高校生年代まで、第3子以降は月30,000円"
@@ -6,20 +7,33 @@ category: parenting-education
 tags: ["児童手当", "子育て支援"]
 merchant: "こども家庭庁（制度）"
 grade: S
-value_jpy_estimate: 180000
+value_min_jpy: null
+value_max_jpy: 180000
+required_spend_jpy: null
+certainty: estimated
+deadlines: []
 region: "全国"
 eligibility:
-  - "高校生年代までの子どもを養育する保護者（所得制限なし）"
+- "高校生年代までの子どもを養育する保護者（所得制限なし）"
+eligibility_structured:
+  region_codes: [JP]
+  new_customer_only: false
+  requires: []
+  household:
+    has_child: true
 steps:
-  - "居住する市区町村に児童手当の認定請求をする"
-  - "出生・転入等の際は速やかに申請する"
+- "居住する市区町村に児童手当の認定請求をする"
+- "出生・転入等の際は速やかに申請する"
 risk_notes:
-  - "常青型の制度で期限未定。申請が遅れると遡って支給されない場合がある"
-  - "value_jpy_estimateは子ども1人・月15,000円×12ヶ月の試算であり、年齢・人数により異なる"
-  - "第3子以降の数え方には兄姉の年齢等の条件がある"
+- "常青型の制度で期限未定。申請が遅れると遡って支給されない場合がある"
+- "金額は子ども1人・月15,000円×12ヶ月の試算であり、年齢・人数により異なる"
+- "第3子以降の数え方には兄姉の年齢等の条件がある"
 source_urls:
-  - "https://cfa.go.jp/policies/kokoseido/jidouteate/mottoouen"
+- "https://cfa.go.jp/policies/kokoseido/jidouteate/mottoouen"
+verification_status: verified
 verified_at: "2026-12-30"
-verified_by: "tokupedia-team"
+verified_by: tokupedia-team
+created_at: "2026-12-30T00:00:00+09:00"
+updated_at: "2026-12-30T00:00:00+09:00"
 status: active
 related_ids: []

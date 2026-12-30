@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="検索" description="トクペディアのお得情報と攻略ガイドを検索。" current="search" noIndex>
+  <h1>検索</h1>
+  <p class="lead">お得情報と攻略ガイドをキーワードで検索できます。</p>
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  <div id="search"></div>
+  <p class="empty-note" id="search-fallback" hidden>
+    検索インデックスを読み込めませんでした。
+    <a href="/deals/">お得情報</a> / <a href="/guides/">攻略ガイド</a> の一覧からお探しください。
+  </p>
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    (function () {
+      function init() {
+        if (window.PagefindUI) {
+          new window.PagefindUI({
+            element: "#search",
+            showSubResults: true,
+            showImages: false,
+            translations: {
+              placeholder: "キーワードを入力（例: 楽天カード、ふるさと納税）",
+              clear_search: "クリア",
+              load_more: "もっと見る",
+              search_label: "このサイトを検索",
+              filters_label: "絞り込み",
+              zero_results: "「[SEARCH_TERM]」に一致する結果はありませんでした",
+              many_results: "「[SEARCH_TERM]」の検索結果: [COUNT]件",
+              one_result: "「[SEARCH_TERM]」の検索結果: [COUNT]件",
+              alt_search: "「[SEARCH_TERM]」に一致する結果はありませんでした。代わりに「[DIFFERENT_TERM]」の結果を表示しています",
+              search_suggestion: "「[SEARCH_TERM]」に一致する結果はありませんでした。次の検索をお試しください:",
+              searching: "「[SEARCH_TERM]」を検索中…",
+            },
+          });
+        } else {
+          document.getElementById("search-fallback").hidden = false;
+        }
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</Base>

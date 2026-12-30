@@ -1,28 +1,44 @@
+schema_version: 1
 id: deal-jal-new-year-sale-2027
 type: deal
 title_ja: "JALunLun新春セール2027：2027年1月4日〜20日に航空券・宿泊タイムセール"
 summary_ja: "2027年1月4日から20日まで、JALの航空券・宿泊タイムセールやマイルが当たるキャンペーンが順次実施される"
 category: travel-leisure
-tags: ["航空券", "セール", "JAL"]
+tags: ["航空券", "セール", JAL]
 merchant: "日本航空（JAL）"
 grade: A
-value_jpy_estimate: 10000
+value_min_jpy: null
+value_max_jpy: 10000
+required_spend_jpy: null
+certainty: estimated
 start_at: "2027-01-04T00:00:00+09:00"
 end_at: "2027-01-20T23:59:59+09:00"
+deadlines:
+- kind: purchase
+  at: "2027-01-20T23:59:59+09:00"
+  label_ja: "セール終了"
 region: "全国"
 eligibility:
-  - "JAL公式サイト等で予約する方（企画ごとに条件が異なる）"
+- "JAL公式サイト等で予約する方（企画ごとに条件が異なる）"
+eligibility_structured:
+  region_codes: [JP]
+  new_customer_only: false
+  requires: []
+  household: null
 steps:
-  - "公式特設ページで企画ごとの開始日時・条件を確認する"
-  - "販売開始後に航空券・宿泊等を予約する"
+- "公式特設ページで企画ごとの開始日時・条件を確認する"
+- "販売開始後に航空券・宿泊等を予約する"
 risk_notes:
-  - "2026年12月30日時点では開始前の予告段階。国内線タイムセール等の詳細・価格は未発表のため要確認"
-  - "value_jpy_estimateは割引額の概算であり、企画・路線により大きく異なる"
-  - "人気路線は早期に売り切れる場合がある"
+- "2026年12月30日時点では開始前の予告段階。国内線タイムセール等の詳細・価格は未発表のため要確認"
+- "金額は割引額の概算であり、企画・路線により大きく異なる"
+- "人気路線は早期に売り切れる場合がある"
 source_urls:
-  - "https://jal.co.jp/ja-jp/campaign/mileage.html"
-  - "https://www.jal.co.jp/jp/ja/campaign/new-year/"
+- "https://jal.co.jp/ja-jp/campaign/mileage.html"
+- "https://www.jal.co.jp/jp/ja/campaign/new-year/"
+verification_status: verified
 verified_at: "2026-12-30"
-verified_by: "tokupedia-team"
+verified_by: tokupedia-team
+created_at: "2026-12-30T00:00:00+09:00"
+updated_at: "2026-12-30T00:00:00+09:00"
 status: active
 related_ids: []

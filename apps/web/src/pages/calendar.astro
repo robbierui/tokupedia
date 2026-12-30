@@ -1,0 +1,69 @@
+---
+import Base from "../layouts/Base.astro";
+import {
+  DEADLINE_KIND_LABEL,
+  calendarEvents,
+  dealUrl,
+  fmtDateTime,
+  type CalendarEvent,
+} from "../lib/data";
+
+const events = calendarEvents();
+const now = Date.now();
+
+const monthFmt = new Intl.DateTimeFormat("ja-JP", {
+  timeZone: "Asia/Tokyo",
+  year: "numeric",
+  month: "long",
+});
+const dayFmt = new Intl.DateTimeFormat("ja-JP", {
+  timeZone: "Asia/Tokyo",
+  month: "numeric",
+  day: "numeric",
+  weekday: "short",
+});
+
+const byMonth = new Map<string, CalendarEvent[]>();
+for (const e of events) {
+  const key = monthFmt.format(new Date(e.at));
+  byMonth.set(key, [...(byMonth.get(key) ?? []), e]);
+}
+const upcomingCount = events.filter((e) => new Date(e.at).getTime() >= now).length;
+---
+
+<Base title="カレンダー" description="お得情報の締切・終了日・権利確定日などを月ごとに一覧。ICSダウンロード対応。" current="calendar">
+  <h1>カレンダー</h1>
+  <p class="lead">
+    お得情報の締切・終了日を月ごとにまとめています（今後の予定 {upcomingCount}件）。
+    カレンダーアプリに取り込めるICSファイルも配布しています。
+  </p>
+  <p>
+    <a class="chip" href="/api/calendar.ics" download>ICSをダウンロード</a>
+  </p>
+
+  {events.length === 0 && <p class="empty-note">登録されている締切はまだありません。</p>}
+
+  {[...byMonth.entries()].map(([month, monthEvents]) => (
+    <section class="cal-month">
+      <h2>{month}</h2>
+      <ul class="cal-list">
+        {monthEvents.map((e) => {
+          const past = new Date(e.at).getTime() < now;
+          return (
+            <li class:list={["cal-item", { "is-past": past }]}>
+              <span class="cal-date">
+                {dayFmt.format(new Date(e.at))}
+                <small>{e.label_ja || DEADLINE_KIND_LABEL[e.kind] || "締切"}{past ? "（終了）" : ""}</small>
+              </span>
+              <span class="cal-body">
+                <a class="title" href={dealUrl(e.deal)}>{e.deal.title_ja}</a>
+                <br />
+                <small>{fmtDateTime(e.at)} / {e.deal.merchant}</small>
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+</Base>

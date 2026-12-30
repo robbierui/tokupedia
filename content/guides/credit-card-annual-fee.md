@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: guide-credit-card-annual-fee
 type: guide
 title_ja: "クレジットカード年会費無料条件一覧"
@@ -6,15 +7,17 @@ summary_ja: "主要クレジットカードの年会費と無料条件（永年�
 category: money
 tags: ["クレジットカード", "年会費", "ETCカード"]
 source_urls:
-  - "https://www.rakuten-card.co.jp/"
-  - "https://www.eposcard.co.jp/"
-  - "https://www.smbc-card.com/"
-  - "https://www.jcb.co.jp/"
-  - "https://d-card.jp/"
-  - "https://www.aeon.co.jp/creditcard/"
+- "https://www.rakuten-card.co.jp/"
+- "https://www.eposcard.co.jp/"
+- "https://www.smbc-card.com/"
+- "https://www.jcb.co.jp/"
+- "https://d-card.jp/"
+- "https://www.aeon.co.jp/creditcard/"
+verification_status: verified
 verified_at: "2026-12-30"
-verified_by: "tokupedia-team"
-updated_at: "2026-12-30"
+verified_by: tokupedia-team
+created_at: "2026-12-30T00:00:00+09:00"
+updated_at: "2026-12-30T00:00:00+09:00"
 status: published
 ---
 # クレジットカード年会費無料条件一覧

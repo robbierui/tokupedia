@@ -1,4 +1,5 @@
 ---
+schema_version: 1
 id: guide-payment-by-store
 type: guide
 title_ja: "店舗別決済攻略：どの店でどの支払い方法が一番得か"
@@ -6,15 +7,17 @@ summary_ja: "コンビニ・スーパー・ドラッグストア・ECなど店�
 category: shopping-food
 tags: ["決済", "クレジットカード", "QR決済", "ポイント"]
 source_urls:
-  - "https://www.smbc-card.com/"
-  - "https://www.rakuten-card.co.jp/"
-  - "https://pay.rakuten.co.jp/"
-  - "https://paypay.ne.jp/"
-  - "https://www.aeon.co.jp/"
-  - "https://www.welcia-yakkyoku.co.jp/"
+- "https://www.smbc-card.com/"
+- "https://www.rakuten-card.co.jp/"
+- "https://pay.rakuten.co.jp/"
+- "https://paypay.ne.jp/"
+- "https://www.aeon.co.jp/"
+- "https://www.welcia-yakkyoku.co.jp/"
+verification_status: verified
 verified_at: "2026-12-30"
-verified_by: "tokupedia-team"
-updated_at: "2026-12-30"
+verified_by: tokupedia-team
+created_at: "2026-12-30T00:00:00+09:00"
+updated_at: "2026-12-30T00:00:00+09:00"
 status: published
 ---
 # 店舗別決済攻略：どの店でどの支払い方法が一番得か
