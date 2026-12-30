@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import DealCard from "../../components/DealCard.astro";
 import FavButton from "../../components/FavButton.astro";
 import Comments from "../../components/Comments.astro";
+import ShareButtons from "../../components/ShareButtons.astro";
 import {
   CERTAINTY_LABEL,
   DEADLINE_KIND_LABEL,
@@ -57,6 +58,7 @@ const hostOf = (u: string) => {
     <p class="lead">{deal.summary_ja}</p>
     <div class="detail-actions">
       <FavButton id={deal.id} type="deal" title={deal.title_ja} url={dealUrl(deal)} inline />
+      <ShareButtons title={deal.title_ja} />
     </div>
   </div>
 
@@ -188,5 +190,6 @@ const hostOf = (u: string) => {
     条件・金額は変更されることがあります。申し込み前に公式ソースで最新情報をご確認ください。
     広告・アフィリエイトリンクは含まれていません。
   </p>
+  <ShareButtons title={deal.title_ja} />
   <Comments />
 </Base>

@@ -1,0 +1,97 @@
+---
+/** SNSシェアボタン（X / LINE / Threads / Facebook / リンクコピー / 端末の共有）。 */
+interface Props {
+  title: string;
+  /** 絶対URL。省略時はクライアント側で location.href を使う。 */
+  url?: string;
+}
+const { title, url } = Astro.props;
+---
+
+<div class="share" data-share data-share-title={title} data-share-url={url ?? ""}>
+  <span class="share-label">シェア</span>
+  <a class="share-btn x" data-share-x target="_blank" rel="noopener" aria-label="Xでシェア">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20z"/></svg>
+    <span>X</span>
+  </a>
+  <a class="share-btn line" data-share-line target="_blank" rel="noopener" aria-label="LINEでシェア">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.4 7.2 8 7.9.3.1.7.2.8.5.1.2.1.6 0 .8l-.1.8c0 .2-.2.9.8.5 1-.4 5.4-3.2 7.4-5.5 1.4-1.5 2.1-3.1 2.1-5C22 6.6 17.5 3 12 3z"/></svg>
+    <span>LINE</span>
+  </a>
+  <a class="share-btn threads" data-share-threads target="_blank" rel="noopener" aria-label="Threadsでシェア">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm3.6 13.7c-.5 1.1-1.5 1.7-2.8 1.7-2 0-3.3-1.5-3.3-3.9 0-2.6 1.5-4.3 3.6-4.3 1.5 0 2.6.9 3 2.3l-1.7.4c-.2-.8-.7-1.2-1.4-1.2-1 0-1.7 1.1-1.7 2.8s.6 2.6 1.6 2.6c.6 0 1-.3 1.2-.8l.3-1.6h-1.6V12h3.3l-.5 3.7z"/></svg>
+    <span>Threads</span>
+  </a>
+  <a class="share-btn fb" data-share-fb target="_blank" rel="noopener" aria-label="Facebookでシェア">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.7-1.6h1.5V4.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.7H7.8V14h2.7v8h3z"/></svg>
+    <span>Facebook</span>
+  </a>
+  <button class="share-btn copy" type="button" data-share-copy aria-label="リンクをコピー">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7-7.1L11.4 5.6"/><path d="M14 10a5 5 0 0 0-7.1 0L4.1 12.8a5 5 0 0 0 7 7.1l1.5-1.5"/></svg>
+    <span data-copy-label>コピー</span>
+  </button>
+  <button class="share-btn native" type="button" data-share-native hidden aria-label="端末の共有メニューでシェア">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"/><path d="m7 8 5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+    <span>共有</span>
+  </button>
+</div>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll("[data-share]").forEach(function (root) {
+      if (root.dataset.shareInit) return;
+      root.dataset.shareInit = "1";
+      var title = root.getAttribute("data-share-title") || document.title;
+      var url = root.getAttribute("data-share-url") || location.href;
+      var text = title + " | トクペディア";
+      var enc = encodeURIComponent;
+      var x = root.querySelector("[data-share-x]");
+      if (x) x.href = "https://twitter.com/intent/tweet?text=" + enc(text) + "&url=" + enc(url);
+      var line = root.querySelector("[data-share-line]");
+      if (line) line.href = "https://social-plugins.line.me/lineit/share?url=" + enc(url);
+      var th = root.querySelector("[data-share-threads]");
+      if (th) th.href = "https://www.threads.net/intent/post?text=" + enc(text + "\n" + url);
+      var fb = root.querySelector("[data-share-fb]");
+      if (fb) fb.href = "https://www.facebook.com/sharer/sharer.php?u=" + enc(url);
+      var copy = root.querySelector("[data-share-copy]");
+      if (copy) {
+        copy.addEventListener("click", function () {
+          var label = copy.querySelector("[data-copy-label]");
+          function done() {
+            if (label) {
+              label.textContent = "コピー済み";
+              setTimeout(function () { label.textContent = "コピー"; }, 1800);
+            }
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(function () {});
+          }
+        });
+      }
+      var native = root.querySelector("[data-share-native]");
+      if (native && navigator.share) {
+        native.hidden = false;
+        native.addEventListener("click", function () {
+          navigator.share({ title: text, url: url }).catch(function () {});
+        });
+      }
+    });
+  })();
+</script>
+
+<style>
+  .share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin: 0.9rem 0; }
+  .share-label { font-size: 0.82rem; font-weight: 700; color: var(--muted, #6b7280); margin-right: 0.15rem; }
+  .share-btn {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    padding: 6px 12px; border-radius: 999px; font-size: 0.83rem; font-weight: 600;
+    text-decoration: none; cursor: pointer; font-family: inherit;
+    border: 1px solid var(--border, #e5e7eb); background: var(--surface, #fff); color: var(--text, #111827);
+    transition: transform 0.12s ease, filter 0.12s ease;
+  }
+  .share-btn:hover { transform: translateY(-1px); filter: brightness(0.97); }
+  .share-btn.x { background: #000; color: #fff; border-color: #000; }
+  .share-btn.line { background: #06c755; color: #fff; border-color: #06c755; }
+  .share-btn.threads { background: #101010; color: #fff; border-color: #101010; }
+  .share-btn.fb { background: #1877f2; color: #fff; border-color: #1877f2; }
+</style>

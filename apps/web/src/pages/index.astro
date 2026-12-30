@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import DealCard from "../components/DealCard.astro";
 import GuideCard from "../components/GuideCard.astro";
+import ShareButtons from "../components/ShareButtons.astro";
 import {
   DEADLINE_KIND_LABEL,
   categoriesWithDeals,
@@ -41,6 +42,7 @@ const cats = categoriesWithDeals();
       <span><b>{cats.length}</b>カテゴリ掲載中</span>
     </div>
     <a class="cta" href="/deals/">🔥 お得情報を見る</a>
+    <ShareButtons title="日本で暮らす人のための、お得と攻略" url="https://tokupedia.pages.dev/" />
   </section>
 
   <div class="home-grid">

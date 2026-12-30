@@ -3,6 +3,7 @@ import { marked } from "marked";
 import Base from "../../layouts/Base.astro";
 import FavButton from "../../components/FavButton.astro";
 import Comments from "../../components/Comments.astro";
+import ShareButtons from "../../components/ShareButtons.astro";
 import {
   categoryLabel,
   fmtDate,
@@ -67,6 +68,7 @@ const hostOf = (u: string) => {
     <p class="lead">{guide.summary_ja}</p>
     <div class="detail-actions">
       <FavButton id={guide.id} type="guide" title={guide.title_ja} url={guideUrl(guide)} inline />
+      <ShareButtons title={guide.title_ja} />
     </div>
   </div>
 
@@ -111,5 +113,6 @@ const hostOf = (u: string) => {
     制度・条件は変更されることがあります。手続き前に公式ソースで最新情報をご確認ください。
     広告・アフィリエイトリンクは含まれていません。
   </p>
+  <ShareButtons title={guide.title_ja} />
   <Comments />
 </Base>
