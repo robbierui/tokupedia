@@ -5,18 +5,25 @@ import GuideCard from "../components/GuideCard.astro";
 import {
   DEADLINE_KIND_LABEL,
   categoriesWithDeals,
+  categoryVisual,
   dealUrl,
   effectiveStatus,
   fmtDate,
   getDeals,
   getGuides,
+  guideUrl,
   upcomingEvents,
+  valueRangeLabel,
 } from "../lib/data";
 
 const deals = getDeals();
 const guides = getGuides();
 const active = deals.filter((d) => effectiveStatus(d) === "active");
 const featured = active.filter((d) => d.grade === "S" || d.grade === "A").slice(0, 6);
+const feed = active.slice(0, 12);
+const ranking = [...active]
+  .sort((a, b) => (b.value_max_jpy ?? 0) - (a.value_max_jpy ?? 0))
+  .slice(0, 5);
 const soon = upcomingEvents(5);
 const cats = categoriesWithDeals();
 ---
@@ -29,53 +36,98 @@ const cats = categoriesWithDeals();
       広告・アフィリエイトはありません。
     </p>
     <div class="stats">
-      <span><b>{active.length}件</b>開催中のお得情報</span>
-      <span><b>{guides.length}本</b>攻略ガイド</span>
-      <span><b>{cats.length}カテゴリ</b>掲載中</span>
+      <span><b>{active.length}</b>件 開催中のお得情報</span>
+      <span><b>{guides.length}</b>本 攻略ガイド</span>
+      <span><b>{cats.length}</b>カテゴリ掲載中</span>
     </div>
-    <a class="cta" href="/deals/">お得情報を見る</a>
+    <a class="cta" href="/deals/">🔥 お得情報を見る</a>
   </section>
 
-  <h2>注目の精選（S・Aランク）</h2>
-  {featured.length > 0 ? (
-    <ul class="card-list two">
-      {featured.map((deal) => <DealCard deal={deal} />)}
-    </ul>
-  ) : (
-    <p class="empty-note">現在、精選のお得情報はありません。</p>
-  )}
-  <a class="more-link" href="/deals/">お得情報をすべて見る →</a>
+  <div class="home-grid">
+    <div>
+      <h2>注目の精選（S・Aランク）</h2>
+      {featured.length > 0 ? (
+        <ul class="card-list two">
+          {featured.map((deal) => <DealCard deal={deal} featured />)}
+        </ul>
+      ) : (
+        <p class="empty-note">現在、精選のお得情報はありません。</p>
+      )}
 
-  {soon.length > 0 && (
-    <>
-      <h2>まもなく締切</h2>
-      <ul class="cal-list">
-        {soon.map((e) => (
-          <li class="cal-item">
-            <span class="cal-date">{fmtDate(e.at)}<small>{e.label_ja || DEADLINE_KIND_LABEL[e.kind]}</small></span>
-            <span class="cal-body">
-              <a class="title" href={dealUrl(e.deal)}>{e.deal.title_ja}</a>
-            </span>
-          </li>
-        ))}
+      <h2>お得情報フィード</h2>
+      <ul class="card-list">
+        {feed.map((deal) => <DealCard deal={deal} />)}
       </ul>
-      <a class="more-link" href="/calendar/">カレンダーで締切を一覧する →</a>
-    </>
-  )}
+      <a class="more-link" href="/deals/">お得情報をすべて見る →</a>
 
-  <h2>カテゴリから探す</h2>
-  <ul class="chips">
-    {cats.map((c) => (
-      <li>
-        <a class="chip" href={`/deals/?cat=${c.id}`}>{c.label_ja}<span class="count">{c.dealCount}件</span></a>
-      </li>
-    ))}
-  </ul>
+      <h2>カテゴリから探す</h2>
+      <ul class="cat-grid">
+        {cats.map((c) => {
+          const vis = categoryVisual(c.id);
+          return (
+            <li>
+              <a class="cat-tile" href={`/deals/?cat=${c.id}`}>
+                <span class="ico" style={`background:${vis.tint}`}>{vis.emoji}</span>
+                <span>{c.label_ja}<small>お得 {c.dealCount}件 / 攻略 {c.guideCount}本</small></span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
 
-  <h2>攻略ガイド</h2>
-  <p class="lead">決済手段の選び方、チャージ路線図、ポイント交換など、長く使える定番コンテンツです。</p>
-  <ul class="card-list two">
-    {guides.slice(0, 4).map((doc) => <GuideCard guide={doc.guide} />)}
-  </ul>
-  <a class="more-link" href="/guides/">攻略ガイドをすべて見る →</a>
+      <h2>攻略ガイド</h2>
+      <p class="lead">決済手段の選び方、チャージ路線図、ポイント交換など、長く使える定番コンテンツです。</p>
+      <ul class="card-list two">
+        {guides.slice(0, 4).map((doc) => <GuideCard guide={doc.guide} />)}
+      </ul>
+      <a class="more-link" href="/guides/">攻略ガイドをすべて見る →</a>
+    </div>
+
+    <aside>
+      <div class="side-box">
+        <h2>🏆 お得額ランキング</h2>
+        <ol class="rank-list">
+          {ranking.map((deal, i) => (
+            <li>
+              <span class="no">{i + 1}</span>
+              <span>
+                <a href={dealUrl(deal)}>{deal.title_ja}</a>
+                <span class="sub">{valueRangeLabel(deal)} / {deal.merchant}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      {soon.length > 0 && (
+        <div class="side-box">
+          <h2>⏳ まもなく締切</h2>
+          <ol class="rank-list">
+            {soon.map((e, i) => (
+              <li>
+                <span class="no">{i + 1}</span>
+                <span>
+                  <a href={dealUrl(e.deal)}>{e.deal.title_ja}</a>
+                  <span class="sub">{fmtDate(e.at)} {e.label_ja || DEADLINE_KIND_LABEL[e.kind]}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <a class="more-link" href="/calendar/">カレンダーで一覧 →</a>
+        </div>
+      )}
+
+      <div class="side-box">
+        <h2>📘 定番攻略ガイド</h2>
+        <ol class="rank-list">
+          {guides.slice(0, 3).map((doc, i) => (
+            <li>
+              <span class="no">{i + 1}</span>
+              <span><a href={guideUrl(doc.guide)}>{doc.guide.title_ja}</a></span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </aside>
+  </div>
 </Base>

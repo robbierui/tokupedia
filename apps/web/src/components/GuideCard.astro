@@ -1,21 +1,29 @@
 ---
-import { categoryLabel, fmtDate, guideUrl, type Guide } from "../lib/data";
+import { categoryLabel, categoryVisual, fmtDate, guideUrl, type Guide } from "../lib/data";
 import FavButton from "./FavButton.astro";
 
 interface Props { guide: Guide }
 const { guide } = Astro.props;
 const url = guideUrl(guide);
+const vis = categoryVisual(guide.category);
 ---
 
 <li>
   <article class="card" data-category={guide.category}>
-    <div class="meta">
-      <span class="badge">攻略ガイド</span>
-      <span class="badge plain">{categoryLabel(guide.category)}</span>
-      {guide.verified_at && <span>確認日 {fmtDate(guide.verified_at)}</span>}
+    <a class="thumb" href={url} style={`background:${vis.tint}`} aria-hidden="true" tabindex="-1">
+      <span>{vis.emoji}</span>
+    </a>
+    <div class="card-body">
+      <div class="value-row">
+        <span class="badge">📘 攻略ガイド</span>
+        {guide.verified_at && <span class="deadline-pill">確認日 {fmtDate(guide.verified_at)}</span>}
+      </div>
+      <h3><a href={url}>{guide.title_ja}</a></h3>
+      <p class="summary">{guide.summary_ja}</p>
+      <div class="meta">
+        <span class="badge plain" style={`background:${vis.tint};color:${vis.deep}`}>{vis.emoji} {categoryLabel(guide.category)}</span>
+      </div>
     </div>
-    <h3><a href={url}>{guide.title_ja}</a></h3>
-    <p class="summary">{guide.summary_ja}</p>
     <FavButton id={guide.id} type="guide" title={guide.title_ja} url={url} />
   </article>
 </li>

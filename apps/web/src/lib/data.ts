@@ -295,3 +295,21 @@ export function upcomingEvents(limit: number): CalendarEvent[] {
     .filter((e) => new Date(e.at).getTime() >= now)
     .slice(0, limit);
 }
+
+/** Category visual identity: emoji + tint/deep colors (no image assets). */
+export const CATEGORY_VISUAL: Record<string, { emoji: string; tint: string; deep: string }> = {
+  "points": { emoji: "🪙", tint: "#FFF7ED", deep: "#C2410C" },
+  "money": { emoji: "💴", tint: "#EFF6FF", deep: "#1D4ED8" },
+  "telecom-infra": { emoji: "📱", tint: "#F0FDFA", deep: "#0F766E" },
+  "shopping-food": { emoji: "🛒", tint: "#FFF1F2", deep: "#BE123C" },
+  "travel-leisure": { emoji: "✈️", tint: "#ECFEFF", deep: "#0E7490" },
+  "government": { emoji: "🏛️", tint: "#EEF2FF", deep: "#4338CA" },
+  "car": { emoji: "🚗", tint: "#F1F5F9", deep: "#334155" },
+  "housing": { emoji: "🏠", tint: "#FDF4FF", deep: "#A21CAF" },
+  "subscription": { emoji: "🎬", tint: "#F5F3FF", deep: "#6D28D9" },
+  "parenting-education": { emoji: "🧸", tint: "#FFF7ED", deep: "#9A3412" },
+  "pet": { emoji: "🐾", tint: "#FEFCE8", deep: "#A16207" },
+};
+export function categoryVisual(id: string) {
+  return CATEGORY_VISUAL[id] ?? { emoji: "🏷️", tint: "#F3F4F6", deep: "#4B5563" };
+}

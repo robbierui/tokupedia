@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { CATEGORIES, categoryVisual } from "../lib/data";
 
 interface Props {
   title: string;
@@ -52,6 +53,13 @@ const desc =
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"></path></svg>
           </a>
         </nav>
+      </div>
+      <div class="cat-bar" aria-label="カテゴリ">
+        <div class="wrap">
+          {CATEGORIES.map((c) => (
+            <a href={`/deals/?cat=${c.id}`}>{categoryVisual(c.id).emoji} {c.label_ja}</a>
+          ))}
+        </div>
       </div>
     </header>
 
