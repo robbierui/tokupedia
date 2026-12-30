@@ -1,0 +1,11 @@
+{
+  "name": "tokupedia",
+  "private": true,
+  "version": "0.1.0",
+  "description": "トクペディア — 日本在住者向けお得情報 + くらしの攻略",
+  "license": "MIT",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "validate": "python3 tools/validate.py"
+  }
+}
