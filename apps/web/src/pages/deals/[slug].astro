@@ -5,8 +5,11 @@ import FavButton from "../../components/FavButton.astro";
 import Comments from "../../components/Comments.astro";
 import ShareButtons from "../../components/ShareButtons.astro";
 import {
+  CERTAINTY_BADGE,
   CERTAINTY_LABEL,
   DEADLINE_KIND_LABEL,
+  GRADE_LABEL,
+  correctionUrl,
   STATUS_LABEL,
   categoryLabel,
   dealUrl,
@@ -37,17 +40,18 @@ const related = resolveRelated(deal.related_ids);
 const sameCategory = getDeals()
   .filter((d) => d.category === deal.category && d.id !== deal.id)
   .slice(0, 3);
+const ended = status === "expired" || status === "archived" || status === "needs_review";
 const hostOf = (u: string) => {
   try { return new URL(u).hostname; } catch { return u; }
 };
 ---
 
-<Base title={deal.title_ja} description={deal.summary_ja} current="deals">
+<Base title={deal.title_ja} description={deal.summary_ja} current="deals" noIndex={ended}>
   <p class="breadcrumb"><a href="/deals/">お得情報</a> / {categoryLabel(deal.category)}</p>
 
   <div class="detail-head">
     <div class="meta">
-      {deal.grade && <span class:list={["badge", "grade", `grade-${deal.grade}`]}>{deal.grade}ランク</span>}
+      {deal.grade && <span class:list={["badge", "grade", `grade-${deal.grade}`]}>{GRADE_LABEL[deal.grade] ?? `${deal.grade}ランク`}</span>}
       <span class="badge plain">{categoryLabel(deal.category)}</span>
       <span>{deal.merchant}</span>
       <span class:list={["badge", status === "active" ? "" : status === "needs_review" ? "review" : "ended"]}>
@@ -61,6 +65,13 @@ const hostOf = (u: string) => {
       <ShareButtons title={deal.title_ja} />
     </div>
   </div>
+
+  <p class="trust-band">
+    <span>✓ 確認日 <b>{deal.verified_at ? fmtDate(deal.verified_at) : "未確認"}</b></span>
+    <span>公式出典 <b>{deal.source_urls.length}件</b></span>
+    <span>お得額は<b>{CERTAINTY_BADGE[deal.certainty] ?? deal.certainty}</b>（{CERTAINTY_LABEL[deal.certainty] ?? deal.certainty}）</span>
+    <a href={correctionUrl(deal.title_ja, dealUrl(deal))} rel="noopener noreferrer" target="_blank">誤りを報告</a>
+  </p>
 
   <h2>概要</h2>
   <table class="info-table">
@@ -114,6 +125,17 @@ const hostOf = (u: string) => {
     <p>対象条件の詳細は公式ページをご確認ください。</p>
   )}
 
+  {(deal.risk_notes?.length ?? 0) > 0 && (
+    <>
+      <h2>⚠️ 注意点（申し込み前に確認）</h2>
+      <div class="note-box">
+        <ul>
+          {deal.risk_notes?.map((note) => <li>{note}</li>)}
+        </ul>
+      </div>
+    </>
+  )}
+
   {deal.steps.length > 0 && (
     <>
       <h2>手順</h2>
@@ -140,16 +162,6 @@ const hostOf = (u: string) => {
     </>
   )}
 
-  {(deal.risk_notes?.length ?? 0) > 0 && (
-    <>
-      <h2>注意点</h2>
-      <div class="note-box">
-        <ul>
-          {deal.risk_notes?.map((note) => <li>{note}</li>)}
-        </ul>
-      </div>
-    </>
-  )}
 
   {deal.source_urls.length > 0 && (
     <>

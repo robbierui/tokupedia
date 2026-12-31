@@ -78,6 +78,8 @@ export interface Deal extends BaseContent {
 export interface Guide extends BaseContent {
   type: "guide";
   status: GuideStatus;
+  /** True while high-risk unverified figures remain: emit robots noindex. */
+  noindex?: boolean;
 }
 
 /** Effective status: archived/needs_review are manual; expired derives from end_at. */

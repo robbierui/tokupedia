@@ -8,9 +8,11 @@ interface Props {
   current?: "deals" | "guides" | "calendar" | "search" | "favorites" | "home" | "privacy" | "mcp";
   /** Exclude this page from the Pagefind index (search/favorites). */
   noIndex?: boolean;
+  /** Emit <meta name="robots" content="noindex,follow"> (high-risk guides). */
+  robotsNoindex?: boolean;
 }
 
-const { title, description, current, noIndex = false } = Astro.props;
+const { title, description, current, noIndex = false, robotsNoindex = false } = Astro.props;
 const pageTitle =
   title === "トクペディア"
     ? "トクペディア | 日本在住者向けお得情報とくらしの攻略"
@@ -27,6 +29,7 @@ const desc =
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={desc} />
+    {robotsNoindex && <meta name="robots" content="noindex,follow" />}
     <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#0f766e" />

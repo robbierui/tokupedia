@@ -6,6 +6,7 @@ import Comments from "../../components/Comments.astro";
 import ShareButtons from "../../components/ShareButtons.astro";
 import {
   categoryLabel,
+  correctionUrl,
   fmtDate,
   getGuides,
   guideUrl,
@@ -49,12 +50,13 @@ const html = rendered.replace(/<h2>([\s\S]*?)<\/h2>/g, (_m, inner: string) => {
 });
 
 const related = resolveRelated(guide.related_ids);
+const unverifiedCount = (body.match(/要確認/g) ?? []).length;
 const hostOf = (u: string) => {
   try { return new URL(u).hostname; } catch { return u; }
 };
 ---
 
-<Base title={guide.title_ja} description={guide.summary_ja} current="guides">
+<Base title={guide.title_ja} description={guide.summary_ja} current="guides" robotsNoindex={guide.noindex === true}>
   <p class="breadcrumb"><a href="/guides/">攻略ガイド</a> / {categoryLabel(guide.category)}</p>
 
   <div class="detail-head">
@@ -63,6 +65,8 @@ const hostOf = (u: string) => {
       <span class="badge plain">{categoryLabel(guide.category)}</span>
       {guide.verified_at && <span>確認日 {fmtDate(guide.verified_at)}</span>}
       {guide.updated_at && <span>更新日 {fmtDate(guide.updated_at)}</span>}
+      <span>出典{guide.source_urls.length}件</span>
+      <a href={correctionUrl(guide.title_ja, guideUrl(guide))} rel="noopener noreferrer" target="_blank">誤りを報告</a>
     </div>
     <h1>{guide.title_ja}</h1>
     <p class="lead">{guide.summary_ja}</p>
@@ -71,6 +75,13 @@ const hostOf = (u: string) => {
       <ShareButtons title={guide.title_ja} />
     </div>
   </div>
+
+  {unverifiedCount > 0 && (
+    <p class="note-box disclosure">
+      ⚠️ 本記事には未確認（要確認）の数値・条件が{unverifiedCount}件含まれます。
+      金額・期限・対象条件は公式ページで最新情報をご確認のうえご利用ください。確認が取れ次第、順次更新します。
+    </p>
+  )}
 
   {toc.length >= 3 && (
     <nav class="toc" aria-label="目次" data-pagefind-ignore>

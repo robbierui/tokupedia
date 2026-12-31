@@ -19,6 +19,7 @@ verified_by: tokupedia-team
 created_at: "2026-12-30T00:00:00+09:00"
 updated_at: "2026-12-30T00:00:00+09:00"
 status: published
+noindex: true # 高リスク: 金額/期限/資格の未確認数値が多いため、要確認清零まで検索エンジン非掲載
 ---
 # 店舗別決済攻略：どの店でどの支払い方法が一番得か
 

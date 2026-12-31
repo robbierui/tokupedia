@@ -34,7 +34,7 @@ DEAL_REQUIRED = BASE_REQUIRED + ["merchant", "value_min_jpy", "value_max_jpy",
                                  "eligibility", "eligibility_structured", "steps", "status"]
 DEAL_ALLOWED = set(DEAL_REQUIRED) | set(BASE_OPTIONAL) | {"grade", "start_at", "end_at"}
 GUIDE_REQUIRED = BASE_REQUIRED + ["status"]
-GUIDE_ALLOWED = set(GUIDE_REQUIRED) | set(BASE_OPTIONAL)
+GUIDE_ALLOWED = set(GUIDE_REQUIRED) | set(BASE_OPTIONAL) | {"noindex"}
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 DATETIME_JST_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+09:00$")
@@ -203,6 +203,9 @@ def check_deal(c: Checker, data: dict) -> None:
         c.err(f"value_min_jpy ({lo}) must not exceed value_max_jpy ({hi})")
     if "certainty" in data and data["certainty"] not in CERTAINTIES:
         c.err(f"certainty must be one of {sorted(CERTAINTIES)}, got {data['certainty']!r}")
+    # A lottery must never be presented as top-grade certain value.
+    if data.get("certainty") == "lottery" and data.get("grade") == "S":
+        c.err("certainty 'lottery' must not be graded S")
     for field in ("start_at", "end_at"):
         if data.get(field) is not None:
             check_datetime_jst(c, field, data[field])
@@ -247,6 +250,8 @@ def check_deal(c: Checker, data: dict) -> None:
 
 def check_guide(c: Checker, data: dict) -> None:
     check_base(c, data, "guide")
+    if "noindex" in data and not isinstance(data["noindex"], bool):
+        c.err(f"noindex must be true/false, got {data['noindex']!r}")
     if "status" in data and data["status"] not in GUIDE_STATUSES:
         c.err(f"status must be one of {sorted(GUIDE_STATUSES)}, got {data['status']!r}")
 
@@ -315,7 +320,9 @@ def main() -> int:
             seen[item_id] = path.name
     for path, data in items:
         for rel in data.get("related_ids") or []:
-            if isinstance(rel, str) and rel not in seen:
+            if isinstance(rel, str) and rel == data.get("id"):
+                errors.append(f"{path.name}: related_ids must not reference itself")
+            elif isinstance(rel, str) and rel not in seen:
                 errors.append(f"{path.name}: related_ids entry {rel!r} does not exist")
 
     if errors:

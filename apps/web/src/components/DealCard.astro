@@ -1,7 +1,8 @@
 ---
 import {
-  CERTAINTY_LABEL,
+  CERTAINTY_BADGE,
   STATUS_LABEL,
+  eligibilityShort,
   categoryLabel,
   categoryVisual,
   daysUntil,
@@ -21,6 +22,7 @@ const days = daysUntil(deal.end_at);
 const url = dealUrl(deal);
 const vis = categoryVisual(deal.category);
 const soon = !ended && days !== null && days <= 14;
+const eligTags = eligibilityShort(deal);
 ---
 
 <li>
@@ -31,7 +33,8 @@ const soon = !ended && days !== null && days <= 14;
     </a>
     <div class="card-body">
       <div class="value-row">
-        <span class="value">{valueRangeLabel(deal)}<small>（{CERTAINTY_LABEL[deal.certainty] ?? deal.certainty}）</small></span>
+        <span class="value">{valueRangeLabel(deal)}</span>
+        <span class:list={["certainty-badge", `certainty-${deal.certainty}`]}>{CERTAINTY_BADGE[deal.certainty] ?? deal.certainty}</span>
         {deal.end_at && (
           <span class:list={["deadline-pill", { soon }]}>
             {ended ? `${fmtDate(deal.end_at)} 終了` : days !== null && days >= 0 ? `⏳ あと${days}日` : `${fmtDate(deal.end_at)}まで`}
@@ -42,8 +45,10 @@ const soon = !ended && days !== null && days <= 14;
       <p class="summary">{deal.summary_ja}</p>
       <div class="meta">
         <span class="badge plain" style={`background:${vis.tint};color:${vis.deep}`}>{vis.emoji} {categoryLabel(deal.category)}</span>
+        {eligTags.map((t) => <span class="badge elig">{t}</span>)}
         <span>{deal.merchant}</span>
         <span>{deal.region}</span>
+        <span class="trust">確認日 {deal.verified_at ? fmtDate(deal.verified_at) : "未確認"}・出典{deal.source_urls.length}件</span>
         {ended && <span class="badge ended">{STATUS_LABEL[status]}</span>}
         {status === "needs_review" && <span class="badge review">{STATUS_LABEL[status]}</span>}
       </div>

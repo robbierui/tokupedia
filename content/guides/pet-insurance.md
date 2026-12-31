@@ -17,6 +17,7 @@ verified_by: tokupedia-team
 created_at: "2026-12-30T00:00:00+09:00"
 updated_at: "2026-12-30T00:00:00+09:00"
 status: published
+noindex: true # 高リスク: 金額/期限/資格の未確認数値が多いため、要確認清零まで検索エンジン非掲載
 ---
 # ペット保険の選び方
 

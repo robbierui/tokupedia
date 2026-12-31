@@ -159,6 +159,52 @@ export const CERTAINTY_LABEL: Record<string, string> = {
   lottery: "抽選",
 };
 
+/** Short micro-badge shown next to the amount on cards (anti expectation-gap). */
+export const CERTAINTY_BADGE: Record<string, string> = {
+  certain: "確定",
+  estimated: "最大・見込み",
+  lottery: "抽選",
+};
+
+export const GRADE_LABEL: Record<string, string> = {
+  S: "Sランク（最優先）",
+  A: "Aランク（おすすめ）",
+  B: "Bランク（条件が合えば）",
+  C: "Cランク（参考）",
+};
+
+/** One-line eligibility tags for cards, derived only from structured data. */
+export function eligibilityShort(deal: Deal): string[] {
+  const es = deal.eligibility_structured;
+  if (!es) return [];
+  const tags: string[] = [];
+  if (es.new_customer_only === true) tags.push("新規限定");
+  for (const req of es.requires ?? []) {
+    if (req === "mynumber-card") tags.push("マイナンバー必須");
+    else if (req === "carrier:mnp") tags.push("MNP限定");
+  }
+  const regions = (es.region_codes ?? []).filter((c) => c !== "JP");
+  if (regions.length > 0) {
+    tags.push(`${regions.map((c) => REGION_LABEL[c] ?? c).join("・")}限定`);
+  }
+  const h = es.household;
+  if (h?.has_child) tags.push("子育て世帯向け");
+  if (h?.has_pet) tags.push("ペット世帯向け");
+  if (h?.has_car) tags.push("車所有者向け");
+  if (h?.homeowner) tags.push("持ち家向け");
+  return tags.slice(0, 2);
+}
+
+/** GitHub issue-form link for reporting an error on a page. */
+export function correctionUrl(pageTitle: string, pagePath: string): string {
+  const params = new URLSearchParams({
+    template: "correction.yml",
+    title: `[誤り報告] ${pageTitle}`,
+    page_url: `https://tokupedia.pages.dev${pagePath}`,
+  });
+  return `https://github.com/robbierui/tokupedia/issues/new?${params}`;
+}
+
 export const STATUS_LABEL: Record<string, string> = {
   active: "開催中",
   expired: "終了済み",

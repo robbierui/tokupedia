@@ -85,9 +85,9 @@ const cats = categoriesWithDeals();
       <a class="more-link" href="/guides/">攻略ガイドをすべて見る →</a>
     </div>
 
-    <aside>
-      <div class="side-box">
-        <h2>🏆 お得額ランキング</h2>
+    <aside class="home-side">
+      <details class="side-box side-collapse" open>
+        <summary><h2>🏆 お得額ランキング</h2></summary>
         <ol class="rank-list">
           {ranking.map((deal, i) => (
             <li>
@@ -99,10 +99,10 @@ const cats = categoriesWithDeals();
             </li>
           ))}
         </ol>
-      </div>
+      </details>
 
       {soon.length > 0 && (
-        <div class="side-box">
+        <div class="side-box side-soon">
           <h2>⏳ まもなく締切</h2>
           <ol class="rank-list">
             {soon.map((e, i) => (
@@ -119,8 +119,8 @@ const cats = categoriesWithDeals();
         </div>
       )}
 
-      <div class="side-box">
-        <h2>📘 定番攻略ガイド</h2>
+      <details class="side-box side-collapse" open>
+        <summary><h2>📘 定番攻略ガイド</h2></summary>
         <ol class="rank-list">
           {guides.slice(0, 3).map((doc, i) => (
             <li>
@@ -129,7 +129,13 @@ const cats = categoriesWithDeals();
             </li>
           ))}
         </ol>
-      </div>
+      </details>
     </aside>
+  <script is:inline>
+    // Mobile: collapse sidebar boxes (deadline box stays open and moves up via CSS order)
+    if (window.matchMedia("(max-width: 959px)").matches) {
+      document.querySelectorAll(".side-collapse").forEach(function (d) { d.removeAttribute("open"); });
+    }
+  </script>
   </div>
 </Base>

@@ -198,3 +198,26 @@ ul.tight li, ol.tight li { margin: 4px 0; }
 .auth-user img { border-radius: 50%; }
 .auth-name { font-size: 0.88rem; font-weight: 600; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 640px) { .auth-name { display: none; } }
+
+/* ---- S包: certainty micro-badge / eligibility tags / trust signals ---- */
+.certainty-badge { flex: none; font-size: 0.7rem; font-weight: 800; line-height: 1; padding: 4px 8px; border-radius: 999px; }
+.certainty-certain { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+.certainty-estimated { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+.certainty-lottery { background: #fdf4ff; color: #a21caf; border: 1px solid #f5d0fe; }
+.badge.elig { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+.card .meta .trust { color: var(--muted); font-size: 0.72rem; }
+.trust-band { display: flex; gap: 8px 18px; flex-wrap: wrap; align-items: center; background: var(--accent-soft); border: 1px solid #ccfbf1; border-radius: var(--radius); padding: 10px 16px; font-size: 0.86rem; color: var(--body); margin: 0 0 4px; }
+.trust-band b { color: var(--accent-dark); }
+.trust-band a { margin-left: auto; font-weight: 700; font-size: 0.82rem; }
+.empty-cats { margin: -4px 0 8px; }
+.empty-cats summary { cursor: pointer; color: var(--muted); font-size: 0.84rem; font-weight: 600; }
+.empty-cats .chips { margin: 8px 0 0; }
+/* sidebar collapse + mobile deadline-first */
+.side-collapse summary { cursor: pointer; list-style: none; }
+.side-collapse summary::-webkit-details-marker { display: none; }
+.side-collapse summary h2 { display: inline-flex; }
+@media (max-width: 959px) {
+  .home-side { display: flex; flex-direction: column; }
+  .home-side .side-soon { order: -1; }
+}
+.note-box.disclosure { margin: 0 0 14px; font-size: 0.88rem; }

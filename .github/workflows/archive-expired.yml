@@ -1,0 +1,36 @@
+name: archive-expired
+on:
+  schedule:
+    - cron: "30 15 * * *" # JST 00:30
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: archive-expired
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r tools/requirements.txt
+      - run: python3 tools/archive_expired.py
+      - run: python3 tools/validate.py
+      - name: Commit and redeploy if anything was archived
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then
+            echo "Nothing to archive."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/deals
+          git commit -m "chore: 終了後7日を過ぎたお得情報をアーカイブ"
+          git push
+          gh workflow run deploy.yml --ref main

@@ -1,0 +1,26 @@
+name: 誤り報告（情報の訂正）
+description: 金額・期限・対象条件などの誤りや、公式情報との違いを報告する
+title: "[誤り報告] "
+labels: ["correction"]
+body:
+  - type: input
+    id: page_url
+    attributes:
+      label: 対象ページのURL
+      placeholder: https://tokupedia.pages.dev/deals/...
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 誤りの内容
+      description: どの記載が、どう違うか教えてください。
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 正しい情報と公式ソース
+      description: 公式ページのURLがあると確認が速くなります。
+    validations:
+      required: false
