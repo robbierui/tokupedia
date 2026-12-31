@@ -5,7 +5,7 @@ import { CATEGORIES, categoryVisual } from "../lib/data";
 interface Props {
   title: string;
   description?: string;
-  current?: "deals" | "guides" | "calendar" | "search" | "favorites" | "home";
+  current?: "deals" | "guides" | "calendar" | "search" | "favorites" | "home" | "privacy" | "mcp";
   /** Exclude this page from the Pagefind index (search/favorites). */
   noIndex?: boolean;
 }
@@ -89,6 +89,7 @@ const desc =
           <a href="/privacy/">プライバシーポリシー</a>
           <a href="/api/deals.json">JSON API</a>
           <a href="/llms.txt">AIアシスタント向け案内</a>
+          <a href="/mcp/">MCPサーバー</a>
         </div>
         <p>
           トクペディアは広告・アフィリエイトなしのオープンソースプロジェクトです。

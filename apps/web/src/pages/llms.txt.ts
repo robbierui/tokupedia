@@ -23,7 +23,21 @@ Generated: ${nowJST()} / Deals: ${getDeals().length} / Guides: ${getGuides().len
 - Human pages: ${SITE_URL}/deals/ , ${SITE_URL}/guides/ , ${SITE_URL}/calendar/
 
 These are static files regenerated on each deploy; poll politely (a few times
-a day is plenty) and cache. An MCP server is planned for Phase 2.
+a day is plenty) and cache.
+
+## MCP server（AIアシスタント向け）
+
+- Endpoint (Streamable HTTP, stateless, read-only, no auth):
+  https://tokupedia-mcp.<account>.workers.dev/mcp
+  (<account> is the operator's workers.dev subdomain — placeholder until
+  published; see ${SITE_URL}/mcp/ for the confirmed URL)
+- Tools: search_deals / match_profile / get_guide / upcoming_deadlines
+- match_profile accepts coarse enum tags only (interest:<category>,
+  household:has_child|has_pet|has_car|homeowner|renter, can:mnp,
+  has:mynumber-card|credit-card|rakuten-account|paypay-account).
+  NEVER send names, addresses, account numbers or free-text personal data.
+- Guide bodies: ${SITE_URL}/api/guides/{slug}.json
+- Assistant skill pack: skills/tokupedia/SKILL.md in the GitHub repo.
 
 ## Field guide / フィールド説明
 

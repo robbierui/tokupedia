@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="AIアシスタント向けMCP" description="個人助理AI向けに、トクペディアのお得情報と攻略ガイドをMCPで提供しています。読み取り専用・認証不要。" current="mcp">
+  <h1>AIアシスタント向け MCP サーバー</h1>
+  <p class="lead">
+    Muse などの個人助理AIが、あなたの状況に合うお得情報を探せるよう、読み取り専用の
+    MCP（Model Context Protocol）サーバーを公開しています。認証不要、個人情報は受け取りません。
+  </p>
+
+  <div class="prose">
+    <h2>接続先</h2>
+    <p>
+      Streamable HTTP エンドポイント：
+      <code>https://tokupedia-mcp.&lt;account&gt;.workers.dev/mcp</code>
+      （<code>&lt;account&gt;</code> は運営アカウントのサブドメイン。確定次第このページと
+      <a href="/llms.txt">llms.txt</a> に記載します）
+    </p>
+    <p>MCP に対応していないアシスタントは、静的JSONを直接読めます：</p>
+    <ul>
+      <li><a href="/api/deals.json">/api/deals.json</a>（お得情報・全フィールド）</li>
+      <li><a href="/api/guides.json">/api/guides.json</a>（攻略ガイド一覧）</li>
+      <li><a href="/llms.txt">/llms.txt</a>（フィールド説明）</li>
+    </ul>
+
+    <h2>ツール（すべて読み取り専用）</h2>
+    <ul>
+      <li><code>search_deals</code> — キーワード・カテゴリ・ランクで開催中のお得情報を検索</li>
+      <li><code>match_profile</code> — 粗い属性タグ（例：<code>household:has_pet</code>、<code>interest:points</code>）でマッチング。自由文や個人情報は受け付けません</li>
+      <li><code>get_guide</code> — 攻略ガイド本文を slug で取得</li>
+      <li><code>upcoming_deadlines</code> — 直近の締切一覧</li>
+    </ul>
+
+    <h2>プライバシーと注意</h2>
+    <ul>
+      <li>認証なし・保存なし・プロフィール送信なし。マッチングはアシスタント側で粗いタグだけを送る設計です</li>
+      <li>各情報には確認日（verified_at）と公式ソースが付いています。申し込み前に必ず公式ページで最新条件をご確認ください</li>
+      <li>マッチ度は申込資格の判定ではありません。条件の原文を必ず確認してください</li>
+    </ul>
+
+    <h2>スキルパック</h2>
+    <p>
+      アシスタント向けの使い方（呼び出しタイミング・タグ一覧・禁止事項）は
+      GitHub リポジトリの <code>skills/tokupedia/SKILL.md</code> にあります。
+    </p>
+  </div>
+</Base>
