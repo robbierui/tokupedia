@@ -1,0 +1,104 @@
+# 通信費見直しガイドの代表ベンチマーク価格（税込・割引前・単身口径）
+# 価格は公式サイトで確認し、確認日と出典URLを必ず記録する。90日超は要再確認。
+schema_version: 1
+verified_at: "2026-12-31"
+stale_after_days: 90
+prices:
+  - brand: "楽天モバイル"
+    plan: "Rakuten最強プラン"
+    category: sim
+    monthly_jpy: "〜3GB 1078 / 〜20GB 2178 / 無制限 3278"
+    conditions: "家族割で各110円引き。Rakuten Link通話無料（対象外番号あり）"
+    source_url: "https://network.mobile.rakuten.co.jp/fee/saikyo-plan/detail"
+    verified_at: "2026-12-31"
+  - brand: "ahamo"
+    plan: "段階制（旧30GBプランは現行でない）"
+    category: sim
+    monthly_jpy: "〜40GB 3135 / 〜60GB 4125 / 〜120GB 5115"
+    conditions: "5分通話無料、事務手数料0円"
+    source_url: "https://ahamo.com/plan/"
+    verified_at: "2026-12-31"
+  - brand: "povo2.0"
+    plan: "基本料0円＋トッピング"
+    category: sim
+    monthly_jpy: "基本料0（3GB/30日 990、30GB/30日 2780等）"
+    conditions: "180日間購入等がないと利用停止の場合あり。0GB時最大128kbps"
+    source_url: "https://povo.jp/spec/detail"
+    verified_at: "2026-12-31"
+  - brand: "LINEMO"
+    plan: "ベストプラン／ベストプランV（旧ミニ・スマホは2024-07-29新規終了）"
+    category: sim
+    monthly_jpy: "ベスト 〜3GB 990・〜10GB 2090 / V 〜30GB 2970"
+    conditions: "Vは5分通話込み。新規/MNP手数料3850円。12ヶ月以内解約は解除料990円/V 1100円"
+    source_url: "https://linemo.jp/plan/"
+    verified_at: "2026-12-31"
+  - brand: "IIJmio"
+    plan: "ギガプラン音声SIM"
+    category: sim
+    monthly_jpy: "5ギガ950 / 10ギガ1400 / 15ギガ1600 / 25ギガ2000"
+    conditions: "通話定額は別途オプション"
+    source_url: "https://www.iijmio.jp/gigaplan/"
+    verified_at: "2026-12-31"
+  - brand: "ドコモ光"
+    plan: "1ギガ 2年定期"
+    category: hikari
+    monthly_jpy: "戸建5720 / マンション4400"
+    conditions: "工事代表28600円＋事務4950円。解約金5500/4180円（更新期間外）"
+    source_url: "https://www.docomo.ne.jp/internet/hikari/charge/"
+    verified_at: "2026-12-31"
+  - brand: "auひかり"
+    plan: "ホーム3年／マンション・ギガ"
+    category: hikari
+    monthly_jpy: "戸建1年目5940 / マンション4785（2027-01-01改定後、口座振替・クレカ割引110円適用時）"
+    conditions: "初期費用ホーム48950円。解約金ホーム4730円/マンションお得プランA 7000円（更新期間外）。改定告知 https://www.au.com/information/notice_internet/service/20261016-01/"
+    source_url: "https://www.au.com/internet/auhikari_1g/charge/zuttogigatoku/"
+    verified_at: "2026-12-31"
+  - brand: "SoftBank光＋"
+    plan: "1ギガ 2年自動更新"
+    category: hikari
+    monthly_jpy: "戸建6050 / マンション4510"
+    conditions: "工事31680円（立会いあり）。解約金は月額相当（更新期間外）"
+    source_url: "https://www.softbank.jp/internet/sbhikari/price/"
+    verified_at: "2026-12-31"
+  - brand: "NURO光"
+    plan: "要確認（公式ページ間で月額口径が不一致）"
+    category: hikari
+    monthly_jpy: null
+    conditions: "契約36ヶ月、工事55000円（36回分割）、解約金3643/2653円は確認済み。月額は確定値として扱わない"
+    source_url: "https://www.nuro.jp/hikari/"
+    verified_at: "2026-12-31"
+  - brand: "楽天ひかり"
+    plan: "2年自動更新"
+    category: hikari
+    monthly_jpy: "戸建5280 / マンション4180"
+    conditions: "工事1980〜22000円。解約金は月額同額（免除条件あり）"
+    source_url: "https://network.mobile.rakuten.co.jp/hikari/terms/important_explanation"
+    verified_at: "2026-12-31"
+  - brand: "東京電力"
+    plan: "従量電灯B（東京エリア）"
+    category: energy
+    monthly_jpy: "基本30A 1176.18 + 従量29.85/36.45/40.54円/kWh"
+    conditions: "燃料費調整・再エネ賦課金別途。2026-11-01改定後"
+    source_url: "https://www.tepco.co.jp/ep/private/plan/chargelist01.html"
+    verified_at: "2026-12-31"
+  - brand: "auでんき"
+    plan: "Mプラン（東京エリア）"
+    category: energy
+    monthly_jpy: "基本30A 1176.17 + 従量29.84/36.44/40.53円/kWh"
+    conditions: "燃料費調整・再エネ賦課金別途"
+    source_url: "https://www.au.com/energy/denki/merit/plan/"
+    verified_at: "2026-12-31"
+  - brand: "楽天でんき"
+    plan: "基本料金なし・市場連動"
+    category: energy
+    monthly_jpy: "東京38.00円/kWh＋市場価格調整"
+    conditions: "市場価格調整あり。再エネ賦課金別途。エリア別単価"
+    source_url: "https://energy.rakuten.co.jp/electricity/terms/fee.html"
+    verified_at: "2026-12-31"
+  - brand: "東京ガス"
+    plan: "一般料金 B表（東京地区）"
+    category: energy
+    monthly_jpy: "基本1206 + 基準単位155.96円/m3（30m3例5884円）"
+    conditions: "原料費調整で単位料金は毎月変動"
+    source_url: "https://home.tokyo-gas.co.jp/gas_power/plan/gas/basic.html"
+    verified_at: "2026-12-31"
