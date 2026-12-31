@@ -34,7 +34,9 @@
 
 対象条件は `eligibility_structured`（対象地域・新規限定かどうか・必要なカードや手続き・世帯条件）として
 データとして整備しているため、AIアシスタントは利用者の状況に合う情報だけを選んで提案できます。
-MCP サーバーは Phase 2 で対応予定です。
+MCP サーバーも公開済みです：`https://tokupedia-mcp.ruihao.workers.dev/mcp`
+（Streamable HTTP、認証なし・読み取り専用。ツールは `search_deals` / `match_profile` /
+`get_guide` / `upcoming_deadlines`。使い方はサイトの `/mcp/` ページと `skills/tokupedia/` を参照）
 
 ## 構成
 
