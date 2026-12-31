@@ -139,6 +139,64 @@ export function resolveRelated(ids: string[] | undefined): RelatedItem[] {
   return out;
 }
 
+// ---------- dynamic related (user decision 2026-12-31: no manual upkeep) ----------
+
+/** Ecosystem keywords matched against merchant/tags/title until a structured field lands. */
+const ECOSYSTEM_KEYWORDS = [
+  "楽天", "PayPay", "dポイント", "d払い", "Vポイント", "Ponta", "WAON",
+  "nanaco", "JAL", "ANA", "au PAY", "Suica", "マイナポイント",
+];
+
+function ecosystemsOf(text: string): Set<string> {
+  return new Set(ECOSYSTEM_KEYWORDS.filter((k) => text.includes(k)));
+}
+
+export interface RelatedSource {
+  id: string;
+  category: string;
+  tags: string[];
+  title_ja: string;
+  merchant?: string;
+  related_ids?: string[];
+}
+
+/**
+ * Related items without manual maintenance: manual related_ids first
+ * (CI only checks they exist; symmetry is not required), then dynamic
+ * matches scored by shared ecosystem (2) + same category (2) + shared
+ * tags (1 each). Expired/archived deals are never recommended.
+ */
+export function dynamicRelated(src: RelatedSource, limit = 4): RelatedItem[] {
+  const manual = resolveRelated(src.related_ids);
+  const seen = new Set([src.id, ...manual.map((r) => r.id)]);
+  const srcEco = ecosystemsOf(`${src.merchant ?? ""} ${src.title_ja} ${src.tags.join(" ")}`);
+  const scored: { item: RelatedItem; score: number }[] = [];
+  const consider = (item: RelatedItem, category: string, tags: string[], text: string) => {
+    if (seen.has(item.id)) return;
+    let score = 0;
+    if (category === src.category) score += 2;
+    score += tags.filter((t) => src.tags.includes(t)).length;
+    for (const eco of ecosystemsOf(text)) if (srcEco.has(eco)) score += 2;
+    if (score > 0) scored.push({ item, score });
+  };
+  for (const d of getDeals()) {
+    if (effectiveStatus(d) !== "active") continue;
+    consider(
+      { id: d.id, type: "deal", title_ja: d.title_ja, url: dealUrl(d) },
+      d.category, d.tags, `${d.merchant} ${d.title_ja} ${d.tags.join(" ")}`,
+    );
+  }
+  for (const doc of getGuides()) {
+    const g = doc.guide;
+    consider(
+      { id: g.id, type: "guide", title_ja: g.title_ja, url: guideUrl(g) },
+      g.category, g.tags, `${g.title_ja} ${g.tags.join(" ")}`,
+    );
+  }
+  scored.sort((a, b) => b.score - a.score);
+  return [...manual, ...scored.map((x) => x.item)].slice(0, limit);
+}
+
 // ---------- formatting ----------
 
 const jpy = new Intl.NumberFormat("ja-JP");

@@ -1,6 +1,5 @@
 ---
 import Base from "../../layouts/Base.astro";
-import DealCard from "../../components/DealCard.astro";
 import FavButton from "../../components/FavButton.astro";
 import Comments from "../../components/Comments.astro";
 import ShareButtons from "../../components/ShareButtons.astro";
@@ -19,7 +18,7 @@ import {
   fmtDateTime,
   fmtJPY,
   getDeals,
-  resolveRelated,
+  dynamicRelated,
   slugOf,
   valueRangeLabel,
   type Deal,
@@ -36,10 +35,7 @@ interface Props { deal: Deal }
 const { deal } = Astro.props;
 const status = effectiveStatus(deal);
 const badges = eligibilityBadges(deal);
-const related = resolveRelated(deal.related_ids);
-const sameCategory = getDeals()
-  .filter((d) => d.category === deal.category && d.id !== deal.id)
-  .slice(0, 3);
+const related = dynamicRelated(deal);
 const ended = status === "expired" || status === "archived" || status === "needs_review";
 const hostOf = (u: string) => {
   try { return new URL(u).hostname; } catch { return u; }
@@ -188,14 +184,6 @@ const hostOf = (u: string) => {
     </>
   )}
 
-  {sameCategory.length > 0 && (
-    <>
-      <h2>同じカテゴリのお得情報</h2>
-      <ul class="card-list">
-        {sameCategory.map((d) => <DealCard deal={d} />)}
-      </ul>
-    </>
-  )}
 
   <p class="verified-note">
     確認日: {deal.verified_at ? fmtDate(deal.verified_at) : "未確認"}。

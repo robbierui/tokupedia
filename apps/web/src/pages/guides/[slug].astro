@@ -10,7 +10,7 @@ import {
   fmtDate,
   getGuides,
   guideUrl,
-  resolveRelated,
+  dynamicRelated,
   type Guide,
 } from "../../lib/data";
 
@@ -49,7 +49,7 @@ const html = rendered.replace(/<h2>([\s\S]*?)<\/h2>/g, (_m, inner: string) => {
   return `<h2 id="${slugify(text)}">${inner}</h2>`;
 });
 
-const related = resolveRelated(guide.related_ids);
+const related = dynamicRelated(guide);
 const unverifiedCount = (body.match(/要確認/g) ?? []).length;
 const hostOf = (u: string) => {
   try { return new URL(u).hostname; } catch { return u; }
