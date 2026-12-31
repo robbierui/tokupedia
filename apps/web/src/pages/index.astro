@@ -31,7 +31,7 @@ const cats = categoriesWithDeals();
 
 <Base title="トクペディア" current="home">
   <section class="hero">
-    <h1>日本で暮らす人のための、お得と攻略。</h1>
+    <h1>日本で暮らす人のための、お得情報と攻略。</h1>
     <p>
       期限のあるキャンペーン・特典と、いつでも使える定番の攻略ガイドを、公式ソースと確認日つきで整理しています。
       広告・アフィリエイトはありません。
@@ -42,12 +42,12 @@ const cats = categoriesWithDeals();
       <span><b>{cats.length}</b>カテゴリ掲載中</span>
     </div>
     <a class="cta" href="/deals/">🔥 お得情報を見る</a>
-    <ShareButtons title="日本で暮らす人のための、お得と攻略" url="https://tokupedia.pages.dev/" />
+    <ShareButtons title="日本で暮らす人のための、お得情報と攻略" url="https://tokupedia.pages.dev/" />
   </section>
 
   <div class="home-grid">
     <div>
-      <h2>注目の精選（S・Aランク）</h2>
+      <h2>注目の厳選（S・Aランク）</h2>
       {featured.length > 0 ? (
         <ul class="card-list two">
           {featured.map((deal) => <DealCard deal={deal} featured />)}
