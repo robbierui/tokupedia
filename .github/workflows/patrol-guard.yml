@@ -1,0 +1,24 @@
+name: patrol-guard
+# CI 门禁：巡回 bot 的 PR 不得改动 data/deals/（含 verified_at）。
+# 候选只进 data/patrol-candidates.json，deal 化走人工審査的独立提交。
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  guard:
+    if: contains(github.head_ref, 'patrol/') || github.actor == 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Reject deals changes from patrol bot
+        run: |
+          changed=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
+          echo "$changed"
+          if echo "$changed" | grep -q '^data/deals/'; then
+            echo "::error::patrol bot PR must not modify data/deals/ (verified_at protection)"
+            exit 1
+          fi
+          echo "guard ok"

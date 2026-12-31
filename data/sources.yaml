@@ -1,0 +1,183 @@
+# 巡回対象の公式ソースホワイトリスト（MVP）。URL は 2026-12-31 に curl で到達確認済み（200/202）のみ。
+# frequency: daily = 毎日巡回 / weekly = 週1回（月曜）巡回
+sources:
+  - id: rakuten-event
+    name: "楽天市場 キャンペーン"
+    url: "https://event.rakuten.co.jp/"
+    category: points
+    frequency: daily
+  - id: rakuten-mobile-campaign
+    name: "楽天モバイル キャンペーン"
+    url: "https://network.mobile.rakuten.co.jp/campaign/"
+    category: telecom-infra
+    frequency: daily
+  - id: rakuten-sec-campaign
+    name: "楽天証券 キャンペーン"
+    url: "https://www.rakuten-sec.co.jp/web/campaign/"
+    category: money
+    frequency: daily
+  - id: amazon-jp-deals
+    name: "Amazon.co.jp タイムセール"
+    url: "https://www.amazon.co.jp/gp/goldbox"
+    category: shopping-food
+    frequency: daily
+  - id: paypay-campaign
+    name: "PayPay キャンペーン"
+    url: "https://paypay.ne.jp/event/"
+    category: points
+    frequency: daily
+  - id: dpoint-campaign
+    name: "dポイント キャンペーン"
+    url: "https://dpoint.docomo.ne.jp/campaign/"
+    category: points
+    frequency: daily
+  - id: aupay-campaign
+    name: "au PAY キャンペーン"
+    url: "https://aupay.auone.jp/campaign/"
+    category: points
+    frequency: daily
+  - id: saison-card-campaign
+    name: "セゾンカード キャンペーン"
+    url: "https://www.saisoncard.co.jp/campaign/"
+    category: money
+    frequency: daily
+  - id: ana-campaign
+    name: "ANA キャンペーン"
+    url: "https://www.ana.co.jp/ja/jp/campaign/"
+    category: travel-leisure
+    frequency: daily
+  - id: softbank-campaign
+    name: "ソフトバンク キャンペーン"
+    url: "https://www.softbank.jp/mobile/campaign/"
+    category: telecom-infra
+    frequency: daily
+  - id: linemo-campaign
+    name: "LINEMO キャンペーン"
+    url: "https://www.linemo.jp/campaign/"
+    category: telecom-infra
+    frequency: daily
+  - id: au-campaign
+    name: "au キャンペーン"
+    url: "https://www.au.com/mobile/campaign/"
+    category: telecom-infra
+    frequency: daily
+  - id: mercari-news
+    name: "メルカリ お知らせ"
+    url: "https://about.mercari.com/press/news/"
+    category: shopping-food
+    frequency: daily
+  - id: seven-eleven-campaign
+    name: "セブン-イレブン キャンペーン"
+    url: "https://www.sej.co.jp/cmp/"
+    category: shopping-food
+    frequency: daily
+  - id: familymart-campaign
+    name: "ファミリーマート キャンペーン"
+    url: "https://www.family.co.jp/campaign.html"
+    category: shopping-food
+    frequency: daily
+  - id: lawson-campaign
+    name: "ローソン キャンペーン"
+    url: "https://www.lawson.co.jp/campaign/"
+    category: shopping-food
+    frequency: daily
+  - id: tokyo-metro
+    name: "東京都 暮らし支援"
+    url: "https://www.metro.tokyo.lg.jp/"
+    category: government
+    frequency: weekly
+  - id: spotify-premium
+    name: "Spotify Premium"
+    url: "https://www.spotify.com/jp/premium/"
+    category: subscription
+    frequency: daily
+  - id: unext-campaign
+    name: "U-NEXT キャンペーン"
+    url: "https://video.unext.jp/"
+    category: subscription
+    frequency: daily
+  - id: jalan-campaign
+    name: "じゃらん キャンペーン"
+    url: "https://www.jalan.net/campaign/"
+    category: travel-leisure
+    frequency: daily
+  - id: smart-ex
+    name: "スマートEX"
+    url: "https://smart-ex.jp/"
+    category: travel-leisure
+    frequency: daily
+  - id: smbc-campaign
+    name: "三井住友銀行 キャンペーン"
+    url: "https://www.smbc.co.jp/kojin/campaign/"
+    category: money
+    frequency: daily
+  - id: paypay-bank
+    name: "PayPay銀行 キャンペーン"
+    url: "https://www.paypay-bank.co.jp/campaign/"
+    category: money
+    frequency: daily
+  - id: waon-campaign
+    name: "WAON キャンペーン"
+    url: "https://www.waon.net/campaign/"
+    category: points
+    frequency: daily
+  - id: nanaco-campaign
+    name: "nanaco キャンペーン"
+    url: "https://www.nanaco-net.jp/campaign/"
+    category: points
+    frequency: daily
+  - id: rakuten-pointclub
+    name: "楽天ポイントクラブ"
+    url: "https://point.rakuten.co.jp/"
+    category: points
+    frequency: daily
+  - id: docomo-home5g
+    name: "ドコモ光 キャンペーン"
+    url: "https://www.docomo.ne.jp/hikari/campaign/"
+    category: telecom-infra
+    frequency: daily
+  - id: biglobe-campaign
+    name: "BIGLOBE キャンペーン"
+    url: "https://join.biglobe.ne.jp/campaign/"
+    category: telecom-infra
+    frequency: daily
+  - id: chiba-pref
+    name: "千葉県"
+    url: "https://www.pref.chiba.lg.jp/"
+    category: government
+    frequency: weekly
+  - id: furusato-choice
+    name: "ふるさとチョイス"
+    url: "https://www.furusato-tax.jp/"
+    category: government
+    frequency: weekly
+  - id: pet-insurance-anicom
+    name: "アニコム損保"
+    url: "https://www.anicom-sompo.co.jp/"
+    category: pet
+    frequency: weekly
+  - id: suumo-campaign
+    name: "SUUMO"
+    url: "https://suumo.jp/"
+    category: housing
+    frequency: weekly
+  - id: netflix-jp
+    name: "Netflix"
+    url: "https://www.netflix.com/jp/"
+    category: subscription
+    frequency: daily
+  - id: amazon-prime
+    name: "Amazonプライム"
+    url: "https://www.amazon.co.jp/amazonprime"
+    category: subscription
+    frequency: daily
+  - id: subaru-campaign
+    name: "SUBARU キャンペーン"
+    url: "https://www.subaru.jp/campaign/"
+    category: car
+    frequency: weekly
+  - id: kodomo-cfa
+    name: "こども家庭庁"
+    url: "https://www.cfa.go.jp/"
+    category: parenting-education
+    frequency: weekly

@@ -1,0 +1,66 @@
+name: patrol
+on:
+  schedule:
+    - cron: "0 23 * * *" # JST 08:00
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: patrol
+  cancel-in-progress: false
+jobs:
+  patrol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r tools/requirements.txt
+      - name: Run patrol
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python3 tools/patrol.py
+      - name: Build PR body
+        id: body
+        run: |
+          python3 - <<'PY'
+          import json, os
+          d = json.load(open("data/patrol-candidates.json", encoding="utf-8"))
+          lines = [
+              "## 巡回候補（AI 提案・要審査）",
+              "",
+              f"- 生成: {d['generated_at']} / モード: {d['mode']}",
+              f"- チェック: {d['sources_checked']}/{d['sources_total']} ソース、変化 {d['changed']} 件、エラー {len(d['errors'])} 件",
+              "- この PR は候補ファイルのみ。data/deals/ は変更していません。deal 化は審査後に別途行います。",
+              "",
+          ]
+          for c in d["candidates"]:
+              lines.append(f"### {c['source_name']}（{c['category']}）")
+              lines.append(f"- {c['url']}")
+              if c["exclude_signals"]:
+                  lines.append(f"- ⚠️ 除外シグナル: {', '.join(c['exclude_signals'])}")
+              if c["deal_signals"]:
+                  lines.append(f"- お得シグナル: {', '.join(c['deal_signals'])}")
+              cls = c.get("classification")
+              if cls and cls.get("items"):
+                  for it in cls["items"]:
+                      lines.append(f"- 候補: {it.get('title_ja')}（目安 {it.get('value_hint_jpy')}円 / {it.get('grade_hint')}）")
+              lines.append("")
+          open("/tmp/pr-body.md", "w", encoding="utf-8").write("\n".join(lines))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"changed={d['changed']}\n")
+          PY
+      - name: Create pull request
+        if: steps.body.outputs.changed != '0'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: patrol/${{ github.run_id }}
+          title: "巡回候補 ${{ github.run_id }}（ai-proposal）"
+          body-path: /tmp/pr-body.md
+          labels: ai-proposal
+          add-paths: |
+            data/patrol-state.json
+            data/patrol-candidates.json
+          commit-message: "patrol: 候補と状態を更新"
