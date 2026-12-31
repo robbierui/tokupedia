@@ -28,9 +28,7 @@ a day is plenty) and cache.
 ## MCP server（AIアシスタント向け）
 
 - Endpoint (Streamable HTTP, stateless, read-only, no auth):
-  https://tokupedia-mcp.<account>.workers.dev/mcp
-  (<account> is the operator's workers.dev subdomain — placeholder until
-  published; see ${SITE_URL}/mcp/ for the confirmed URL)
+  https://tokupedia-mcp.ruihao.workers.dev/mcp
 - Tools: search_deals / match_profile / get_guide / upcoming_deadlines
 - match_profile accepts coarse enum tags only (interest:<category>,
   household:has_child|has_pet|has_car|homeowner|renter, can:mnp,

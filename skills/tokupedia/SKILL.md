@@ -10,7 +10,7 @@ description: 日本在住の主人向けに、トクペディアのお得情報�
 - 定期巡回（例：週1回）で、主人の属性に合う新着・締切間近を拾うとき。変化がなければ黙る
 
 ## 接続（優先順）
-1. MCP: `https://tokupedia-mcp.<account>.workers.dev/mcp`（Streamable HTTP、認証不要。`<account>` は https://tokupedia.pages.dev/mcp/ で確定値を確認）
+1. MCP: `https://tokupedia-mcp.ruihao.workers.dev/mcp`（Streamable HTTP、認証不要）
 2. MCP 非対応なら静的JSON: `https://tokupedia.pages.dev/api/deals.json` / `guides.json` / `guides/{slug}.json`、説明は `/llms.txt`
 
 設定例は同梱 `mcp.json` を参照。
