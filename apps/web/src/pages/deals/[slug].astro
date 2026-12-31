@@ -65,7 +65,7 @@ const hostOf = (u: string) => {
   <p class="trust-band">
     <span>✓ 確認日 <b>{deal.verified_at ? fmtDate(deal.verified_at) : "未確認"}</b></span>
     <span>公式出典 <b>{deal.source_urls.length}件</b></span>
-    <span>お得額は<b>{CERTAINTY_BADGE[deal.certainty] ?? deal.certainty}</b>（{CERTAINTY_LABEL[deal.certainty] ?? deal.certainty}）</span>
+    <span>お得額は<b>{CERTAINTY_BADGE[deal.certainty] ?? deal.certainty}</b></span>
     <a href={correctionUrl(deal.title_ja, dealUrl(deal))} rel="noopener noreferrer" target="_blank">誤りを報告</a>
   </p>
 
