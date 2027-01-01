@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { dealUrl, getDeals, getGuides, guideUrl } from "../lib/data";
+import { dealUrl, effectiveStatus, getDeals, getGuides, guideUrl } from "../lib/data";
 
 export const GET: APIRoute = ({ site }) => {
   const paths = [
@@ -9,7 +9,9 @@ export const GET: APIRoute = ({ site }) => {
     "/calendar/",
     "/mcp/",
     "/privacy/",
-    ...getDeals().map(dealUrl),
+    ...getDeals()
+      .filter((deal) => effectiveStatus(deal) !== "expired")
+      .map(dealUrl),
     ...getGuides()
       .filter(({ guide }) => guide.noindex !== true)
       .map(({ guide }) => guideUrl(guide)),
