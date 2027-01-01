@@ -1,18 +1,18 @@
 # 巡回対象の公式ソースホワイトリスト（MVP）。URL は 2026-12-31 に curl で到達確認済み（200/202）のみ。
-# frequency: daily = 毎日巡回 / weekly = 週1回（月曜）巡回
+# frequency: hot = 毎時巡回（活動型） / daily = 主時段（JST 0/10/12/17/21時台）に巡回 / weekly = 週1回（月曜）巡回
 # content_selector: 本文のCSSセレクタ（任意、一致した全要素を対象にする。未一致は巡回失敗）
 sources:
   - id: rakuten-event
     name: "楽天市場 キャンペーン"
     url: "https://event.rakuten.co.jp/"
     category: points
-    frequency: daily
+    frequency: hot
   - id: rakuten-mobile-campaign
     name: "楽天モバイル キャンペーン"
     url: "https://network.mobile.rakuten.co.jp/campaign/"
     content_selector: "main"
     category: telecom-infra
-    frequency: daily
+    frequency: hot
   - id: rakuten-sec-campaign
     name: "楽天証券 キャンペーン"
     url: "https://www.rakuten-sec.co.jp/web/campaign/"
@@ -22,22 +22,22 @@ sources:
     name: "Amazon.co.jp タイムセール"
     url: "https://www.amazon.co.jp/gp/goldbox"
     category: shopping-food
-    frequency: daily
+    frequency: hot
   - id: paypay-campaign
     name: "PayPay キャンペーン"
     url: "https://paypay.ne.jp/event/"
     category: points
-    frequency: daily
+    frequency: hot
   - id: dpoint-campaign
     name: "dポイント キャンペーン"
     url: "https://dpoint.docomo.ne.jp/campaign/"
     category: points
-    frequency: daily
+    frequency: hot
   - id: aupay-campaign
     name: "au PAY キャンペーン"
     url: "https://aupay.auone.jp/campaign/"
     category: points
-    frequency: daily
+    frequency: hot
   - id: saison-card-campaign
     name: "セゾンカード キャンペーン"
     url: "https://www.saisoncard.co.jp/campaign/"
@@ -57,7 +57,7 @@ sources:
     name: "LINEMO キャンペーン"
     url: "https://www.linemo.jp/campaign/"
     category: telecom-infra
-    frequency: daily
+    frequency: hot
   - id: au-campaign
     name: "au キャンペーン"
     url: "https://www.au.com/mobile/campaign/"
@@ -72,17 +72,17 @@ sources:
     name: "セブン-イレブン キャンペーン"
     url: "https://www.sej.co.jp/cmp/"
     category: shopping-food
-    frequency: daily
+    frequency: hot
   - id: familymart-campaign
     name: "ファミリーマート キャンペーン"
     url: "https://www.family.co.jp/campaign.html"
     category: shopping-food
-    frequency: daily
+    frequency: hot
   - id: lawson-campaign
     name: "ローソン キャンペーン"
     url: "https://www.lawson.co.jp/campaign/"
     category: shopping-food
-    frequency: daily
+    frequency: hot
   - id: tokyo-metro
     name: "東京都 暮らし支援"
     url: "https://www.metro.tokyo.lg.jp/"
@@ -183,3 +183,13 @@ sources:
     url: "https://www.cfa.go.jp/"
     category: parenting-education
     frequency: weekly
+  - id: rakuten-rebates
+    name: "楽天リーベイツ"
+    url: "https://www.rebates.jp/"
+    category: points
+    frequency: hot
+  - id: famima-card-campaign
+    name: "ファミマカード キャンペーン"
+    url: "https://fcard.pocketcard.co.jp/campaign/"
+    category: money
+    frequency: hot

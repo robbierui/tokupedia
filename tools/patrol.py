@@ -284,12 +284,19 @@ def main() -> int:
     state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
     api_key = os.environ.get("GROQ_API_KEY", "").strip()
 
-    # weekly ソースは月曜のみ（手動実行 PATROL_FORCE_ALL=1 で全件）
+    # 分層巡回: PATROL_TIER=hot は hot ソースのみ（毎時）、daily は主時段に
+    # hot+daily（weekly は月曜のみ）。手動実行 PATROL_FORCE_ALL=1 で全件。
     force_all = os.environ.get("PATROL_FORCE_ALL") == "1"
-    targets = [
-        s for s in sources
-        if force_all or s.get("frequency") != "weekly" or now.weekday() == 0
-    ]
+    tier = os.environ.get("PATROL_TIER", "daily")
+    if force_all:
+        targets = sources
+    elif tier == "hot":
+        targets = [s for s in sources if s.get("frequency") == "hot"]
+    else:
+        targets = [
+            s for s in sources
+            if s.get("frequency") != "weekly" or now.weekday() == 0
+        ]
 
     candidates, errors = [], []
     for s in targets:

@@ -1,7 +1,9 @@
 name: patrol
 on:
   schedule:
-    - cron: "23 22 * * *" # JST 07:23 (avoid top-of-hour schedule congestion; 2027-01-01 08:00 run was delayed/dropped)
+    # 分層巡回（2027-01-01 決定）: 毎時 :23 に起動し、主時段 JST 00/10/12/17/21時台は
+    # 全量（daily tier）、それ以外は hot ソースのみ。:23 は整点混雑回避。
+    - cron: "23 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -39,9 +41,22 @@ jobs:
           path.write_text(json.dumps(state, ensure_ascii=False, indent=1))
           PY
           fi
+      - name: Decide patrol tier
+        id: tier
+        run: |
+          # 主時段 JST 00/10/12/17/21 = UTC 15/01/03/08/12。手動実行は全量。
+          hour=$(date -u +%H)
+          case "$hour" in
+            15|01|03|08|12) tier=daily ;;
+            *) tier=hot ;;
+          esac
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then tier=daily; fi
+          echo "tier=$tier (UTC hour $hour)"
+          echo "tier=$tier" >> "$GITHUB_OUTPUT"
       - name: Run patrol
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          PATROL_TIER: ${{ steps.tier.outputs.tier }}
         run: python3 tools/patrol.py
       - name: Build PR body
         id: body
@@ -59,10 +74,14 @@ jobs:
               stamp = datetime.fromisoformat(d["generated_at"]).strftime("%Y%m%d%H%M%S")
               f.write(f"branch=patrol/{stamp}-{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}\n")
               f.write("title=" + ("巡回候補" if d["changed"] else "巡回状態の更新") + "\n")
+              f.write("changed=" + ("true" if d["changed"] else "false") + "\n")
               if d["changed"]:
                   f.write("candidates=data/patrol-candidates.json\n")
           PY
       - name: Create pull request
+        # hot tier で変化なしの時は PR を作らない（毎時 PR の洪水防止）。
+        # 状態台帳は主時段の daily tier PR でまとめて更新される。
+        if: steps.body.outputs.changed == 'true' || steps.tier.outputs.tier == 'daily'
         uses: peter-evans/create-pull-request@v7
         with:
           branch: ${{ steps.body.outputs.branch }}
