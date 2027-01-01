@@ -113,3 +113,12 @@ class PatrolTest(unittest.TestCase):
         body = patrol.pr_body(result, {})
         self.assertIn("除外シグナル: 法人限定", body)
         self.assertIn("` 500円 ` → ` 800円 `", body)
+
+    def test_truncated_classification_is_not_an_empty_result(self):
+        with patch("urllib.request.urlopen") as request:
+            response = request.return_value.__enter__.return_value
+            for content, expected in [('[{"title_ja":"特典"', None), ("[]", {"items": []})]:
+                response.read.return_value = json.dumps({
+                    "choices": [{"message": {"content": content}}],
+                }).encode()
+                self.assertEqual(patrol.groq_classify("test", self.source, "特典"), expected)

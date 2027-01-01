@@ -125,9 +125,12 @@ def groq_classify(api_key: str, source: dict, text: str) -> dict | None:
     try:
         with urllib.request.urlopen(req, timeout=60) as resp:
             data = json.loads(resp.read())
-        content = data["choices"][0]["message"]["content"]
+        choice = data["choices"][0]
+        if choice.get("finish_reason") == "length":
+            return None
+        content = choice["message"]["content"]
         m = re.search(r"\[.*\]", content, re.S)
-        return {"items": json.loads(m.group(0)) if m else []}
+        return {"items": json.loads(m.group(0))} if m else None
     except Exception as e:  # 分類失敗で巡回全体を落とさない
         print(f"  groq classify failed for {source['id']}: {e}", file=sys.stderr)
         return None
