@@ -137,3 +137,71 @@ class PatrolTest(unittest.TestCase):
         self.check_page(200, f"<main>{prefix}対象1,000ポイント</main>")
         _, result = self.check_page(200, f"<main>{prefix}対象2,000ポイント</main>")
         self.assertIn("対象2,000ポイント", result["candidates"][0]["quote"])
+
+    def test_outbound_links_filters_noise(self):
+        page = (
+            '<main><a href="/campaign/a/">特典A</a>'
+            '<a href="/campaign/a/?utm_source=top#entry">特典A</a>'
+            '<a href="https://twitter.com/intent/tweet">共有</a>'
+            '<a href="/campaign/b/guide.pdf">申込書</a>'
+            '<a href="#top">上へ</a>'
+            '<a href="mailto:info@example.org">メール</a>'
+            '<a href="/campaign/">一覧の絞り込み</a></main>'
+            '<nav><a href="/campaign/menu/">メニュー</a></nav>'
+        )
+        self.assertEqual(patrol.outbound_links(page, "https://example.org/campaign/"), [
+            {"url": "https://example.org/campaign/a/", "text": "特典A"},
+        ])
+
+    def test_outbound_links_follow_content_selector(self):
+        page = '<main><a href="/in/">内</a></main><aside><a href="/out/">外</a></aside>'
+        self.assertEqual(
+            [link["url"] for link in patrol.outbound_links(page, "https://example.org/", "main")],
+            ["https://example.org/in/"],
+        )
+
+    def test_new_link_is_detected_without_text_change(self):
+        page = '<main>10%還元 <a href="/campaign/a/"><img alt="特典A"></a></main>'
+        first, initial = self.check_page(200, page)
+        # 初回は基準の取得だけ行い、既存リンクを新規として並べない。
+        self.assertEqual(initial["candidates"][0]["new_links"], [])
+        self.assertEqual(first["links"], ["https://example.org/campaign/a/"])
+        # 画像だけのリンクは本文を変えずに増える（href の差分でしか拾えない）。
+        updated, result = self.check_page(
+            200, page.replace("</main>", '<a href="/campaign/b/"><img alt="特典B"></a></main>'))
+        self.assertEqual(result["changed"], 1)
+        self.assertEqual(updated["hash"], first["hash"])
+        self.assertEqual(updated["review_fields"], first["review_fields"])
+        candidate = result["candidates"][0]
+        self.assertEqual(candidate["field_diff"], [])
+        self.assertEqual(candidate["new_links"], [
+            {"url": "https://example.org/campaign/b/", "text": ""},
+        ])
+        body = patrol.pr_body(result, {})
+        self.assertIn("新規リンク: <https://example.org/campaign/b/>", body)
+        self.assertIn("リンク追加のみ", body)
+        self.assertIn("特設ページの候補", body)
+
+    def test_new_link_anchor_text_is_evidence(self):
+        self.check_page(200, '<main>10%還元</main>')
+        _, result = self.check_page(
+            200, '<main>10%還元 <a href="/campaign/b/">新春キャンペーン特設</a></main>')
+        candidate = result["candidates"][0]
+        self.assertEqual(candidate["new_links"], [
+            {"url": "https://example.org/campaign/b/", "text": "新春キャンペーン特設"},
+        ])
+        body = patrol.pr_body(result, {})
+        self.assertIn("新規リンク: <https://example.org/campaign/b/> ` 新春キャンペーン特設 `", body)
+
+    def test_removed_links_only_update_state(self):
+        self.check_page(200, '<main>10%還元 <a href="/campaign/a/"></a><a href="/campaign/b/"></a></main>')
+        removed, result = self.check_page(200, '<main>10%還元 <a href="/campaign/a/"></a></main>')
+        self.assertEqual(result["changed"], 0)
+        self.assertEqual(removed["links"], ["https://example.org/campaign/a/"])
+
+    def test_legacy_state_establishes_link_baseline(self):
+        legacy = {"hash": patrol.text_hash("特典"), "checked_at": "2026-12-31"}
+        patrol.STATE.write_text(json.dumps({"shop": legacy}))
+        migrated, result = self.check_page(200, '<main>特典 <a href="/campaign/a/"></a></main>')
+        self.assertEqual(result["changed"], 0)
+        self.assertEqual(migrated["links"], ["https://example.org/campaign/a/"])

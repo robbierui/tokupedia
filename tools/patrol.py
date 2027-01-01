@@ -9,6 +9,12 @@ data/patrol-candidates.json に出力する。
 - verified_at は書かない。data/deals/ は一切変更しない。
 - 候補はあくまで「変化の通知」。deal 化は人間（Miki）の審査を経る。
 - GROQ_API_KEY がある場合のみ Groq で分類・要約を付ける。無ければ変化一覧のみ。
+
+外リンク差分:
+- 一覧ページは本文が同じまま href だけ差し替わる（特設ページの追加）ことがあり、
+  本文ハッシュでは拾えない。そこで一覧ページから出るリンク集合を
+  前回の巡回（data/patrol-state.json の links）と比較し、新しいリンクを
+  候補の証拠（new_links）として出す。リンクは状態を更新するだけで deal は作らない。
 """
 from __future__ import annotations
 
@@ -23,6 +29,7 @@ import urllib.request
 from datetime import datetime, timezone, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 
 import yaml
 from bs4 import BeautifulSoup
@@ -46,9 +53,27 @@ DEAL_KEYWORDS = [
     "円分", "プレゼント", "エントリー", "特典", "補助金", "給付",
 ]
 
+# 外リンク差分の対象外。共通ナビゲーションとSNS共有・素材ファイルは
+# 特設ページではないので、差分が毎回鳴り続けないよう除く。
+LINK_SKIP_TAGS = ("script", "style", "noscript", "svg", "header", "footer", "nav")
+LINK_NOISE_HOSTS = {
+    "twitter.com", "x.com", "facebook.com", "instagram.com", "line.me",
+    "youtube.com", "tiktok.com", "pinterest.com", "apps.apple.com",
+    "play.google.com", "itunes.apple.com",
+}
+LINK_TRACKING_PREFIXES = ("utm_",)
+LINK_TRACKING_PARAMS = {"gclid", "fbclid", "yclid", "msclkid", "_ga", "ref_src", "igshid"}
+LINK_ASSET_SUFFIXES = (
+    ".pdf", ".zip", ".xlsx", ".xls", ".csv", ".doc", ".docx", ".ppt", ".pptx",
+    ".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".css", ".js",
+    ".mp4", ".mp3", ".json", ".xml",
+)
+# 状態ファイル（リポジトリに残る）を膨らませないための上限。
+LINK_LIMIT = 100
+
 
 class TextExtractor(HTMLParser):
-    SKIP = {"script", "style", "noscript", "svg", "header", "footer", "nav"}
+    SKIP = set(LINK_SKIP_TAGS)
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -98,6 +123,71 @@ def extract_text(page_html: str, selector: str | None = None) -> str:
 
 def text_hash(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()
+
+
+def normalize_link(href: str, base_url: str) -> str | None:
+    """比較用にリンクを絶対URLへ正規化する。対象外のリンクは None。"""
+    href = href.strip()
+    if not href or href.startswith("#"):
+        return None
+    url = urlsplit(urljoin(base_url, href))
+    if url.scheme not in {"http", "https"} or not url.netloc:
+        return None
+    path = url.path or "/"
+    if path.lower().endswith(LINK_ASSET_SUFFIXES):
+        return None
+    query = urlencode([
+        (key, value) for key, value in parse_qsl(url.query, keep_blank_values=True)
+        if key.lower() not in LINK_TRACKING_PARAMS
+        and not key.lower().startswith(LINK_TRACKING_PREFIXES)
+    ])
+    return urlunsplit((url.scheme.lower(), url.netloc.lower(), path, query, ""))
+
+
+def is_listing_self(url: str, base_url: str) -> bool:
+    """一覧ページ自身（クエリ違いの絞り込みを含む）は差分の対象にしない。"""
+    target, base = urlsplit(url), urlsplit(base_url)
+    return target.netloc == base.netloc.lower() and target.path.rstrip("/") == base.path.rstrip("/")
+
+
+def is_noise_link(host: str) -> bool:
+    host = host.lower()
+    return any(host == noise or host.endswith(f".{noise}") for noise in LINK_NOISE_HOSTS)
+
+
+def outbound_links(page_html: str, base_url: str, selector: str | None = None) -> list[dict]:
+    """一覧ページから出るリンク（特設ページ等）を URL 順・重複なしで返す。
+
+    本文抽出と同じ範囲を見る（content_selector 指定時はその要素内）。
+    header/footer/nav などの共通ナビゲーションは対象外。
+    """
+    try:
+        soup = BeautifulSoup(page_html, "html.parser")
+        roots = soup.select(selector) if selector else [soup]
+    except (SelectorSyntaxError, NotImplementedError, TypeError):
+        return []
+    for tag in soup.find_all(LINK_SKIP_TAGS):
+        tag.decompose()
+    found: dict[str, dict] = {}
+    for root in roots:
+        for anchor in root.find_all("a", href=True):
+            url = normalize_link(anchor["href"], base_url)
+            if url is None or is_listing_self(url, base_url) or is_noise_link(urlsplit(url).netloc):
+                continue
+            # 同じ URL は最初の出現（本文中の表記）を残す。
+            found.setdefault(url, {"url": url, "text": " ".join(anchor.get_text(" ").split())[:80]})
+    return [found[url] for url in sorted(found)][:LINK_LIMIT]
+
+
+def new_links(links: list[dict], previous: list | None) -> list[dict]:
+    """前回の巡回で見ていないリンクだけを返す。
+
+    旧台帳（links なし）は基準の取り直しだけ行い、全件を新規扱いしない。
+    """
+    if not isinstance(previous, list):
+        return []
+    known = set(previous)
+    return [link for link in links if link["url"] not in known]
 
 
 def groq_classify(api_key: str, source: dict, text: str) -> dict | None:
@@ -234,6 +324,7 @@ def inline(value) -> str:
 
 
 def candidate_body(candidate: dict, budget: int) -> str:
+    links = candidate.get("new_links", [])
     lines = [
         f"### {candidate['source_name']}（{candidate['category']}）",
         f"- 公式URL: <{candidate['url']}>",
@@ -244,12 +335,21 @@ def candidate_body(candidate: dict, budget: int) -> str:
     if not candidate["previous_available"]:
         lines.append("- 前回値なし（初回取得・旧台帳）")
     if not candidate["field_diff"]:
-        lines.append("- 抽出フィールドに差分なし（本文ハッシュのみ変化）")
+        lines.append("- 抽出フィールドに差分なし（一覧ページのリンク追加のみ）" if links
+                     else "- 抽出フィールドに差分なし（本文ハッシュのみ変化）")
     for change in candidate["field_diff"]:
         old = inline(change["old"]) if candidate["previous_available"] else "前回値なし"
         row = f"- {inline(change['field'])}: {old} → {inline(change['new'])}"
         if len("\n".join(lines)) + len(row) > budget - 60:
             lines.append("- 差分の続きは data/patrol-candidates.json を参照")
+            break
+        lines.append(row)
+    for link in links:
+        row = f"- 新規リンク: <{link['url']}>"
+        if link["text"]:
+            row += f" {inline(link['text'])}"
+        if len("\n".join(lines)) + len(row) > budget - 60:
+            lines.append("- 新規リンクの続きは data/patrol-candidates.json を参照")
             break
         lines.append(row)
     return "\n".join(lines)
@@ -270,6 +370,8 @@ def pr_body(d: dict, state: dict) -> str:
             lines.append(f"- {source_id} は {failures} 回連続失敗（HTTP {entry['status']}、最終成功 {entry['last_success_at'] or 'なし'}）")
     if d["candidates"]:
         lines.append("差分は旧値 → 新値の順です。一覧の数値・日付は種類ごとに先頭20件を比較し、増減分のみ表示します。")
+    if any(candidate.get("new_links") for candidate in d["candidates"]):
+        lines.append("一覧ページから出るリンクのうち前回の巡回で見ていないものを「新規リンク」として示します（特設ページの候補、本文が同じでも検知します）。")
     # GitHub の本文上限（65,536文字）内で全候補の証拠を優先する。
     budget = (64000 - len("\n".join(lines))) // max(1, len(d["candidates"]))
     for candidate in d["candidates"]:
@@ -328,22 +430,26 @@ def main() -> int:
         # セレクタ導入時、旧方式でも同一ページならハッシュだけ移行する。
         if changed and selector and prev.get("hash") and not prev.get("content_selector"):
             changed = prev["hash"] != text_hash(extract_text(page))
+        # 本文が同じでもリンクは差し替わるため、毎回リンク集合を比べる。
+        links = outbound_links(page, s["url"], selector)
+        added_links = new_links(links, prev.get("links"))
         entry.update({
             "hash": digest,
             "content_selector": selector,
+            "links": [link["url"] for link in links],
             "last_success_at": checked_at,
             "consecutive_failures": 0,
             "text_len": len(text),
         })
-        print(f"{'CHANGED' if changed else 'same   '} {status} {s['id']} len={len(text)}")
+        print(f"{'CHANGED' if changed else 'same   '} {status} {s['id']} len={len(text)} links={len(links)} new={len(added_links)}")
         previous = prev.get("review_fields")
-        if not changed and previous is not None:
+        if not changed and previous is not None and not added_links:
             continue
         excluded = [k for k in EXCLUDE_KEYWORDS if k in text]
         signals = [k for k in DEAL_KEYWORDS if k in text]
         fields = page_fields(text, signals, excluded)
         entry["review_fields"] = {**fields, "snippet": text[:500]}
-        if not changed:
+        if not changed and not added_links:
             continue
         entry["last_changed_at"] = checked_at
         cand = {
@@ -356,6 +462,7 @@ def main() -> int:
             "deal_signals": signals,
             "snippet": text[:500],
             "classification": None,
+            "new_links": added_links,
         }
         if api_key and not excluded:
             cand["classification"] = groq_classify(api_key, s, text)
