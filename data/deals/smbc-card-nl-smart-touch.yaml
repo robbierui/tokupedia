@@ -27,15 +27,15 @@ steps:
 - "カードをApple Pay／Google Pay等に設定する"
 - "入会月の1ヵ月後末までにスマホのタッチ決済を1回以上利用する"
 risk_notes:
-- "常青型（スマートタッチプラン、2026年1月7日開始・終了日未定）。2027年2月中に特典付与条件の変更が公式に予告されているため要確認"
+- "常青型（スマートタッチプラン、2026年1月7日開始・終了日未定）。2027年2月中に特典付与条件が変更予定で、変更日以降の申込受付分からは三井住友カードレターを「受け取る」設定も条件に加わる（変更日は確定次第公式ページで案内、判定時点で設定を確認）"
 - "特典はVポイントPayギフトで、VポイントPayアプリへのチャージが必要"
 - "対象カードを複数発行しても特典付与は1回限り"
 source_urls:
 - "https://www.smbc-card.com/nyukai/campaign/cardinfo3010537.jsp"
 verification_status: verified
-verified_at: "2026-12-30"
+verified_at: "2027-01-01"
 verified_by: tokupedia-team
 created_at: "2026-12-30T00:00:00+09:00"
-updated_at: "2026-12-30T00:00:00+09:00"
+updated_at: "2027-01-01T00:00:00+09:00"
 status: active
 related_ids: []

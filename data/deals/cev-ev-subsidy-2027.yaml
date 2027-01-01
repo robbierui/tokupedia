@@ -2,7 +2,7 @@ schema_version: 1
 id: deal-cev-ev-subsidy-2027
 type: deal
 title_ja: "CEV補助金再開：2026年12月25日以降登録のEV等が補助対象に"
-summary_ja: "クリーンエネルギー自動車導入促進補助金が再開され、2026年12月25日以降に新車登録したEV・PHV・FCV等が補助対象になる（EVは最大78万円程度と報道）"
+summary_ja: "クリーンエネルギー自動車導入促進補助金が再開され、2026年12月25日以降に新車登録したEV・PHV・FCV等が補助対象になる（EVは最大78万円、2027年1月以降登録分の補助単価を原則維持）"
 category: car
 tags: ["電気自動車", "補助金", EV]
 merchant: "経済産業省"
@@ -28,14 +28,14 @@ steps:
 - "2027年4月以降に開始予定の申請受付で申請する"
 risk_notes:
 - "令和9年度当初予算の成立が前提で、申請受付は2027年4月以降の予定"
-- "最大78万円という上限額は報道ベースであり、車両ごとの補助単価は公式の単価表で要確認"
+- "補助額は車両ごとの補助単価で決まる（EV最大78万円・PHV最大51万円・FCV最大90万円・軽EV最大45万8千円）。対象車種と単価は経済産業省の公式単価表で確認する"
 - "2027年4月下旬以降の登録分は補助単価が見直される予定"
 source_urls:
 - "https://www.meti.go.jp/policy/mono_info_service/mono/automobile/cev/cleanenergyvehicle/r9_cev/information.html"
 verification_status: verified
-verified_at: "2026-12-30"
+verified_at: "2027-01-01"
 verified_by: tokupedia-team
 created_at: "2026-12-30T00:00:00+09:00"
-updated_at: "2026-12-30T00:00:00+09:00"
+updated_at: "2027-01-01T00:00:00+09:00"
 status: active
 related_ids: []
