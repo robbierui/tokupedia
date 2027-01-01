@@ -104,7 +104,8 @@ async function callTool(ctx, name, args = {}) {
     const hits = deals.filter((d) => isLive(d, now))
       .filter((d) => !category || d.category === category)
       .filter((d) => !grade || d.grade === grade)
-      .filter((d) => !q || [d.title_ja, d.summary_ja, d.merchant, ...(d.tags || [])].join(" ").toLowerCase().includes(q))
+      .filter((d) => !q || [d.title_ja, d.summary_ja, d.merchant, ...(d.tags || []), ...(d.search_keywords || [])]
+        .join(" ").toLowerCase().includes(q))
       .sort((a, b) => (gradeScore[b.grade] || 0) - (gradeScore[a.grade] || 0) || (b.value_max_jpy || 0) - (a.value_max_jpy || 0))
       .slice(0, lim).map(dealView);
     return { as_of: asOf, data_generated_at: generated_at, count: hits.length, deals: hits };

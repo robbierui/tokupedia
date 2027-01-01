@@ -57,7 +57,9 @@ export function loadDeals(root: string = findRepoRoot()): Deal[] {
     .sort()
     .map((f) => {
       const deal = parseYaml(readFileSync(join(dir, f), "utf-8")) as Deal;
-      return { ...deal, tags: normalizeDealTags(deal) };
+      const tags = normalizeDealTags(deal);
+      const keywords = (deal.tags ?? []).filter((raw) => !tags.includes(raw) && !deal.merchant.includes(raw));
+      return { ...deal, tags, search_keywords: keywords };
     });
 }
 

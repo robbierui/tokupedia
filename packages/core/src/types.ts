@@ -57,6 +57,8 @@ export interface BaseContent {
 export interface Deal extends BaseContent {
   type: "deal";
   merchant: string;
+  /** Derived by the loader for keyword search across former tag spellings. */
+  search_keywords?: string[];
   /** Optional: community submissions may be ungraded until verified. */
   grade?: Grade;
   /** JPY value range; null = not calculable (never fabricate). */
