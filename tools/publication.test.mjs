@@ -8,7 +8,7 @@ import worker from "../apps/mcp/src/index.js";
 import { dealState } from "../packages/core/src/publication.ts";
 
 test("end_at is inclusive, with partial days rounded up", () => {
-  const deal = { status: "active", end_at: "2027-01-01T00:00:00+09:00" };
+  const deal = { status: "active", verification_status: "verified", end_at: "2027-01-01T00:00:00+09:00" };
   const end = Date.parse(deal.end_at);
   assert.equal(dealState(deal, new Date(end - 1)).days_left, 1);
   assert.equal(dealState(deal, new Date(end)).is_public, true);
@@ -26,6 +26,7 @@ const deals = [
   { id: "deal-review", status: "needs_review" },
 ].map((fields) => ({
   title_ja: fields.id, summary_ja: fields.id, category: "points", grade: "A", status: "active",
+  verification_status: "verified", verified_at: "2026-12-01",
   deadlines: [{ kind: "grant", at: new Date(Date.now() + 86400000).toISOString() }],
   ...fields,
 }));
@@ -93,4 +94,87 @@ test("all MCP deal tools recheck cached active records, even with a future grant
       assert.equal(data.deals[0].days_left, null);
     }
   }
+});
+
+test("pending deals stay in 速報 only: ungraded, out of RSS/X/sitemap, hidden after the due date", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "flash-"));
+  const outDir = join(root, "dist");
+  const read = (file) => readFileSync(join(outDir, file), "utf8");
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  mkdirSync(join(root, "data/deals"), { recursive: true });
+  mkdirSync(join(root, "content/guides"), { recursive: true });
+  const dueSoon = new Date(Date.now() + 2 * 86400000).toISOString();
+  const duePast = new Date(Date.now() - 86400000).toISOString();
+  const deal = (fields) => ({
+    title_ja: fields.id, summary_ja: fields.id, category: "points", grade: "A", status: "active",
+    verification_status: "verified", verified_at: "2026-12-01",
+    deadlines: [{ kind: "grant", at: new Date(Date.now() + 86400000).toISOString() }],
+    ...fields,
+  });
+  const pending = (fields) => deal({
+    grade: "B", verification_status: "pending", verification_due_at: dueSoon,
+    // A high value would top the ranking if a pending deal ever leaked into it.
+    value_max_jpy: 999_999,
+    ...fields,
+  });
+  const fixtures = [
+    deal({ id: "deal-live" }),
+    pending({ id: "deal-flash" }),
+    pending({ id: "deal-flash-overdue", verification_due_at: duePast }),
+    pending({ id: "deal-flash-money", category: "money" }),
+    pending({ id: "deal-flash-card", tags: ["クレジットカード"] }),
+  ];
+  for (const deal of fixtures) {
+    writeFileSync(join(root, "data/deals", deal.id + ".yaml"), JSON.stringify(deal));
+  }
+  execFileSync("astro", ["build", "--outDir", outDir], {
+    cwd: "apps/web",
+    env: { ...process.env, TOKUPEDIA_ROOT: root },
+  });
+
+  // The public set (API, RSS, sitemap, calendar) never carries pending records.
+  const api = JSON.parse(read("api/deals.json"));
+  assert.deepEqual(api.deals.map((d) => d.id), ["deal-live"]);
+  assert.match(read("rss.xml"), /deal-live/);
+  assert.match(read("api/calendar.ics"), /deal-live/);
+  assert.match(read("sitemap.xml"), /\/deals\/live\//);
+  for (const file of ["rss.xml", "api/calendar.ics", "sitemap.xml"]) {
+    const body = read(file);
+    for (const slug of ["flash", "flash-overdue", "flash-money", "flash-card"]) {
+      assert.doesNotMatch(body, new RegExp(`deal-${slug}`), file);
+      assert.doesNotMatch(body, new RegExp(`deals/${slug}/`), file);
+    }
+  }
+
+  // The listing shows a 速報 section with 要確認, but no grade and no excluded deals.
+  const listing = read("deals/index.html");
+  const flashStart = listing.indexOf('id="flash"');
+  const flashEnd = listing.indexOf("</section>", flashStart);
+  assert.ok(flashStart > 0 && flashEnd > flashStart, "flash section is rendered");
+  const flashHtml = listing.slice(flashStart, flashEnd);
+  assert.match(flashHtml, /速報（要確認）/);
+  assert.match(flashHtml, /deal-flash/);
+  assert.doesNotMatch(flashHtml, /data-grade/);
+  assert.doesNotMatch(flashHtml, /grade-tag/);
+  for (const id of ["deal-flash-overdue", "deal-flash-money", "deal-flash-card"]) {
+    assert.doesNotMatch(listing, new RegExp(id));
+  }
+
+  // Home: neither featured nor ranking picks up pending records.
+  const home = read("index.html");
+  const featuredHtml = home.slice(home.indexOf("注目の厳選"), home.indexOf("お得情報フィード"));
+  assert.doesNotMatch(featuredHtml, /deal-flash/);
+  const rankStart = home.indexOf('<ol class="rank-list">');
+  const rankHtml = home.slice(rankStart, home.indexOf("</ol>", rankStart));
+  assert.match(rankHtml, /deal-live/);
+  assert.doesNotMatch(rankHtml, /deal-flash/);
+  assert.match(home, /速報（要確認）/);
+
+  // Detail page: 要確認 badge, no rank, no X share payload, out of the search index.
+  const detail = read("deals/flash/index.html");
+  assert.match(detail, /要確認/);
+  assert.doesNotMatch(detail, /ランク/);
+  assert.doesNotMatch(detail, /data-share-x/);
+  assert.doesNotMatch(detail, /data-pagefind-body/);
+  assert.match(read("deals/live/index.html"), /data-share-x/);
 });

@@ -38,7 +38,8 @@ BASE_OPTIONAL = ["verified_at", "verified_by", "risk_notes", "related_ids"]
 DEAL_REQUIRED = BASE_REQUIRED + ["merchant", "value_min_jpy", "value_max_jpy",
                                  "required_spend_jpy", "certainty", "deadlines", "region",
                                  "eligibility", "eligibility_structured", "steps", "status"]
-DEAL_ALLOWED = set(DEAL_REQUIRED) | set(BASE_OPTIONAL) | {"grade", "start_at", "end_at"}
+DEAL_ALLOWED = set(DEAL_REQUIRED) | set(BASE_OPTIONAL) | {"grade", "start_at", "end_at",
+                                                         "verification_due_at"}
 GUIDE_REQUIRED = BASE_REQUIRED + ["status"]
 GUIDE_ALLOWED = set(GUIDE_REQUIRED) | set(BASE_OPTIONAL) | {"noindex"}
 
@@ -226,6 +227,14 @@ def check_deal(c: Checker, data: dict) -> None:
         c.err("merchant must be a non-empty string")
     if "grade" in data and data["grade"] not in GRADES:
         c.err(f"grade must be one of {sorted(GRADES)}, got {data['grade']!r}")
+    if data.get("verification_due_at") is not None:
+        check_datetime_jst(c, "verification_due_at", data["verification_due_at"])
+    # 速報 (pending) entries are unverified: they need an expiry and no S/A rank.
+    if data.get("verification_status") == "pending":
+        if not data.get("verification_due_at"):
+            c.err("verification_due_at is required when verification_status is pending")
+        if data.get("grade") in {"S", "A"}:
+            c.err("verification_status 'pending' must not be graded S or A (速報にS/Aは出さない)")
     for field in ("value_min_jpy", "value_max_jpy", "required_spend_jpy"):
         if field in data:
             check_jpy(c, field, data[field])

@@ -75,6 +75,11 @@ export interface Deal extends BaseContent {
   steps: string[];
   /** Stored manual flag; use dealStatus() for the effective status. */
   status: DealManualStatus;
+  /**
+   * ISO datetime with +09:00. While verification_status is pending the deal is
+   * shown only in the 速報 section, and it leaves that section once this passes.
+   */
+  verification_due_at?: string;
 }
 
 export interface Guide extends BaseContent {

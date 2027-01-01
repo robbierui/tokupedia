@@ -71,6 +71,10 @@ Deal fields (schema_version: 1):
 - verified_at: date a human/AI last checked the entry against the official
   source (JST). verification_status: pending|verified|rejected. Treat old or
   pending entries with extra caution and re-check source_urls.
+  Pending (unverified) records are NOT published here, in /rss.xml, in the
+  sitemap or in the MCP tools: they appear only in the site's 速報 section and
+  drop out automatically after verification_due_at (their verification
+  deadline). Financial and credit-card offers never appear as 速報.
 - source_urls: official source pages. risk_notes: caveats (point expiry,
   auto-renewal, caps...). related_ids: ids of related deals/guides.
 - category: one of points, money, telecom-infra, shopping-food,

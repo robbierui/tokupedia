@@ -221,3 +221,11 @@ ul.tight li, ol.tight li { margin: 4px 0; }
   .home-side .side-soon { order: -1; }
 }
 .note-box.disclosure { margin: 0 0 14px; font-size: 0.88rem; }
+
+/* ---- 速報 (pending): unverified records, outside the public set ---- */
+.badge.flash { background: var(--alert-soft); color: var(--alert); border: 1px solid #fecdd3; }
+.card.is-flash { border-color: #fecdd3; background: #fffdfd; }
+.flash-section { background: var(--surface); border: 1px solid #fecdd3; border-left: 4px solid var(--alert); border-radius: var(--radius); padding: 10px 16px 14px; margin: 16px 0 4px; box-shadow: var(--shadow); }
+.flash-section h2 { margin-top: 8px; }
+.flash-note { margin: 0 0 12px; font-size: 0.84rem; color: var(--body); }
+.side-flash .sub { color: var(--alert); }

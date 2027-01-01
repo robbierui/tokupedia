@@ -8,7 +8,8 @@ import {
 } from "../../lib/data";
 
 export const GET: APIRoute = () => {
-  const deals = getDeals().map(({ is_public, ...deal }) => ({
+  // Internal publication flags stay out of the public API.
+  const deals = getDeals().map(({ is_public, is_flash, verification_overdue, ...deal }) => ({
     ...deal,
     slug: slugOf(deal.id),
     url: dealUrl(deal),

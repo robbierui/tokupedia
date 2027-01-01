@@ -1,9 +1,10 @@
 ---
 import Base from "../../layouts/Base.astro";
 import DealCard from "../../components/DealCard.astro";
-import { CATEGORIES, CERTAINTY_BADGE, GRADE_LABEL, getDeals } from "../../lib/data";
+import { CATEGORIES, CERTAINTY_BADGE, GRADE_LABEL, getDeals, getFlashDeals } from "../../lib/data";
 
 const deals = getDeals();
+const flash = getFlashDeals();
 const counts = new Map<string, number>();
 for (const d of deals) counts.set(d.category, (counts.get(d.category) ?? 0) + 1);
 const activeCats = CATEGORIES.filter((c) => (counts.get(c.id) ?? 0) > 0);
@@ -13,6 +14,19 @@ const emptyCats = CATEGORIES.filter((c) => (counts.get(c.id) ?? 0) === 0);
 <Base title="お得情報" description="期限のあるキャンペーン・特典・セール情報を、対象条件・注意点・確認日つきで整理。" current="deals">
   <h1>お得情報</h1>
   <p class="lead">掲載中のお得情報をカテゴリや条件で絞り込めます。</p>
+
+  {flash.length > 0 && (
+    <section class="flash-section" id="flash" aria-labelledby="flash-title" data-pagefind-ignore>
+      <h2 id="flash-title">📣 速報（要確認）</h2>
+      <p class="flash-note">
+        公式ソースで確認中の情報です。金額・条件は変わる可能性があるため、申し込み前に必ず公式ページをご確認ください。
+        確認期限を過ぎた情報は自動で表示を止めます。金融・クレジットカード系の情報は速報に載せません。
+      </p>
+      <ul class="card-list">
+        {flash.map((deal) => <DealCard deal={deal} flash />)}
+      </ul>
+    </section>
+  )}
 
   <ul class="chips" id="category-chips" aria-label="カテゴリで絞り込む">
     <li><button type="button" class="chip" data-filter="all" aria-pressed="true">すべて<span class="count">{deals.length}件</span></button></li>

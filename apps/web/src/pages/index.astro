@@ -10,6 +10,7 @@ import {
   dealUrl,
   fmtDate,
   getDeals,
+  getFlashDeals,
   getGuides,
   guideUrl,
   upcomingEvents,
@@ -17,6 +18,7 @@ import {
 } from "../lib/data";
 
 const active = getDeals();
+const flash = getFlashDeals();
 const guides = getGuides();
 const featured = active.filter((d) => d.grade === "S" || d.grade === "A").slice(0, 6);
 const feed = active.slice(0, 12);
@@ -98,6 +100,24 @@ const cats = categoriesWithDeals();
           ))}
         </ol>
       </details>
+
+      {flash.length > 0 && (
+        <details class="side-box side-collapse side-flash" open data-pagefind-ignore>
+          <summary><h2>📣 速報（要確認）</h2></summary>
+          <ol class="rank-list">
+            {flash.slice(0, 3).map((deal, i) => (
+              <li>
+                <span class="no">{i + 1}</span>
+                <span>
+                  <a href={dealUrl(deal)}>{deal.title_ja}</a>
+                  <span class="sub">要確認・確認期限 {deal.verification_due_at ? fmtDate(deal.verification_due_at) : "未設定"}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <a class="more-link" href="/deals/#flash">速報をすべて見る →</a>
+        </details>
+      )}
 
       {soon.length > 0 && (
         <div class="side-box side-soon">

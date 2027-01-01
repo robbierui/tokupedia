@@ -9,6 +9,9 @@
 - 期限切れ情報は削除しない（`expired` は終了日から自動判定されるため、`status` には書かない）
 - 違法な転売、規約違反の多重取得、他人の個人情報提出を伴う内容は掲載しない
 - アフィリエイトリンク禁止
+- 未確認のまま出す場合は `verification_status: pending` と `verification_due_at`（確認期限、`+09:00` 付き）を必ず書く。pending は「速報」欄にだけ出て、`verification_due_at` を過ぎると自動で消える
+  - pending に `grade: S` / `grade: A` は付けない（速報にランクは出さない。CI でエラー）
+  - `category: money` とタグ `クレジットカード` は速報の対象外（金融・カード情報は確認後に通常掲載する）
 - deal の `tags` は[タグ詞表](packages/core/src/deal-tags.json)の `canonical` から選び、ブランド名は `merchant` に記載する。ガイドのタグは対象外。
   - 登録済みの別名（`aliases`）は読み込み時に標準語に変換し、重複を除く。未登録のタグは CI でエラーになる。
   - `legacyById` は既存原本の移行専用。指定 ID でのみ旧タグを置換し、`null` は提供元と重複するため除外する。新規投稿には使わない。
