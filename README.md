@@ -26,7 +26,7 @@
 
 | エンドポイント | 内容 |
 | --- | --- |
-| `/api/deals.json` | お得情報の全フィールド + `effective_status`（終了判定済み）+ `url` |
+| `/api/deals.json` | 生成時点で有効なお得情報の全フィールド + `effective_status`、`is_expired`、`days_left`、`url` |
 | `/api/guides.json` | 攻略ガイドのメタデータ + `url`（本文は含まず、概要つき） |
 | `/api/calendar.ics` | 締切・終了日の iCalendar（カレンダーアプリ取り込み用） |
 | `/rss.xml` | お得情報 + 攻略ガイドの更新順 RSS 2.0 |

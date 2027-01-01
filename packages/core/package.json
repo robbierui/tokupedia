@@ -5,7 +5,8 @@
   "main": "src/index.ts",
   "license": "MIT",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./publication": "./src/publication.ts"
   },
   "dependencies": {
     "yaml": "^2.6.0"

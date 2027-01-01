@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import DealCard from "../../components/DealCard.astro";
 import { CATEGORIES, CERTAINTY_BADGE, GRADE_LABEL, getDeals } from "../../lib/data";
 
-const deals = getDeals(); // active first, expired sink to the bottom
+const deals = getDeals();
 const counts = new Map<string, number>();
 for (const d of deals) counts.set(d.category, (counts.get(d.category) ?? 0) + 1);
 const activeCats = CATEGORIES.filter((c) => (counts.get(c.id) ?? 0) > 0);
@@ -12,7 +12,7 @@ const emptyCats = CATEGORIES.filter((c) => (counts.get(c.id) ?? 0) === 0);
 
 <Base title="お得情報" description="期限のあるキャンペーン・特典・セール情報を、対象条件・注意点・確認日つきで整理。" current="deals">
   <h1>お得情報</h1>
-  <p class="lead">終了済みのお得情報は一覧の下部に表示します。</p>
+  <p class="lead">掲載中のお得情報をカテゴリや条件で絞り込めます。</p>
 
   <ul class="chips" id="category-chips" aria-label="カテゴリで絞り込む">
     <li><button type="button" class="chip" data-filter="all" aria-pressed="true">すべて<span class="count">{deals.length}件</span></button></li>
@@ -82,7 +82,6 @@ const emptyCats = CATEGORIES.filter((c) => (counts.get(c.id) ?? 0) === 0);
       const data = card.dataset;
       return {
         li, data,
-        ended: card.classList.contains("is-ended"),
         deadline: data.deadline ? Date.parse(data.deadline) : Infinity,
         amount: data.amount ? Number(data.amount) : -Infinity,
         verified: data.verified ? Date.parse(data.verified) : -Infinity,
@@ -103,7 +102,6 @@ const emptyCats = CATEGORIES.filter((c) => (counts.get(c.id) ?? 0) === 0);
       const cat = category.dataset.filter;
       // Start from the original rank order so ties and reset are deterministic.
       const ordered = [...items].sort((a, b) => {
-        if (a.ended !== b.ended) return a.ended ? 1 : -1;
         switch (sort.value) {
           case "deadline": return a.deadline - b.deadline;
           case "amount": return b.amount - a.amount;

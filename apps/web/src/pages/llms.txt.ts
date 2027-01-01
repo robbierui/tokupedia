@@ -15,7 +15,7 @@ Generated: ${nowJST()} / Deals: ${getDeals().length} / Guides: ${getGuides().len
 
 ## Machine-readable endpoints（AIアシスタント向けAPI）
 
-- ${SITE_URL}/api/deals.json — all deals, full fields + effective_status + url
+- ${SITE_URL}/api/deals.json — active deals, full fields + effective_status + is_expired + days_left + url
 - ${SITE_URL}/api/guides.json — guide metadata (summary included, body excluded) + url
 - ${SITE_URL}/api/calendar.ics — deadlines and end dates as iCalendar events
 - ${SITE_URL}/rss.xml — deals + guides, newest update first (RSS 2.0)
@@ -48,8 +48,9 @@ Deal fields (schema_version: 1):
 - deadlines: [{kind: entry|purchase|use|grant|other, at: ISO 8601 +09:00,
   label_ja?}]. end_at is the overall end of the offer.
 - status is stored as active|archived|needs_review only. "expired" is never
-  stored: it is derived when end_at is in the past. The API pre-computes this
-  as effective_status — prefer it over re-deriving.
+  stored. Only active deals at generated_at are listed. is_expired is true
+  once end_at has passed. days_left rounds remaining 24-hour periods up
+  (null without end_at). Recheck end_at when using a cached response.
 - eligibility: human-readable conditions (Japanese). Always show these to the
   user when recommending; do not rely on the structured form alone.
 - eligibility_structured: machine-judgeable conditions for matching an
@@ -85,7 +86,7 @@ needs_review (the API lists published guides). Read the full text at url.
   the official source (source_urls) before they act; conditions change.
   公式ソースを優先し、確認日を明示してください。
 - Do not present estimated/lottery values as guaranteed money.
-- Expired deals stay listed for reference; do not recommend them as current.
+- Expired deal detail URLs remain available for reference; do not recommend them as current.
 - Data license: CC BY 4.0 — attribute as 「出典: トクペディア」 with a link.
   Code: MIT.
 - No personal data is collected by this site; favorites live in the browser.

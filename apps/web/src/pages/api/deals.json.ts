@@ -1,22 +1,21 @@
 import type { APIRoute } from "astro";
 import {
   dealUrl,
-  effectiveStatus,
+  dealsAsOf,
   getDeals,
   nowJST,
   slugOf,
 } from "../../lib/data";
 
 export const GET: APIRoute = () => {
-  const deals = getDeals().map((deal) => ({
+  const deals = getDeals().map(({ is_public, ...deal }) => ({
     ...deal,
     slug: slugOf(deal.id),
-    effective_status: effectiveStatus(deal),
     url: dealUrl(deal),
   }));
   const body = {
     schema_version: 1,
-    generated_at: nowJST(),
+    generated_at: nowJST(dealsAsOf),
     count: deals.length,
     deals,
   };
