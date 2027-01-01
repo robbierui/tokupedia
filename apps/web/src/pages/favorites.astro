@@ -1,8 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
-import { getDeals } from "../lib/data";
+import { getAllDeals } from "../lib/data";
 
-const timing = Object.fromEntries(getDeals().map((deal) => {
+const timing = Object.fromEntries(getAllDeals().map((deal) => {
   const deadlines = deal.deadlines
     .filter((dl) => dl.kind !== "grant")
     .map((dl) => Date.parse(dl.at))
@@ -22,30 +22,33 @@ const timing = Object.fromEntries(getDeals().map((deal) => {
     まだお気に入りはありません。<a href="/deals/">お得情報</a>や<a href="/guides/">攻略ガイド</a>の星マークから追加できます。
   </p>
 
-  <script is:inline>
+  <script>
+    import { deadlineState } from "@tokupedia/core/publication";
+
     (function () {
       var KEY = "tokupedia:favorites:v1";
-      var listEl = document.getElementById("fav-list");
-      var emptyEl = document.getElementById("fav-empty");
-      var timing = JSON.parse(listEl.dataset.timing);
-      function showDeadline(article, meta, deal, now) {
+      const listEl = document.getElementById("fav-list")!;
+      const emptyEl = document.getElementById("fav-empty")!;
+      type Timing = { end: number | null; deadlines: number[]; archived: boolean };
+      const timing: Record<string, Timing> = JSON.parse(listEl.dataset.timing!);
+      function showDeadline(article: HTMLElement, meta: HTMLElement, deal: Timing, now: number) {
         var badge = document.createElement("span");
-        if (deal.archived || (deal.end != null && deal.end < now)) {
+        if (deal.archived || deadlineState(deal.end, now).is_expired) {
           article.classList.add("is-ended");
           badge.className = "badge ended";
           badge.textContent = deal.archived ? "アーカイブ" : "期限切れ";
         } else {
           var next = deal.deadlines.find(function (at) { return at >= now; });
           if (next == null) return;
-          var days = Math.ceil((next - now) / 86400000);
-          if (days > 7) return;
+          var days = deadlineState(next, now).days_left;
+          if (days == null || days > 7) return;
           badge.className = "deadline-pill soon";
           badge.textContent = "締切まであと" + days + "日";
         }
         meta.appendChild(badge);
       }
-      function load() {
-        try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+      function load(): { id: string; type: string; title: string; url: string }[] {
+        try { return JSON.parse(localStorage.getItem(KEY) ?? "[]") || []; }
         catch (e) { return []; }
       }
       function render() {

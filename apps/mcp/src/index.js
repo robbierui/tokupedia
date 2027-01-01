@@ -1,5 +1,7 @@
 // トクペディア MCP server — Streamable HTTP, stateless, read-only, no auth.
 // Data source: static JSON on tokupedia.pages.dev, edge-cached 10 min.
+import { dealState } from "../../../packages/core/src/publication.ts";
+
 const SITE = "https://tokupedia.pages.dev";
 const CATEGORIES = ["points","money","telecom-infra","shopping-food","travel-leisure","government","car","housing","subscription","parenting-education","pet"];
 const PROFILE_TAGS = [
@@ -71,8 +73,11 @@ async function fetchJSON(ctx, path) {
   return data;
 }
 
-const isLive = (d, now) =>
-  d.effective_status === "active" && (!d.end_at || new Date(d.end_at) > now);
+async function fetchPublicDeals(ctx, now) {
+  const { deals, generated_at } = await fetchJSON(ctx, "/api/deals.json");
+  const current = deals.map((deal) => ({ ...deal, ...dealState(deal, now) }));
+  return { deals: current.filter((deal) => deal.is_public), generated_at };
+}
 
 function dealView(d) {
   return {
@@ -84,6 +89,7 @@ function dealView(d) {
     eligibility: d.eligibility, eligibility_structured: d.eligibility_structured,
     verified_at: d.verified_at, verification_status: d.verification_status,
     effective_status: d.effective_status, source_urls: d.source_urls,
+    is_expired: d.is_expired, days_left: d.days_left,
     url: SITE + d.url,
   };
 }
@@ -99,9 +105,9 @@ async function callTool(ctx, name, args = {}) {
     if (category && !CATEGORIES.includes(category)) throw new Error("unknown category");
     if (grade && !gradeScore[grade]) throw new Error("unknown grade");
     const lim = Math.min(20, Math.max(1, Number(limit) || 10));
-    const { deals, generated_at } = await fetchJSON(ctx, "/api/deals.json");
+    const { deals, generated_at } = await fetchPublicDeals(ctx, now);
     const q = query.toLowerCase();
-    const hits = deals.filter((d) => isLive(d, now))
+    const hits = deals
       .filter((d) => !category || d.category === category)
       .filter((d) => !grade || d.grade === grade)
       .filter((d) => !q || [d.title_ja, d.summary_ja, d.merchant, ...(d.tags || []), ...(d.search_keywords || [])]
@@ -115,10 +121,10 @@ async function callTool(ctx, name, args = {}) {
     if (!Array.isArray(tags) || tags.length > 10 || tags.some((t) => !PROFILE_TAGS.includes(t)))
       throw new Error("tags must be <=10 values from the whitelist enum; free text / personal data is rejected");
     const lim = Math.min(20, Math.max(1, Number(args.limit) || 10));
-    const { deals, generated_at } = await fetchJSON(ctx, "/api/deals.json");
+    const { deals, generated_at } = await fetchPublicDeals(ctx, now);
     const interests = new Set(tags.filter((t) => t.startsWith("interest:")).map((t) => t.slice(9)));
     const household = new Set(tags.filter((t) => t.startsWith("household:")).map((t) => t.slice(10)));
-    const scored = deals.filter((d) => isLive(d, now)).map((d) => {
+    const scored = deals.map((d) => {
       let score = gradeScore[d.grade] || 0;
       const reasons = [];
       if (interests.has(d.category)) { score += 3; reasons.push(`interest:${d.category}`); }
@@ -154,9 +160,9 @@ async function callTool(ctx, name, args = {}) {
   if (name === "upcoming_deadlines") {
     const days = Math.min(60, Math.max(1, Number(args.days) || 30));
     const until = new Date(now.getTime() + days * 86400000);
-    const { deals, generated_at } = await fetchJSON(ctx, "/api/deals.json");
+    const { deals, generated_at } = await fetchPublicDeals(ctx, now);
     const events = [];
-    for (const d of deals.filter((x) => isLive(x, now))) {
+    for (const d of deals) {
       const points = [...(d.deadlines || []).map((x) => ({ kind: x.kind, at: x.at, label_ja: x.label_ja ?? null })),
         ...(d.end_at ? [{ kind: "end", at: d.end_at, label_ja: "終了" }] : [])];
       for (const p of points) {

@@ -5,20 +5,18 @@ import {
   eligibilityShort,
   categoryLabel,
   categoryVisual,
-  daysUntil,
   dealUrl,
-  effectiveStatus,
   fmtDate,
   valueRangeLabel,
-  type Deal,
+  type EvaluatedDeal,
 } from "../lib/data";
 import FavButton from "./FavButton.astro";
 
-interface Props { deal: Deal; featured?: boolean }
+interface Props { deal: EvaluatedDeal; featured?: boolean }
 const { deal, featured = false } = Astro.props;
-const status = effectiveStatus(deal);
+const status = deal.effective_status;
 const ended = status === "expired" || status === "archived";
-const days = daysUntil(deal.end_at);
+const days = deal.days_left;
 const url = dealUrl(deal);
 const vis = categoryVisual(deal.category);
 const soon = !ended && days !== null && days <= 14;

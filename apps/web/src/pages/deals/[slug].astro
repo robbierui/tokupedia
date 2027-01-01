@@ -12,31 +12,29 @@ import {
   STATUS_LABEL,
   categoryLabel,
   dealUrl,
-  effectiveStatus,
   eligibilityBadges,
   fmtDate,
   fmtDateTime,
   fmtJPY,
-  getDeals,
+  getAllDeals,
   dynamicRelated,
   slugOf,
   valueRangeLabel,
-  type Deal,
+  type EvaluatedDeal,
 } from "../../lib/data";
 
 export function getStaticPaths() {
-  return getDeals().map((deal) => ({
+  return getAllDeals().map((deal) => ({
     params: { slug: slugOf(deal.id) },
     props: { deal },
   }));
 }
 
-interface Props { deal: Deal }
+interface Props { deal: EvaluatedDeal }
 const { deal } = Astro.props;
-const status = effectiveStatus(deal);
+const status = deal.effective_status;
 const badges = eligibilityBadges(deal);
 const related = dynamicRelated(deal);
-const ended = status === "expired" || status === "archived" || status === "needs_review";
 const hostOf = (u: string) => {
   try { return new URL(u).hostname; } catch { return u; }
 };
@@ -47,7 +45,7 @@ const hostOf = (u: string) => {
   description={deal.summary_ja}
   current="deals"
   articleSection={categoryLabel(deal.category)}
-  noIndex={ended}
+  noIndex={!deal.is_public}
 >
   <p class="breadcrumb"><a href="/deals/">お得情報</a> / {categoryLabel(deal.category)}</p>
 

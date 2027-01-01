@@ -8,7 +8,6 @@ import {
   categoriesWithDeals,
   categoryVisual,
   dealUrl,
-  effectiveStatus,
   fmtDate,
   getDeals,
   getGuides,
@@ -17,9 +16,8 @@ import {
   valueRangeLabel,
 } from "../lib/data";
 
-const deals = getDeals();
+const active = getDeals();
 const guides = getGuides();
-const active = deals.filter((d) => effectiveStatus(d) === "active");
 const featured = active.filter((d) => d.grade === "S" || d.grade === "A").slice(0, 6);
 const feed = active.slice(0, 12);
 const ranking = [...active]

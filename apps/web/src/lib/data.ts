@@ -5,7 +5,7 @@
  */
 import {
   CATEGORIES,
-  dealStatus,
+  dealState,
   loadDeals,
   loadGuides,
   slugOf,
@@ -73,11 +73,21 @@ function normalizeGuide(raw: Raw): Guide {
   } as Guide;
 }
 
-let dealsCache: Deal[] | undefined;
+export type EvaluatedDeal = Deal & ReturnType<typeof dealState>;
+export const dealsAsOf = new Date();
+let allDealsCache: EvaluatedDeal[] | undefined;
+let dealsCache: EvaluatedDeal[] | undefined;
 let guidesCache: { guide: Guide; body: string; slug: string }[] | undefined;
 
-export function getDeals(): Deal[] {
-  dealsCache ??= sortDeals(loadDeals().map((d) => normalizeDeal(d as Raw)));
+/** Include historical records only for permanent detail URLs and saved favorites. */
+export function getAllDeals(): EvaluatedDeal[] {
+  allDealsCache ??= sortDeals(loadDeals().map((d) => normalizeDeal(d as Raw)), dealsAsOf)
+    .map((deal) => ({ ...deal, ...dealState(deal, dealsAsOf) }));
+  return allDealsCache;
+}
+
+export function getDeals(): EvaluatedDeal[] {
+  dealsCache ??= getAllDeals().filter((deal) => deal.is_public);
   return dealsCache;
 }
 
@@ -94,10 +104,6 @@ export function getGuides() {
 
 export const dealUrl = (deal: Deal) => `/deals/${slugOf(deal.id)}/`;
 export const guideUrl = (guide: Guide) => `/guides/${slugOf(guide.id)}/`;
-
-export function effectiveStatus(deal: Deal): DealStatus {
-  return dealStatus(deal);
-}
 
 export function categoryLabel(id: string): string {
   return CATEGORIES.find((c) => c.id === id)?.label_ja ?? id;
@@ -180,7 +186,6 @@ export function dynamicRelated(src: RelatedSource, limit = 4): RelatedItem[] {
     if (score > 0) scored.push({ item, score });
   };
   for (const d of getDeals()) {
-    if (effectiveStatus(d) !== "active") continue;
     consider(
       { id: d.id, type: "deal", title_ja: d.title_ja, url: dealUrl(d) },
       d.category, d.tags, `${d.merchant} ${d.title_ja} ${d.tags.join(" ")}`,
@@ -304,14 +309,6 @@ export function fmtDateTime(iso?: string | null): string {
   if (!iso) return "—";
   const d = new Date(iso);
   return Number.isNaN(d.getTime()) ? iso : dateTimeFmt.format(d);
-}
-
-/** Days from today (JST) until the given datetime; negative = past. */
-export function daysUntil(iso?: string | null, now = new Date()): number | null {
-  if (!iso) return null;
-  const t = new Date(iso).getTime();
-  if (Number.isNaN(t)) return null;
-  return Math.ceil((t - now.getTime()) / 86_400_000);
 }
 
 /** ISO 8601 timestamp with +09:00 offset, for generated_at fields. */

@@ -84,12 +84,7 @@ export interface Guide extends BaseContent {
   noindex?: boolean;
 }
 
-/** Effective status: archived/needs_review are manual; expired derives from end_at. */
-export function dealStatus(deal: Deal, now: Date = new Date()): DealStatus {
-  if (deal.status === "archived" || deal.status === "needs_review") return deal.status;
-  if (deal.end_at && new Date(deal.end_at).getTime() < now.getTime()) return "expired";
-  return "active";
-}
+export { dealStatus } from "./publication";
 
 export function isUpcoming(deal: Deal, now: Date = new Date()): boolean {
   return !!deal.start_at && new Date(deal.start_at).getTime() > now.getTime();

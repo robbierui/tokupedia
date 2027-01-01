@@ -12,6 +12,7 @@
     "dev": "npm run dev -w @tokupedia/web",
     "build": "npm run build -w @tokupedia/web",
     "preview": "npm run preview -w @tokupedia/web",
-    "validate": "python3 tools/validate.py"
+    "validate": "python3 tools/validate.py",
+    "test:publication": "node --test tools/publication.test.mjs"
   }
 }
