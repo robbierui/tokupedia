@@ -1,0 +1,45 @@
+schema_version: 1
+id: deal-petemo-first-order-500points
+type: deal
+title_ja: "ペテモオンラインストア初回注文で500ポイントプレゼント（500円相当）"
+summary_ja: "会員登録（無料）して初回注文時に「500Pプレゼント」キャンペーンが適用されると、1ポイント=1円として使える500ポイントがもらえる。8,800円（税込）以上の注文は送料無料のため、送料無料ラインと合わせると実質的"
+category: pet
+tags: ["ポイント", "ネットショッピング"]
+merchant: "ペテモオンラインストア"
+grade: B
+value_min_jpy: 500
+value_max_jpy: 500
+required_spend_jpy: 8800
+certainty: certain
+deadlines: []
+region: "全国"
+eligibility:
+- "ペテモオンラインストアに会員登録している方"
+- "初回の注文時（お一人さま1回限り）"
+- "ラクラク定期便は対象外"
+eligibility_structured:
+  region_codes: [JP]
+  new_customer_only: true
+  requires: []
+  household:
+    has_pet: true
+steps:
+- "ペテモオンラインストアに会員登録する（無料）"
+- "初回注文時に、注文内容の確認画面で「500Pプレゼント」キャンペーンが指定されていることを確認する"
+- "8,800円（税込）以上の注文で送料無料になるため、まとめ買いと合わせる"
+risk_notes:
+- "8,800円未満の注文は送料750円（北海道1,100円、九州の一部990円、沖縄2,750円、冷凍商品は別料金）がかかり、500ポイントの価値を上回る場合がある"
+- "初回注文時に「利用しない」を選択すると、2回目以降の注文では適用できない"
+- "ポイントの有効期限は最終購入日から1年（イオンペットポイントと統合した場合は統合先の期限に従う）"
+- "イオンペットポイントと統合すると、近隣店舗やグルーミングサロンでも利用できる"
+source_urls:
+- "https://shop.petemo.jp/feature/members"
+- "https://shop.petemo.jp/guide/shipping"
+- "https://shop.petemo.jp/guide/point"
+verification_status: verified
+verified_at: "2027-01-01"
+verified_by: tokupedia-team
+created_at: "2027-01-01T17:00:00+09:00"
+updated_at: "2027-01-01T17:00:00+09:00"
+status: active
+related_ids: []
