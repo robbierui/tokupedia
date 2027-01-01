@@ -3,6 +3,7 @@ import { marked } from "marked";
 import Base from "../../layouts/Base.astro";
 import FavButton from "../../components/FavButton.astro";
 import Comments from "../../components/Comments.astro";
+import RelatedList from "../../components/RelatedList.astro";
 import ShareButtons from "../../components/ShareButtons.astro";
 import {
   categoryLabel,
@@ -111,19 +112,7 @@ const hostOf = (u: string) => {
     </>
   )}
 
-  {related.length > 0 && (
-    <>
-      <h2>関連情報</h2>
-      <ul class="tight">
-        {related.map((r) => (
-          <li>
-            <span class="badge plain">{r.type === "guide" ? "攻略ガイド" : "お得情報"}</span>{" "}
-            <a href={r.url}>{r.title_ja}</a>
-          </li>
-        ))}
-      </ul>
-    </>
-  )}
+  {related.length > 0 && <RelatedList items={related} />}
 
   <p class="verified-note">
     確認日: {guide.verified_at ? fmtDate(guide.verified_at) : "未確認"}。

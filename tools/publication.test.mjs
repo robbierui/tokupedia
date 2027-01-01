@@ -127,6 +127,19 @@ test("pending deals stay in 速報 only: ungraded, out of RSS/X/sitemap, hidden 
   for (const deal of fixtures) {
     writeFileSync(join(root, "data/deals", deal.id + ".yaml"), JSON.stringify(deal));
   }
+  // One guide, so the listing shelf (category → deals) has something to shelve.
+  writeFileSync(join(root, "content/guides", "guide-points.md"), `---
+${JSON.stringify({
+    schema_version: 1, id: "guide-points", type: "guide", title_ja: "guide-points",
+    summary_ja: "guide-points", category: "points", tags: [], source_urls: [],
+    verification_status: "verified", verified_at: "2026-12-01",
+    created_at: "2026-12-01T00:00:00+09:00", updated_at: "2026-12-01T00:00:00+09:00",
+    status: "published",
+  })}
+---
+
+# guide-points
+`);
   execFileSync("astro", ["build", "--outDir", outDir], {
     cwd: "apps/web",
     env: { ...process.env, TOKUPEDIA_ROOT: root },
@@ -177,4 +190,16 @@ test("pending deals stay in 速報 only: ungraded, out of RSS/X/sitemap, hidden 
   assert.doesNotMatch(detail, /data-share-x/);
   assert.doesNotMatch(detail, /data-pagefind-body/);
   assert.match(read("deals/live/index.html"), /data-share-x/);
+
+  // Related shelves (detail + listing) never recommend pending or expired records.
+  const shelves = (file) =>
+    [...read(file).matchAll(/<ul class="tight related-list">([\s\S]*?)<\/ul>/g)].map((m) => m[1]);
+  for (const file of ["deals/flash/index.html", "deals/flash-overdue/index.html", "guides/index.html"]) {
+    const found = shelves(file);
+    assert.equal(found.length, 1, `${file}: related shelf is rendered`);
+    assert.match(found[0], /deals\/live\//, file);
+    for (const slug of ["flash", "flash-overdue", "flash-money", "flash-card", "expired"]) {
+      assert.doesNotMatch(found[0], new RegExp(`deals/${slug}/`), file);
+    }
+  }
 });

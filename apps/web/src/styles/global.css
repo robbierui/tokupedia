@@ -186,6 +186,11 @@ ul.tight li, ol.tight li { margin: 4px 0; }
 .cal-body .title { font-weight: 700; color: var(--text); }
 .cal-body small { color: var(--muted); }
 
+/* ---- related content links (calendar events) ---- */
+.related-links { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; margin-top: 5px; font-size: 0.8rem; }
+.related-links .label { color: var(--muted); font-size: 0.74rem; font-weight: 700; }
+.related-links a { font-weight: 600; }
+
 #search { --pagefind-ui-primary: var(--accent); --pagefind-ui-text: var(--text); --pagefind-ui-background: var(--surface); --pagefind-ui-border: var(--border); --pagefind-ui-font: inherit; }
 .comments { margin-top: 30px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 6px 20px 18px; box-shadow: var(--shadow); }
 

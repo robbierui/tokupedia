@@ -1,0 +1,28 @@
+---
+import type { RelatedItem } from "../lib/data";
+
+interface Props {
+  items: RelatedItem[];
+  title?: string;
+}
+const { items, title = "関連情報" } = Astro.props;
+
+const TYPE_LABEL: Record<RelatedItem["type"], string> = {
+  deal: "お得情報",
+  guide: "攻略ガイド",
+};
+---
+
+{items.length > 0 && (
+  <>
+    <h2>{title}</h2>
+    <ul class="tight related-list">
+      {items.map((item) => (
+        <li>
+          <span class="badge plain">{TYPE_LABEL[item.type]}</span>{" "}
+          <a href={item.url}>{item.title_ja}</a>
+        </li>
+      ))}
+    </ul>
+  </>
+)}

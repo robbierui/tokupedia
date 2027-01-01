@@ -203,40 +203,112 @@ export interface RelatedSource {
   related_ids?: string[];
 }
 
+export type RelatedType = RelatedItem["type"];
+
+interface RelatedCandidate {
+  item: RelatedItem;
+  category: string;
+  tags: string[];
+  /** free text scanned for ecosystem keywords (merchant + title + tags) */
+  text: string;
+}
+
+/** Every recommendable item: the public deal set plus published guides. */
+function relatedCandidates(types?: readonly RelatedType[]): RelatedCandidate[] {
+  const allowed = (type: RelatedType) => !types || types.includes(type);
+  const out: RelatedCandidate[] = [];
+  if (allowed("deal")) {
+    for (const d of getDeals()) {
+      out.push({
+        item: { id: d.id, type: "deal", title_ja: d.title_ja, url: dealUrl(d) },
+        category: d.category,
+        tags: d.tags,
+        text: `${d.merchant} ${d.title_ja} ${d.tags.join(" ")}`,
+      });
+    }
+  }
+  if (allowed("guide")) {
+    for (const doc of getGuides()) {
+      const g = doc.guide;
+      out.push({
+        item: { id: g.id, type: "guide", title_ja: g.title_ja, url: guideUrl(g) },
+        category: g.category,
+        tags: g.tags,
+        text: `${g.title_ja} ${g.tags.join(" ")}`,
+      });
+    }
+  }
+  return out;
+}
+
+export interface RelatedOptions {
+  /** Keep only these kinds; manual related_ids are filtered the same way. */
+  types?: readonly RelatedType[];
+  /** Drop dynamic matches weaker than this score (manual ones are kept). */
+  minScore?: number;
+}
+
 /**
  * Related items without manual maintenance: manual related_ids first
  * (CI only checks they exist; symmetry is not required), then dynamic
  * matches scored by shared ecosystem (2) + same category (2) + shared
  * tags (1 each). Expired/archived deals are never recommended.
  */
-export function dynamicRelated(src: RelatedSource, limit = 4): RelatedItem[] {
-  const manual = resolveRelated(src.related_ids);
+export function dynamicRelated(
+  src: RelatedSource,
+  limit = 4,
+  { types, minScore = 1 }: RelatedOptions = {},
+): RelatedItem[] {
+  const allowed = (type: RelatedType) => !types || types.includes(type);
+  const manual = resolveRelated(src.related_ids).filter((item) => allowed(item.type));
   const seen = new Set([src.id, ...manual.map((r) => r.id)]);
   const srcEco = ecosystemsOf(`${src.merchant ?? ""} ${src.title_ja} ${src.tags.join(" ")}`);
   const scored: { item: RelatedItem; score: number }[] = [];
-  const consider = (item: RelatedItem, category: string, tags: string[], text: string) => {
-    if (seen.has(item.id)) return;
+  for (const c of relatedCandidates(types)) {
+    if (seen.has(c.item.id)) continue;
     let score = 0;
-    if (category === src.category) score += 2;
-    score += tags.filter((t) => src.tags.includes(t)).length;
-    for (const eco of ecosystemsOf(text)) if (srcEco.has(eco)) score += 2;
-    if (score > 0) scored.push({ item, score });
-  };
-  for (const d of getDeals()) {
-    consider(
-      { id: d.id, type: "deal", title_ja: d.title_ja, url: dealUrl(d) },
-      d.category, d.tags, `${d.merchant} ${d.title_ja} ${d.tags.join(" ")}`,
-    );
-  }
-  for (const doc of getGuides()) {
-    const g = doc.guide;
-    consider(
-      { id: g.id, type: "guide", title_ja: g.title_ja, url: guideUrl(g) },
-      g.category, g.tags, `${g.title_ja} ${g.tags.join(" ")}`,
-    );
+    if (c.category === src.category) score += 2;
+    score += c.tags.filter((t) => src.tags.includes(t)).length;
+    for (const eco of ecosystemsOf(c.text)) if (srcEco.has(eco)) score += 2;
+    if (score >= minScore) scored.push({ item: c.item, score });
   }
   scored.sort((a, b) => b.score - a.score);
   return [...manual, ...scored.map((x) => x.item)].slice(0, limit);
+}
+
+/**
+ * Shelf for the listing pages (category browsing): same category only, so a
+ * related block never drifts into an unrelated shelf. Empty when the category
+ * has nothing public — no expired deals, no 速報.
+ */
+export function relatedInCategory(
+  category: string,
+  type: RelatedType,
+  limit = 2,
+): RelatedItem[] {
+  return dynamicRelated(
+    { id: `category-${category}`, category, tags: [], title_ja: "" },
+    limit,
+    { types: [type] },
+  );
+}
+
+/**
+ * Seasonal windows carry no manual related_ids: match on tags + ecosystem only.
+ * A shared category is too weak a signal here (every window lists several), and
+ * a single incidental tag match is noise, so only scores of 2+ count.
+ */
+export function relatedForEvent(event: SeasonalEvent, limit = 2): RelatedItem[] {
+  return dynamicRelated(
+    {
+      id: event.id,
+      category: "",
+      tags: event.tags,
+      title_ja: event.title_ja,
+    },
+    limit,
+    { minScore: 2 },
+  );
 }
 
 // ---------- formatting ----------

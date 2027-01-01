@@ -10,12 +10,15 @@ import {
   fmtDate,
   fmtDateTime,
   getSeasonalEvents,
+  relatedForEvent,
   type CalendarEvent,
 } from "../lib/data";
 
 const events = calendarEvents();
 const seasonal = getSeasonalEvents();
 const now = Date.now();
+// Best two matches per window; a window with no match renders nothing.
+const eventRelated = new Map(seasonal.map((s) => [s.event.id, relatedForEvent(s.event)]));
 
 const monthFmt = new Intl.DateTimeFormat("ja-JP", {
   timeZone: "Asia/Tokyo",
@@ -61,6 +64,7 @@ const upcomingCount = events.filter((e) => new Date(e.at).getTime() >= now).leng
             : phase !== "ended" && s.days_until_start !== null
               ? `あと${s.days_until_start}日`
               : "";
+          const related = eventRelated.get(event.id) ?? [];
           return (
             <li class:list={["cal-item", { "is-past": phase === "ended" }]}>
               <span class="cal-date">
@@ -77,6 +81,12 @@ const upcomingCount = events.filter((e) => new Date(e.at).getTime() >= now).leng
                   {event.categories.map((c) => categoryLabel(c)).join("、")} ・{" "}
                   {event.certainty === "certain" ? "日程確定" : "日程は見込み"}
                 </small>
+                {related.length > 0 && (
+                  <span class="related-links">
+                    <span class="label">関連</span>
+                    {related.map((r) => <a href={r.url}>{r.title_ja}</a>)}
+                  </span>
+                )}
               </span>
             </li>
           );

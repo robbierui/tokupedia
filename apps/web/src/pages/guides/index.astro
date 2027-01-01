@@ -1,12 +1,16 @@
 ---
 import Base from "../../layouts/Base.astro";
 import GuideCard from "../../components/GuideCard.astro";
-import { CATEGORIES, getGuides } from "../../lib/data";
+import { CATEGORIES, categoryVisual, getGuides, relatedInCategory } from "../../lib/data";
 
 const guides = getGuides();
 const present = CATEGORIES.filter((c) => guides.some((g) => g.guide.category === c.id));
 const counts = new Map<string, number>();
 for (const g of guides) counts.set(g.guide.category, (counts.get(g.guide.category) ?? 0) + 1);
+// Running deals in each guide category; empty categories are dropped (no filler).
+const dealShelves = present
+  .map((category) => ({ category, items: relatedInCategory(category.id, "deal", 2) }))
+  .filter((shelf) => shelf.items.length > 0);
 ---
 
 <Base title="攻略ガイド" description="決済手段の選び方、チャージ路線図、ポイント交換など、いつでも使える定番の攻略ガイド。" current="guides">
@@ -30,6 +34,26 @@ for (const g of guides) counts.set(g.guide.category, (counts.get(g.guide.categor
   </ul>
   <p class="empty-note" id="empty-note" hidden>このカテゴリのガイドはまだありません。</p>
 
+  {dealShelves.length > 0 && (
+    <section id="related-deals-section" aria-labelledby="related-deals">
+      <h2 id="related-deals">カテゴリ別のお得情報</h2>
+      <p class="lead">各ガイドと同じカテゴリで開催中のお得情報です（終了済み・速報は含みません）。</p>
+      <ul class="tight related-list">
+        {dealShelves.map(({ category, items }) => (
+          <li data-shelf-category={category.id}>
+            <a class="badge plain" href={`/deals/?cat=${category.id}`}>
+              {categoryVisual(category.id).emoji} {category.label_ja}
+            </a>{" "}
+            {items.map((item, i) => (
+              <>{i > 0 && " / "}<a href={item.url}>{item.title_ja}</a></>
+            ))}
+          </li>
+        ))}
+      </ul>
+      <a class="more-link" href="/deals/">お得情報をすべて見る →</a>
+    </section>
+  )}
+
   <script is:inline>
     (function () {
       var chips = document.querySelectorAll("#category-chips [data-filter]");
@@ -49,6 +73,15 @@ for (const g of guides) counts.set(g.guide.category, (counts.get(g.guide.categor
         });
         countEl.textContent = shown + "本を表示中";
         emptyEl.hidden = shown !== 0;
+        // The category shelf follows the same filter; hide it when nothing is left.
+        var shelvesShown = 0;
+        document.querySelectorAll("[data-shelf-category]").forEach(function (li) {
+          var match = cat === "all" || li.getAttribute("data-shelf-category") === cat;
+          li.hidden = !match;
+          if (match) shelvesShown++;
+        });
+        var shelfSection = document.getElementById("related-deals-section");
+        if (shelfSection) shelfSection.hidden = shelvesShown === 0;
       }
       chips.forEach(function (chip) {
         chip.addEventListener("click", function () { apply(chip.getAttribute("data-filter")); });
