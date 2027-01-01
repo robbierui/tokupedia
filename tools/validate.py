@@ -6,6 +6,7 @@ via pyyaml (tools/requirements.txt). Every violation is printed as its own
 line and the exit code is 1; success prints "OK: N deals, M guides".
 """
 import datetime
+import json
 import pathlib
 import re
 import sys
@@ -14,6 +15,11 @@ from urllib.parse import urlparse
 import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+TAG_FILE = ROOT / "packages/core/src/deal-tags.json"
+VOCABULARY = json.loads(TAG_FILE.read_text(encoding="utf-8"))
+DEAL_TAGS = set(VOCABULARY["canonical"])
+ALIASES = VOCABULARY["aliases"]
+LEGACY_BY_ID = VOCABULARY["legacyById"]
 
 CATEGORIES = {"points", "money", "telecom-infra", "shopping-food", "travel-leisure",
               "government", "car", "housing", "subscription", "parenting-education", "pet"}
@@ -102,6 +108,31 @@ def check_source_urls(c: Checker, v) -> None:
             c.err(f"source_urls entry is not a valid http(s) URL: {url!r}")
 
 
+def check_vocabulary(c: Checker) -> None:
+    if len(DEAL_TAGS) != len(VOCABULARY["canonical"]) or not 20 <= len(DEAL_TAGS) <= 30:
+        c.err("expected 20-30 distinct canonical deal tags")
+    for alias, target in ALIASES.items():
+        if alias in DEAL_TAGS or target not in DEAL_TAGS:
+            c.err(f"invalid alias {alias!r} -> {target!r}")
+    for deal_id, mapping in LEGACY_BY_ID.items():
+        for raw, target in mapping.items():
+            if raw in DEAL_TAGS or raw in ALIASES or (target is not None and target not in DEAL_TAGS):
+                c.err(f"{deal_id}: invalid legacy tag mapping {raw!r} -> {target!r}")
+
+
+def check_deal_tags(c: Checker, data: dict) -> None:
+    legacy = LEGACY_BY_ID.get(str(data.get("id")), {})
+    merchant = str(data.get("merchant", "")).strip().casefold()
+    for raw in data["tags"]:
+        tag = legacy.get(raw, ALIASES.get(raw, raw))
+        if tag is None:
+            continue
+        if merchant in (raw.casefold(), tag.casefold()):
+            c.err(f"tags entry {raw!r} duplicates merchant")
+        elif tag not in DEAL_TAGS:
+            c.err(f"unknown deal tag {raw!r} (see {TAG_FILE.name})")
+
+
 def check_base(c: Checker, data: dict, kind: str) -> None:
     required = DEAL_REQUIRED if kind == "deal" else GUIDE_REQUIRED
     allowed = DEAL_ALLOWED if kind == "deal" else GUIDE_ALLOWED
@@ -125,8 +156,8 @@ def check_base(c: Checker, data: dict, kind: str) -> None:
             c.err(f"{field} must be a non-empty string")
     if "category" in data and data["category"] not in CATEGORIES:
         c.err(f"unknown category {data['category']!r}")
-    if "tags" in data:
-        check_str_list(c, "tags", data["tags"])
+    if "tags" in data and check_str_list(c, "tags", data["tags"]) and kind == "deal":
+        check_deal_tags(c, data)
     if "source_urls" in data:
         check_source_urls(c, data["source_urls"])
     if "verification_status" in data:
@@ -289,10 +320,12 @@ def load_guide(path: pathlib.Path, errors: list[str]):
 
 
 def main() -> int:
-    errors: list[str] = []
+    vocab = Checker(TAG_FILE.name)
+    check_vocabulary(vocab)
+    errors = vocab.errors
     items: list[tuple[pathlib.Path, dict]] = []
 
-    deal_files = sorted((ROOT / "data/deals").glob("*.yaml"))
+    deal_files = sorted(p for p in (ROOT / "data/deals").iterdir() if p.suffix in {".yaml", ".yml"})
     guide_files = sorted((ROOT / "content/guides").glob("*.md"))
     for path in deal_files:
         data = load_deal(path, errors)

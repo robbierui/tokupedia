@@ -9,6 +9,7 @@ import { join, dirname } from "node:path";
 import { parse as parseYaml } from "yaml";
 import type { Deal, Guide } from "./types";
 import { dealStatus } from "./types";
+import vocabulary from "./deal-tags.json";
 
 export interface GuideDoc {
   guide: Guide;
@@ -31,12 +32,35 @@ export function findRepoRoot(start: string = process.cwd()): string {
   throw new Error(`tokupedia repo root not found from ${start}; set TOKUPEDIA_ROOT`);
 }
 
+const canonicalTags = new Set<string>(vocabulary.canonical);
+const aliases = new Map<string, string>(Object.entries(vocabulary.aliases));
+const legacyById = new Map<string, Record<string, string | null>>(Object.entries(vocabulary.legacyById));
+
+function normalizeDealTags(deal: Deal): string[] {
+  const legacy = new Map(Object.entries(legacyById.get(deal.id) ?? {}));
+  const tags = new Set<string>();
+  for (const raw of deal.tags ?? []) {
+    const tag = legacy.has(raw) ? legacy.get(raw) : aliases.get(raw) ?? raw;
+    if (tag === null) continue; // Already present in merchant.
+    if (!tag || !canonicalTags.has(tag)) {
+      throw new Error(`${deal.id}: unknown deal tag ${raw}`);
+    }
+    tags.add(tag);
+  }
+  return [...tags];
+}
+
 export function loadDeals(root: string = findRepoRoot()): Deal[] {
   const dir = join(root, "data", "deals");
   return readdirSync(dir)
     .filter((f) => f.endsWith(".yaml") || f.endsWith(".yml"))
     .sort()
-    .map((f) => parseYaml(readFileSync(join(dir, f), "utf-8")) as Deal);
+    .map((f) => {
+      const deal = parseYaml(readFileSync(join(dir, f), "utf-8")) as Deal;
+      const tags = normalizeDealTags(deal);
+      const keywords = (deal.tags ?? []).filter((raw) => !tags.includes(raw) && !deal.merchant.includes(raw));
+      return { ...deal, tags, search_keywords: keywords };
+    });
 }
 
 export function loadGuides(root: string = findRepoRoot()): GuideDoc[] {

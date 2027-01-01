@@ -108,7 +108,12 @@ const hostOf = (u: string) => {
         </td>
       </tr>
       {deal.tags.length > 0 && (
-        <tr><th>タグ</th><td>{deal.tags.join(" / ")}</td></tr>
+        <tr>
+          <th>タグ</th>
+          <td data-pagefind-index-attrs="data-keywords" data-keywords={deal.search_keywords?.join(" ")}>
+            {deal.tags.join(" / ")}
+          </td>
+        </tr>
       )}
     </tbody>
   </table>
