@@ -37,6 +37,25 @@ import Base from "../layouts/Base.astro";
       <li>マッチ度は申込資格の判定ではありません。条件の原文を必ず確認してください</li>
     </ul>
 
+    <h2>接続方法</h2>
+    <p>Claude Code の場合：</p>
+    <pre><code>claude mcp add --transport http tokupedia https://tokupedia-mcp.ruihao.workers.dev/mcp</code></pre>
+    <p>JSON 設定形式のクライアント（Claude Desktop 等）の場合：</p>
+    <pre><code>{`{
+  "mcpServers": {
+    "tokupedia": {
+      "type": "http",
+      "url": "https://tokupedia-mcp.ruihao.workers.dev/mcp"
+    }
+  }
+}`}</code></pre>
+    <p>
+      ChatGPT のコネクタ追加では、上記 URL を指定し認証は「なし」を選んでください。
+      詳しい接続ガイド（ツール引数・マッチング規則・出典）は
+      <a href="https://github.com/robbierui/tokupedia/blob/main/docs/mcp-guide.md">GitHub の docs/mcp-guide.md</a>
+      にあります。
+    </p>
+
     <h2>スキルパック</h2>
     <p>
       アシスタント向けの使い方（呼び出しタイミング・タグ一覧・禁止事項）は
