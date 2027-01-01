@@ -472,6 +472,12 @@ def main() -> int:
         entry["review_fields"] = {**fields, "snippet": text[:500]}
         if not changed and not added_links:
             continue
+        # 降噪: お得シグナルも新規リンクもない本文変化（プレス・規約・
+        # レイアウト変更等）は候補に出さない。状態だけ更新する。
+        # 初回（ベースライン確立）は従来どおり候補に出す。
+        if not signals and not excluded and not added_links and "hash" in prev:
+            print(f"quiet  {s['id']} no deal signals, candidate suppressed")
+            continue
         entry["last_changed_at"] = checked_at
         cand = {
             "source_id": s["id"],

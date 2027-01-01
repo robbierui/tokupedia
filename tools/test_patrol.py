@@ -207,3 +207,11 @@ class PatrolTest(unittest.TestCase):
         migrated, result = self.check_page(200, '<main>特典 <a href="/campaign/a/"></a></main>')
         self.assertEqual(result["changed"], 0)
         self.assertEqual(migrated["links"], ["https://example.org/campaign/a/"])
+
+    def test_change_without_deal_signals_is_suppressed(self):
+        self.check_page(200, "<main>10%還元キャンペーン</main>")
+        _, result = self.check_page(200, "<main>会社概要を更新しました</main>")
+        self.assertEqual(result["changed"], 0)
+        # シグナルが戻れば通常どおり候補になる
+        _, result = self.check_page(200, "<main>新春クーポン配布中</main>")
+        self.assertEqual(result["changed"], 1)

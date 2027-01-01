@@ -37,12 +37,12 @@ sources:
     name: "au PAY キャンペーン"
     url: "https://aupay.auone.jp/campaign/"
     category: points
-    frequency: hot
+    frequency: daily
   - id: saison-card-campaign
     name: "セゾンカード キャンペーン"
     url: "https://www.saisoncard.co.jp/campaign/"
     category: money
-    frequency: daily
+    frequency: weekly
   - id: ana-campaign
     name: "ANA キャンペーン"
     url: "https://www.ana.co.jp/ja/jp/campaign/"
@@ -92,7 +92,7 @@ sources:
     name: "Spotify Premium"
     url: "https://www.spotify.com/jp/premium/"
     category: subscription
-    frequency: daily
+    frequency: weekly
   - id: unext-campaign
     name: "U-NEXT キャンペーン"
     url: "https://video.unext.jp/"
@@ -112,7 +112,7 @@ sources:
     name: "三井住友銀行 キャンペーン"
     url: "https://www.smbc.co.jp/kojin/campaign/"
     category: money
-    frequency: daily
+    frequency: weekly
   - id: paypay-bank
     name: "PayPay銀行 キャンペーン"
     url: "https://www.paypay-bank.co.jp/campaign/"
@@ -167,12 +167,12 @@ sources:
     name: "Netflix"
     url: "https://www.netflix.com/jp/"
     category: subscription
-    frequency: daily
+    frequency: weekly
   - id: amazon-prime
     name: "Amazonプライム"
     url: "https://www.amazon.co.jp/amazonprime"
     category: subscription
-    frequency: daily
+    frequency: weekly
   - id: subaru-campaign
     name: "SUBARU キャンペーン"
     url: "https://www.subaru.jp/campaign/"
