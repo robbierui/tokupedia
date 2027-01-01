@@ -8,7 +8,7 @@ from tools.check_sitemap import main
 
 JST = timezone(timedelta(hours=9))
 NOW = datetime(2027, 1, 1, 12, 0, 0, tzinfo=JST)
-STATIC_PATHS = ["/", "/deals/", "/guides/", "/calendar/", "/mcp/", "/privacy/"]
+STATIC_PATHS = ["/", "/deals/", "/guides/", "/calendar/", "/mcp/", "/changelog/", "/privacy/"]
 
 
 class CheckSitemapTest(unittest.TestCase):

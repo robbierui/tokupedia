@@ -62,6 +62,7 @@ data/deals/             お得情報（YAML、1件1ファイル）
 data/events_calendar.yml 季節イベント（窗口期）の定義
 data/deals-drafts/      予告 deal の下書き（status: draft、サイト非公開）
 content/guides/         攻略ガイド（Markdown + frontmatter）
+CHANGELOG.md            更新履歴（/changelog/ ページの内容源、ビルド時に読み込み）
 apps/web/               静的サイト（Astro、実装済み：3チャンネル + 検索 + お気に入り + PWA + 静的API）
 tools/                  検証スクリプト
 ```
@@ -93,6 +94,13 @@ PR の validate サマリにはベースとマージ後の件数が並び、増�
 既定は警告のみです。合計の上限を設けるには GitHub Actions のリポジトリ変数
 `GUIDE_CHECK_MAX` に非負整数を設定します。全件解消後に `0` にすると、1件以上で
 `guide-checks` が失敗します。ローカルでは `--max-count 0` で同じ判定を試せます。
+
+## 更新履歴
+
+主な変更は [CHANGELOG.md](CHANGELOG.md) に日付降順でまとめています（サイト内では
+[更新履歴ページ](https://tokupedia.pages.dev/changelog/) として同じ内容を公開）。
+履歴の更新は `CHANGELOG.md` だけを編集してください。サイトのページはビルド時に
+`CHANGELOG.md` を読んで生成するため、二重管理はありません。
 
 ## ライセンス
 
