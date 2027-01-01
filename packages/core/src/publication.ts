@@ -40,15 +40,18 @@ export function dealState(deal: DealInput, now = new Date()) {
   // Missing verification means unverified, the same default the loader uses.
   const pending = (deal.verification_status ?? "pending") === "pending";
   const due = deal.verification_due_at ? Date.parse(deal.verification_due_at) : null;
-  const verification_overdue = due != null && Number.isFinite(due) && due < now.getTime();
+  const due_valid = due != null && Number.isFinite(due);
+  const verification_overdue = due_valid && due < now.getTime();
   const running = valid && effective_status === "active";
   return {
     ...timing,
     effective_status,
     verification_overdue,
-    is_public: running && !pending,
-    // Flash: still running, unverified, verification window open, not financial.
-    is_flash: running && pending && !verification_overdue && !isFlashExcluded(deal),
+    // Public means verified: pending and rejected records never enter feeds.
+    is_public: running && deal.verification_status === "verified",
+    // Flash needs a real verification deadline; without one it never shows,
+    // so an unverified record cannot stay in 速報 forever.
+    is_flash: running && pending && due_valid && !verification_overdue && !isFlashExcluded(deal),
   };
 }
 

@@ -13,7 +13,7 @@ import {
 import FavButton from "./FavButton.astro";
 
 interface Props { deal: EvaluatedDeal; featured?: boolean; flash?: boolean }
-const { deal, featured = false, flash = false } = Astro.props;
+const { deal, featured = false, flash = deal.is_flash } = Astro.props;
 const status = deal.effective_status;
 // 速報 cards are unverified: no S/A rank until a human confirms the source.
 const grade = flash ? undefined : deal.grade;
