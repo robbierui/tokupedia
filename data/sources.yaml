@@ -1,5 +1,6 @@
 # 巡回対象の公式ソースホワイトリスト（MVP）。URL は 2026-12-31 に curl で到達確認済み（200/202）のみ。
 # frequency: daily = 毎日巡回 / weekly = 週1回（月曜）巡回
+# content_selector: 本文のCSSセレクタ（任意、一致した全要素を対象にする。未一致は巡回失敗）
 sources:
   - id: rakuten-event
     name: "楽天市場 キャンペーン"
@@ -9,6 +10,7 @@ sources:
   - id: rakuten-mobile-campaign
     name: "楽天モバイル キャンペーン"
     url: "https://network.mobile.rakuten.co.jp/campaign/"
+    content_selector: "main"
     category: telecom-infra
     frequency: daily
   - id: rakuten-sec-campaign

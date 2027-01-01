@@ -28,14 +28,20 @@ jobs:
           python3 - <<'PY'
           import json, os
           d = json.load(open("data/patrol-candidates.json", encoding="utf-8"))
+          state = json.load(open("data/patrol-state.json", encoding="utf-8"))
           lines = [
-              "## 巡回候補（AI 提案・要審査）",
+              "## 巡回結果（AI 提案・要審査）",
               "",
               f"- 生成: {d['generated_at']} / モード: {d['mode']}",
               f"- チェック: {d['sources_checked']}/{d['sources_total']} ソース、変化 {d['changed']} 件、エラー {len(d['errors'])} 件",
-              "- この PR は候補ファイルのみ。data/deals/ は変更していません。deal 化は審査後に別途行います。",
+              "- 巡回状態を更新します。候補がある場合は審査後に別途 deal 化します。",
               "",
           ]
+          for source_id, entry in state.items():
+              failures = entry.get("consecutive_failures", 0)
+              if failures >= 2:
+                  lines.append(f"- {source_id} は {failures} 回連続失敗（HTTP {entry['status']}、最終成功 {entry['last_success_at'] or 'なし'}）")
+          lines.append("")
           for c in d["candidates"]:
               lines.append(f"### {c['source_name']}（{c['category']}）")
               lines.append(f"- {c['url']}")
@@ -50,17 +56,18 @@ jobs:
               lines.append("")
           open("/tmp/pr-body.md", "w", encoding="utf-8").write("\n".join(lines))
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-              f.write(f"changed={d['changed']}\n")
+              f.write("title=" + ("巡回候補" if d["changed"] else "巡回状態の更新") + "\n")
+              if d["changed"]:
+                  f.write("candidates=data/patrol-candidates.json\n")
           PY
       - name: Create pull request
-        if: steps.body.outputs.changed != '0'
         uses: peter-evans/create-pull-request@v7
         with:
           branch: patrol/${{ github.run_id }}
-          title: "巡回候補 ${{ github.run_id }}（ai-proposal）"
+          title: "${{ steps.body.outputs.title }} ${{ github.run_id }}（ai-proposal）"
           body-path: /tmp/pr-body.md
           labels: ai-proposal
           add-paths: |
             data/patrol-state.json
-            data/patrol-candidates.json
+            ${{ steps.body.outputs.candidates }}
           commit-message: "patrol: 候補と状態を更新"

@@ -12,6 +12,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r tools/requirements.txt
       - run: python3 tools/validate.py
+      - run: python3 -m unittest tools.test_patrol
       - name: Substantive-change gate (verified_at must move)
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
