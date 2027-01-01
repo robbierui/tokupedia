@@ -12,6 +12,25 @@ jobs:
       - run: npm ci
       - run: npm run test:publication
 
+  sitemap:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      # check_sitemap.py はビルド成果物（apps/web/dist）を読むため、build の後に実行する。
+      # 期限切れ deal や noindex guide が sitemap.xml に混ざっていれば失敗する。
+      - run: npm run build
+      - run: python3 tools/check_sitemap.py
+
   guide-checks:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
@@ -44,7 +63,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r tools/requirements.txt
       - run: python3 tools/validate.py
-      - run: python3 -m unittest tools.test_patrol
+      - run: python3 -m unittest tools.test_patrol tools.test_check_sitemap
       - name: Substantive-change gate (verified_at must move)
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
