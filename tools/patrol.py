@@ -133,6 +133,137 @@ def groq_classify(api_key: str, source: dict, text: str) -> dict | None:
         return None
 
 
+# 一覧ページには複数の案件があるため、本文中の値は案件に紐付けずに比較する。
+PAGE_FIELDS = {
+    "金額・ポイント": re.compile(r"(?<!\d)\d[\d,]{0,15}(?:\.\d{1,2})?\s*(?:万|千)?(?:円|ポイント|pt)"),
+    "割合": re.compile(r"(?<!\d)\d{1,5}(?:\.\d{1,3})?\s*[%％]"),
+    "日付": re.compile(r"(?:\d{4}年)?\d{1,2}月\d{1,2}日|(?:\d{4}[-/])?\d{1,2}[-/]\d{1,2}"),
+}
+
+
+def page_fields(text: str, signals: list[str], excluded: list[str]) -> dict:
+    fields = {}
+    for name, pattern in PAGE_FIELDS.items():
+        fields[name] = list(dict.fromkeys(pattern.findall(text)))[:20]
+    return {**fields, "deal_signals": signals, "exclude_signals": excluded}
+
+
+def classified_fields(classification: dict) -> dict:
+    # 返却順が変わっても別の案件同士を比較しない。
+    fields = {}
+    for item in classification.get("items", []):
+        if not isinstance(item, dict) or not item.get("title_ja"):
+            continue
+        for key in ("value_hint_jpy", "end_hint", "grade_hint", "reason"):
+            if isinstance(item.get(key), (str, int, float)):
+                fields[f"{item['title_ja']} / {key}"] = item[key]
+    return fields
+
+
+def review_changes(prev: dict, entry: dict, classification: dict | None, text: str) -> dict:
+    old = dict(prev.get("review_fields", {}))
+    current = dict(entry["review_fields"])
+    old_snippet = old.pop("snippet", None)
+    snippet = current.pop("snippet")
+    # 分類なし・失敗時は前回の分類を保持し、削除扱いにしない。
+    if classification is not None:
+        entry["classified_fields"] = classified_fields(classification)
+        current.update(entry["classified_fields"])
+        old.update(prev.get("classified_fields", {}))
+
+    changes = []
+    anchor = None
+    for field in dict.fromkeys([*current, *old]):
+        before, after = old.get(field), current.get(field)
+        if before == after:
+            continue
+        if isinstance(after, list):
+            # 並び替えは無視し、追加・削除された値だけを示す。
+            removed = [v for v in before or [] if v not in after]
+            added = [v for v in after if v not in (before or [])]
+            if not removed and not added:
+                continue
+            before, after = removed, added
+            if added and not anchor:
+                anchor = added[0]
+        changes.append({"field": field, "old": before, "new": after})
+
+    if not anchor:
+        for change in changes:
+            title, sep, _ = change["field"].partition(" / ")
+            if sep and title in text:
+                anchor = title
+                break
+    if not changes and old_snippet != snippet:
+        changes.append({"field": "snippet", "old": old_snippet, "new": snippet})
+        # 共通の冒頭が長い場合も変更箇所の近くを引用する。
+        offset = len(os.path.commonprefix([old_snippet or "", snippet]))
+    else:
+        offset = text.find(anchor or next(iter(current["deal_signals"]), ""))
+    start = max(0, min(offset - 45, len(text) - 140))
+    return {
+        "previous_available": "review_fields" in prev,
+        "field_diff": changes,
+        "quote": text[start:start + 140],
+    }
+
+
+def inline(value) -> str:
+    if isinstance(value, list):
+        value = "、".join(value)
+    if value is None or value == "":
+        return "なし"
+    # 公式本文と分類結果は Markdown として解釈させない。
+    content = " ".join(str(value).split())
+    longest = max((len(run) for run in re.findall(r"`+", content)), default=0)
+    fence = "`" * (longest + 1)
+    return f"{fence} {content} {fence}"
+
+
+def candidate_body(candidate: dict, budget: int) -> str:
+    lines = [
+        f"### {candidate['source_name']}（{candidate['category']}）",
+        f"- 公式URL: <{candidate['url']}>",
+        f"- キー引用文: {inline(candidate['quote'])}",
+    ]
+    if candidate["exclude_signals"]:
+        lines.append(f"- ⚠️ 除外シグナル: {', '.join(candidate['exclude_signals'])}")
+    if not candidate["previous_available"]:
+        lines.append("- 前回値なし（初回取得・旧台帳）")
+    if not candidate["field_diff"]:
+        lines.append("- 抽出フィールドに差分なし（本文ハッシュのみ変化）")
+    for change in candidate["field_diff"]:
+        old = inline(change["old"]) if candidate["previous_available"] else "前回値なし"
+        row = f"- {inline(change['field'])}: {old} → {inline(change['new'])}"
+        if len("\n".join(lines)) + len(row) > budget - 60:
+            lines.append("- 差分の続きは data/patrol-candidates.json を参照")
+            break
+        lines.append(row)
+    return "\n".join(lines)
+
+
+def pr_body(d: dict, state: dict) -> str:
+    lines = [
+        "## 巡回結果（AI 提案・要審査）",
+        "",
+        f"- 生成: {d['generated_at']} / モード: {d['mode']}",
+        f"- チェック: {d['sources_checked']}/{d['sources_total']} ソース、変化 {d['changed']} 件、エラー {len(d['errors'])} 件",
+        "- 巡回状態を更新します。候補がある場合は審査後に別途 deal 化します。",
+        "",
+    ]
+    for source_id, entry in state.items():
+        failures = entry.get("consecutive_failures", 0)
+        if failures >= 2:
+            lines.append(f"- {source_id} は {failures} 回連続失敗（HTTP {entry['status']}、最終成功 {entry['last_success_at'] or 'なし'}）")
+    if d["candidates"]:
+        lines.append("差分は旧値 → 新値の順です。一覧の数値・日付は種類ごとに先頭20件を比較し、増減分のみ表示します。")
+    # GitHub の本文上限（65,536文字）内で全候補の証拠を優先する。
+    budget = (64000 - len("\n".join(lines))) // max(1, len(d["candidates"]))
+    for candidate in d["candidates"]:
+        lines.extend(["", candidate_body(candidate, budget)])
+    return "\n".join(lines)
+
+
 def main() -> int:
     started = time.time()
     now = datetime.now(JST)
@@ -185,11 +316,16 @@ def main() -> int:
             "text_len": len(text),
         })
         print(f"{'CHANGED' if changed else 'same   '} {status} {s['id']} len={len(text)}")
+        previous = prev.get("review_fields")
+        if not changed and previous is not None:
+            continue
+        excluded = [k for k in EXCLUDE_KEYWORDS if k in text]
+        signals = [k for k in DEAL_KEYWORDS if k in text]
+        fields = page_fields(text, signals, excluded)
+        entry["review_fields"] = {**fields, "snippet": text[:500]}
         if not changed:
             continue
         entry["last_changed_at"] = checked_at
-        excluded = [k for k in EXCLUDE_KEYWORDS if k in text]
-        signals = [k for k in DEAL_KEYWORDS if k in text]
         cand = {
             "source_id": s["id"],
             "source_name": s["name"],
@@ -203,6 +339,7 @@ def main() -> int:
         }
         if api_key and not excluded:
             cand["classification"] = groq_classify(api_key, s, text)
+        cand.update(review_changes(prev, entry, cand["classification"], text))
         candidates.append(cand)
 
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")

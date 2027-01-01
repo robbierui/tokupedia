@@ -50,32 +50,9 @@ jobs:
           import json, os
           d = json.load(open("data/patrol-candidates.json", encoding="utf-8"))
           state = json.load(open("data/patrol-state.json", encoding="utf-8"))
-          lines = [
-              "## 巡回結果（AI 提案・要審査）",
-              "",
-              f"- 生成: {d['generated_at']} / モード: {d['mode']}",
-              f"- チェック: {d['sources_checked']}/{d['sources_total']} ソース、変化 {d['changed']} 件、エラー {len(d['errors'])} 件",
-              "- 巡回状態を更新します。候補がある場合は審査後に別途 deal 化します。",
-              "",
-          ]
-          for source_id, entry in state.items():
-              failures = entry.get("consecutive_failures", 0)
-              if failures >= 2:
-                  lines.append(f"- {source_id} は {failures} 回連続失敗（HTTP {entry['status']}、最終成功 {entry['last_success_at'] or 'なし'}）")
-          lines.append("")
-          for c in d["candidates"]:
-              lines.append(f"### {c['source_name']}（{c['category']}）")
-              lines.append(f"- {c['url']}")
-              if c["exclude_signals"]:
-                  lines.append(f"- ⚠️ 除外シグナル: {', '.join(c['exclude_signals'])}")
-              if c["deal_signals"]:
-                  lines.append(f"- お得シグナル: {', '.join(c['deal_signals'])}")
-              cls = c.get("classification")
-              if cls and cls.get("items"):
-                  for it in cls["items"]:
-                      lines.append(f"- 候補: {it.get('title_ja')}（目安 {it.get('value_hint_jpy')}円 / {it.get('grade_hint')}）")
-              lines.append("")
-          open("/tmp/pr-body.md", "w", encoding="utf-8").write("\n".join(lines))
+          from tools.patrol import pr_body
+          with open("/tmp/pr-body.md", "w", encoding="utf-8") as body:
+              body.write(pr_body(d, state))
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               # 古い実行の再試行でも時系列順に復元できるよう、巡回日時を先頭にする。
               from datetime import datetime
