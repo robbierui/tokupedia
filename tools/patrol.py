@@ -25,6 +25,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 import yaml
+from bs4 import BeautifulSoup
+from soupsieve import SelectorSyntaxError
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "data" / "sources.yaml"
@@ -81,7 +83,10 @@ def fetch(url: str, timeout: int = 20) -> tuple[int, str]:
         return 0, ""
 
 
-def extract_text(page_html: str) -> str:
+def extract_text(page_html: str, selector: str | None = None) -> str:
+    if selector is not None:
+        soup = BeautifulSoup(page_html, "html.parser")
+        page_html = " ".join(str(element) for element in soup.select(selector))
     p = TextExtractor()
     try:
         p.feed(page_html)
@@ -89,6 +94,10 @@ def extract_text(page_html: str) -> str:
         pass
     text = html.unescape(" ".join(p.parts))
     return re.sub(r"\s+", " ", text).strip()
+
+
+def text_hash(text: str) -> str:
+    return hashlib.sha256(text.encode()).hexdigest()
 
 
 def groq_classify(api_key: str, source: dict, text: str) -> dict | None:
@@ -140,24 +149,45 @@ def main() -> int:
 
     candidates, errors = [], []
     for s in targets:
-        status, page = fetch(s["url"])
-        if status == 0 or status >= 400 or not page:
-            errors.append({"id": s["id"], "url": s["url"], "status": status})
-            print(f"NG {status} {s['id']}")
-            continue
-        text = extract_text(page)
-        digest = hashlib.sha256(text.encode()).hexdigest()
         prev = state.get(s["id"], {})
-        changed = prev.get("hash") != digest
-        state[s["id"]] = {
-            "hash": digest,
+        status, page = fetch(s["url"])
+        checked_at = datetime.now(JST).isoformat()
+        # 旧台帳には成功時のレコードだけがある。
+        entry = state[s["id"]] = {
+            **prev,
             "status": status,
-            "checked_at": now.isoformat(),
-            "text_len": len(text),
+            "checked_at": checked_at,
+            "last_success_at": prev.get("last_success_at", prev.get("checked_at")),
+            "last_changed_at": prev.get("last_changed_at"),
         }
+        selector = s.get("content_selector")
+        text = ""
+        if 200 <= status < 300 and page:
+            try:
+                text = extract_text(page, selector)
+            except (SelectorSyntaxError, NotImplementedError, TypeError) as exc:
+                print(f"Invalid content_selector for {s['id']}: {exc}", file=sys.stderr)
+        if not text:
+            entry["consecutive_failures"] = prev.get("consecutive_failures", 0) + 1
+            errors.append({"id": s["id"], "url": s["url"], "status": status})
+            print(f"NG {status} {s['id']} failures={entry['consecutive_failures']}")
+            continue
+        digest = text_hash(text)
+        changed = prev.get("hash") != digest
+        # セレクタ導入時、旧方式でも同一ページならハッシュだけ移行する。
+        if changed and selector and prev.get("hash") and not prev.get("content_selector"):
+            changed = prev["hash"] != text_hash(extract_text(page))
+        entry.update({
+            "hash": digest,
+            "content_selector": selector,
+            "last_success_at": checked_at,
+            "consecutive_failures": 0,
+            "text_len": len(text),
+        })
         print(f"{'CHANGED' if changed else 'same   '} {status} {s['id']} len={len(text)}")
         if not changed:
             continue
+        entry["last_changed_at"] = checked_at
         excluded = [k for k in EXCLUDE_KEYWORDS if k in text]
         signals = [k for k in DEAL_KEYWORDS if k in text]
         cand = {
@@ -165,7 +195,7 @@ def main() -> int:
             "source_name": s["name"],
             "url": s["url"],
             "category": s["category"],
-            "first_seen": not prev,
+            "first_seen": "hash" not in prev,
             "exclude_signals": excluded,
             "deal_signals": signals,
             "snippet": text[:500],

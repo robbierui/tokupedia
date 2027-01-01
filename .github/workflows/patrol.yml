@@ -18,6 +18,27 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r tools/requirements.txt
+      - name: Restore newer patrol records from the latest patrol branch
+        run: |
+          latest=$(git ls-remote --sort=-version:refname origin 'refs/heads/patrol/*' |
+            awk '$2 ~ /^refs\/heads\/patrol\/[0-9]+(-[0-9]+-[0-9]+)?$/ && !found {print $1; found=1}')
+          if [ -n "$latest" ]; then
+            git fetch --no-tags --depth=1 origin "$latest"
+            git show "$latest:data/patrol-state.json" > "$RUNNER_TEMP/previous-state.json"
+            python3 - "$RUNNER_TEMP/previous-state.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+
+          path = Path("data/patrol-state.json")
+          state = json.loads(path.read_text()) if path.exists() else {}
+          previous = json.loads(Path(sys.argv[1]).read_text())
+          for source_id, entry in previous.items():
+              # 旧形式の候補PRは引き継がず、健康台帳導入後のJSTの確認時刻を比較する。
+              if "consecutive_failures" in entry and entry["checked_at"] > state.get(source_id, {}).get("checked_at", ""):
+                  state[source_id] = entry
+          path.write_text(json.dumps(state, ensure_ascii=False, indent=1))
+          PY
+          fi
       - name: Run patrol
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -28,14 +49,20 @@ jobs:
           python3 - <<'PY'
           import json, os
           d = json.load(open("data/patrol-candidates.json", encoding="utf-8"))
+          state = json.load(open("data/patrol-state.json", encoding="utf-8"))
           lines = [
-              "## 巡回候補（AI 提案・要審査）",
+              "## 巡回結果（AI 提案・要審査）",
               "",
               f"- 生成: {d['generated_at']} / モード: {d['mode']}",
               f"- チェック: {d['sources_checked']}/{d['sources_total']} ソース、変化 {d['changed']} 件、エラー {len(d['errors'])} 件",
-              "- この PR は候補ファイルのみ。data/deals/ は変更していません。deal 化は審査後に別途行います。",
+              "- 巡回状態を更新します。候補がある場合は審査後に別途 deal 化します。",
               "",
           ]
+          for source_id, entry in state.items():
+              failures = entry.get("consecutive_failures", 0)
+              if failures >= 2:
+                  lines.append(f"- {source_id} は {failures} 回連続失敗（HTTP {entry['status']}、最終成功 {entry['last_success_at'] or 'なし'}）")
+          lines.append("")
           for c in d["candidates"]:
               lines.append(f"### {c['source_name']}（{c['category']}）")
               lines.append(f"- {c['url']}")
@@ -50,17 +77,22 @@ jobs:
               lines.append("")
           open("/tmp/pr-body.md", "w", encoding="utf-8").write("\n".join(lines))
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-              f.write(f"changed={d['changed']}\n")
+              # 古い実行の再試行でも時系列順に復元できるよう、巡回日時を先頭にする。
+              from datetime import datetime
+              stamp = datetime.fromisoformat(d["generated_at"]).strftime("%Y%m%d%H%M%S")
+              f.write(f"branch=patrol/{stamp}-{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}\n")
+              f.write("title=" + ("巡回候補" if d["changed"] else "巡回状態の更新") + "\n")
+              if d["changed"]:
+                  f.write("candidates=data/patrol-candidates.json\n")
           PY
       - name: Create pull request
-        if: steps.body.outputs.changed != '0'
         uses: peter-evans/create-pull-request@v7
         with:
-          branch: patrol/${{ github.run_id }}
-          title: "巡回候補 ${{ github.run_id }}（ai-proposal）"
+          branch: ${{ steps.body.outputs.branch }}
+          title: "${{ steps.body.outputs.title }} ${{ github.run_id }}-${{ github.run_attempt }}（ai-proposal）"
           body-path: /tmp/pr-body.md
           labels: ai-proposal
           add-paths: |
             data/patrol-state.json
-            data/patrol-candidates.json
+            ${{ steps.body.outputs.candidates }}
           commit-message: "patrol: 候補と状態を更新"
