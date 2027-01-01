@@ -124,10 +124,10 @@ class PatrolTest(unittest.TestCase):
                 self.assertEqual(patrol.groq_classify("test", self.source, "特典"), expected)
 
     def test_yen_prefix(self):
-        self.check_page(200, "<main>月額￥600</main>")
-        _, result = self.check_page(200, "<main>月額¥1,200</main>")
+        self.check_page(200, "<main>月額￥600 特典￥1千円</main>")
+        _, result = self.check_page(200, "<main>月額¥1,200 特典￥1万円</main>")
         self.assertEqual(result["candidates"][0]["field_diff"], [
-            {"field": "金額・ポイント", "old": ["￥600"], "new": ["¥1,200"]},
+            {"field": "金額・ポイント", "old": ["￥600", "￥1千円"], "new": ["¥1,200", "￥1万円"]},
         ])
 
     def test_quote_uses_complete_amount(self):
