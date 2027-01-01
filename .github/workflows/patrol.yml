@@ -21,7 +21,7 @@ jobs:
       - name: Restore newer patrol records from the latest patrol branch
         run: |
           latest=$(git ls-remote --sort=-version:refname origin 'refs/heads/patrol/*' |
-            awk '$2 ~ /^refs\/heads\/patrol\/[0-9]+$/ && !found {print $1; found=1}')
+            awk '$2 ~ /^refs\/heads\/patrol\/[0-9]+(-[0-9]+-[0-9]+)?$/ && !found {print $1; found=1}')
           if [ -n "$latest" ]; then
             git fetch --no-tags --depth=1 origin "$latest"
             git show "$latest:data/patrol-state.json" > "$RUNNER_TEMP/previous-state.json"
@@ -77,6 +77,10 @@ jobs:
               lines.append("")
           open("/tmp/pr-body.md", "w", encoding="utf-8").write("\n".join(lines))
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              # 古い実行の再試行でも時系列順に復元できるよう、巡回日時を先頭にする。
+              from datetime import datetime
+              stamp = datetime.fromisoformat(d["generated_at"]).strftime("%Y%m%d%H%M%S")
+              f.write(f"branch=patrol/{stamp}-{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}\n")
               f.write("title=" + ("巡回候補" if d["changed"] else "巡回状態の更新") + "\n")
               if d["changed"]:
                   f.write("candidates=data/patrol-candidates.json\n")
@@ -84,8 +88,8 @@ jobs:
       - name: Create pull request
         uses: peter-evans/create-pull-request@v7
         with:
-          branch: patrol/${{ github.run_id }}
-          title: "${{ steps.body.outputs.title }} ${{ github.run_id }}（ai-proposal）"
+          branch: ${{ steps.body.outputs.branch }}
+          title: "${{ steps.body.outputs.title }} ${{ github.run_id }}-${{ github.run_attempt }}（ai-proposal）"
           body-path: /tmp/pr-body.md
           labels: ai-proposal
           add-paths: |
