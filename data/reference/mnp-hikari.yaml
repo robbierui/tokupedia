@@ -1,0 +1,54 @@
+# スマホMNP・光回線乗り換えガイドの易変数字（手数料・期限・上限ルール等）
+# 数字は公式サイトで確認し、確認日と出典URLを必ず記録する。制度・条件は変わるため定期再確認。
+schema_version: 1
+verified_at: "2027-01-01"
+stale_after_days: 180
+items:
+  - key: mnp_onestop_start
+    label: "MNPワンストップ方式の開始と対象"
+    value: "2023年5月24日から、一部の携帯会社間のウェブ手続きでMNPワンストップが利用可能。乗り換え先のウェブサイトで申し込むだけで手続きでき、MNP予約番号の発行は不要。対象は現在・新たに契約する両方の携帯会社が対応している場合"
+    conditions: "店頭手続きや非対応事業者との組み合わせでは従来のMNP予約番号方式。対応事業者は随時追加されるため申込前に政府広報・各社公式で確認"
+    source_url: "https://www.gov-online.go.jp/article/202107/entry-10146.html"
+    verified_at: "2027-01-01"
+  - key: mnp_reservation_expiry
+    label: "MNP予約番号の有効期限"
+    value: "多くの場合、取得日を含めて15日間（携帯電話会社により異なる）。期限を過ぎた予約番号は無効"
+    conditions: "移転先の申込み時に有効期限まで一定日数以上残っていることが求められる場合がある"
+    source_url: "https://www.gov-online.go.jp/article/202107/entry-10146.html"
+    verified_at: "2027-01-01"
+  - key: mnp_transfer_fee
+    label: "MNP予約番号発行手数料"
+    value: "2021年4月から、ウェブで申し込んだ場合は0円。店頭・電話でも1,000円（税抜）が上限で、主要事業者では店頭・電話も0円"
+    conditions: "移転先での新規契約事務手数料は別途かかる場合がある"
+    source_url: "https://www.gov-online.go.jp/article/202107/entry-10146.html"
+    verified_at: "2027-01-01"
+  - key: iyakukin_cap
+    label: "期間拘束契約の違約金上限"
+    value: "2022年7月1日施行の電気通信事業法施行規則改正で、個人契約（法人契約を除く）の解約時に請求できる違約金は一月当たりの料金に相当する額が上限。工事費は契約期間に応じて低減した額が上限（例: 2年拘束で1年利用なら工事費の(24-12)/24）"
+    conditions: "2022年6月30日以前の既往契約には経過措置。2025年7月1日に期間拘束のない既往契約と2025年7月以降の更新の経過措置が廃止、2028年6月末に完全廃止。「一月当たりの料金」は違約金が設定されているサービスの月額料金で、期間限定割引は考慮せず契約期間を通して続く割引は考慮する"
+    source_url: "https://www.soumu.go.jp/main_content/000924295.pdf"
+    verified_at: "2027-01-01"
+  - key: tenyou_number_expiry
+    label: "転用承諾番号の有効期限"
+    value: "発行日から15日を超えると自動的に無効（NTT東日本）"
+    conditions: "転用はフレッツ光から光コラボへの切り替え。承諾番号は契約者本人がNTT東日本・西日本から取得する"
+    source_url: "https://flets.com/app4/faq.html"
+    verified_at: "2027-01-01"
+  - key: jigyosha_henko_number
+    label: "事業者変更承諾番号（ドコモ光の例）"
+    value: "事業者変更承諾番号は11桁の英数字で、有効期限は発行日を含め15日間。ドコモ光の事業者変更事務手数料は3,300円（税込）で、条件により請求対象外。工事料を分割払い中の場合は承諾番号取得時に残債を一括精算"
+    conditions: "事業者変更は光コラボから別の光コラボへの切り替えで、承諾番号は現在契約中の事業者から取得する。手数料・期限は事業者ごとに異なる"
+    source_url: "https://www.docomo.ne.jp/internet/hikari/procedure/cancellation"
+    verified_at: "2027-01-01"
+  - key: docomo_hikari_set_discount
+    label: "ドコモ光セット割（例）"
+    value: "対象プランでスマホ月額料金から永年最大1,210円（税込）割引。eximo・irumo（3GB以上）などは1,100円、5Gギガライト／ギガライト（1GB超〜3GB）は550円"
+    conditions: "同一ファミリー割引グループ内でのドコモ光契約が必要。ahamo・ahamo光は対象外。手続き不要で自動適用"
+    source_url: "https://www.docomo.ne.jp/charge/hikari_set/?icid=CRP_en_CHA_eximo_poikatsu_to_CRP_CHA_hikari_set"
+    verified_at: "2027-01-01"
+  - key: softbank_ouchiwari
+    label: "おうち割 光セット（例）"
+    value: "対象プランで毎月1人あたり最大1,100円割引（プランにより550円）。SoftBank 光＋では指定オプション（550円／月〜）への加入が必要"
+    conditions: "割引額だけ見ると指定オプション代を差し引いた実質額を見落とす。申込み手続きが必要"
+    source_url: "https://www.softbank.jp/mysoftbank/special/ouchiwari-hikari/application/"
+    verified_at: "2027-01-01"
