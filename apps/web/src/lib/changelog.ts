@@ -2,7 +2,7 @@
  * 更新履歴ページの内容源。リポジトリ直下の CHANGELOG.md をビルド時に読むので、
  * 履歴の更新は CHANGELOG.md の1か所だけを編集すればよい（二重管理しない）。
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { findRepoRoot } from "@tokupedia/core";
 
@@ -21,7 +21,10 @@ export interface Changelog {
 }
 
 export function loadChangelog(): Changelog {
-  const text = readFileSync(join(findRepoRoot(), "CHANGELOG.md"), "utf-8");
+  const path = join(findRepoRoot(), "CHANGELOG.md");
+  // テスト用の隔離データルート等、CHANGELOG.md が無い環境では空で返す。
+  if (!existsSync(path)) return { intro: "", entries: [] };
+  const text = readFileSync(path, "utf-8");
   const withoutTitle = text.replace(/^\s*#\s+.*\r?\n/, "");
   const [intro, ...sections] = withoutTitle.split(/^##\s+/m);
   return {
