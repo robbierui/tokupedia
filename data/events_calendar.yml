@@ -1,0 +1,200 @@
+# 季節イベントカレンダー（季節窗口期の定義）
+#
+# 「初売り」「楽天スーパーSALE」「Amazonタイムセール祭り」「ふるさと納税の駆け込み」など、
+# 毎年決まった時期に集中する商戦を window（開始日〜終了日、JST・終了日を含む）で定義する。
+#
+# - 窗口期内は tools/patrol.py が sources に並べた公式ソースを hot（毎時巡回）へ自動昇格する。
+#   data/sources.yaml の frequency はそのまま（昇格は巡回時だけの上書き）。
+# - 予告 deal は data/deals-drafts/ に status: draft で置く。公開は人間の確認後
+#   （data/deals/ へ移動 + verified_at 記入）。自動作成・自動公開はしない。
+# - certainty: certain = 日程が確定（恒例・法令で固定） / estimated = 過去年の傾向からの見込み
+# - lead_days: 開催何日前から「予告期間」として扱うか（下書きの準備と告知に使う）
+# - categories / tags: 予告下書きの既定値（tags は packages/core/src/deal-tags.json の canonical）
+# - sources: data/sources.yaml の id（窗口期内に hot へ昇格）
+# - draft_ids: data/deals-drafts/ の下書き id（任意、双方向の一致は必須ではない）
+schema_version: 1
+events:
+  - id: event-2027-hatsuhin
+    title_ja: "初売り・新春セール"
+    summary_ja: "元日から3日ごろまで、百貨店・コンビニ・ECで初売り・福袋・新春ポイントアップが集中する時期"
+    window:
+      start: "2027-01-01"
+      end: "2027-01-03"
+    lead_days: 14
+    certainty: certain
+    categories: [shopping-food, points, money]
+    tags: ["割引", "ネットショッピング", "ポイント"]
+    sources:
+      - rakuten-event
+      - amazon-jp-deals
+      - seven-eleven-campaign
+      - familymart-campaign
+      - lawson-campaign
+      - famima-card-campaign
+      - waon-campaign
+    draft_ids: []
+    notes_ja:
+      - "初売り・福袋の内容と日程は店舗・ECごとに異なる。個別 deal は公式発表後に作成する"
+
+  - id: event-2027-amazon-timesale-feb
+    title_ja: "Amazon タイムセール祭り（2月）"
+    summary_ja: "例年2月中旬に3日間ほど開催される、Amazon.co.jp のタイムセール祭り"
+    window:
+      start: "2027-02-19"
+      end: "2027-02-21"
+    lead_days: 14
+    certainty: estimated
+    categories: [shopping-food, subscription]
+    tags: ["ネットショッピング", "割引", "配送"]
+    sources:
+      - amazon-jp-deals
+      - amazon-prime
+    draft_ids:
+      - deal-amazon-timesale-festival-2027-02
+    notes_ja:
+      - "開催日程は毎回異なり公式発表は直前。発表後に window を確定値へ更新する"
+
+  - id: event-2027-rakuten-super-sale-mar
+    title_ja: "楽天スーパーSALE（3月）"
+    summary_ja: "楽天市場の大型セール。期間中はポイント倍率アップと半額クーポンが集中する"
+    window:
+      start: "2027-03-04"
+      end: "2027-03-11"
+    lead_days: 21
+    certainty: estimated
+    categories: [shopping-food, points]
+    tags: ["ネットショッピング", "ポイント", "割引"]
+    sources:
+      - rakuten-event
+      - rakuten-pointclub
+      - rakuten-rebates
+    draft_ids:
+      - deal-rakuten-super-sale-2027-03
+    notes_ja:
+      - "3/6/9/12月の年4回が定例だが、開始日は毎回変わる。エントリー期間と購入期間が分かれる点に注意"
+
+  - id: event-2027-shinseikatsu
+    title_ja: "新生活応援商戦"
+    summary_ja: "引っ越し・回線・家電・家具が動く時期。光回線や電力、住まい関連の特典が増える"
+    window:
+      start: "2027-03-15"
+      end: "2027-04-10"
+    lead_days: 30
+    certainty: estimated
+    categories: [telecom-infra, housing, money]
+    tags: ["割引", "ポイント"]
+    sources:
+      - docomo-home5g
+      - biglobe-campaign
+      - suumo-campaign
+      - smbc-campaign
+    draft_ids: []
+    notes_ja:
+      - "期間が長く特典の条件が複雑。工事日程と特典付与時期を必ず確認する"
+
+  - id: event-2027-rakuten-super-sale-jun
+    title_ja: "楽天スーパーSALE（6月）"
+    summary_ja: "ボーナス商戦とかさなる楽天市場の大型セール"
+    window:
+      start: "2027-06-04"
+      end: "2027-06-11"
+    lead_days: 21
+    certainty: estimated
+    categories: [shopping-food, points]
+    tags: ["ネットショッピング", "ポイント", "割引"]
+    sources:
+      - rakuten-event
+      - rakuten-pointclub
+      - rakuten-rebates
+    draft_ids: []
+    notes_ja:
+      - "日程は公式発表後に確定値へ更新する"
+
+  - id: event-2027-amazon-prime-day
+    title_ja: "Amazon プライムデー"
+    summary_ja: "プライム会員向けの大型セール。プライム限定の先行販売とタイムセールが中心"
+    window:
+      start: "2027-07-11"
+      end: "2027-07-12"
+    lead_days: 21
+    certainty: estimated
+    categories: [shopping-food, subscription]
+    tags: ["ネットショッピング", "割引", "配送"]
+    sources:
+      - amazon-jp-deals
+      - amazon-prime
+    draft_ids: []
+    notes_ja:
+      - "購入にはプライム会員登録が必要。無料体験の終了日と自動更新に注意する"
+
+  - id: event-2027-rakuten-super-sale-sep
+    title_ja: "楽天スーパーSALE（9月）"
+    summary_ja: "楽天市場の大型セール。秋のポイント施策が重なる"
+    window:
+      start: "2027-09-04"
+      end: "2027-09-11"
+    lead_days: 21
+    certainty: estimated
+    categories: [shopping-food, points]
+    tags: ["ネットショッピング", "ポイント", "割引"]
+    sources:
+      - rakuten-event
+      - rakuten-pointclub
+      - rakuten-rebates
+    draft_ids: []
+    notes_ja:
+      - "日程は公式発表後に確定値へ更新する"
+
+  - id: event-2027-black-friday
+    title_ja: "ブラックフライデー"
+    summary_ja: "11月最終週の大型セール。EC各社が一斉に値引きし、ポイント還元も上乗せされる"
+    window:
+      start: "2027-11-26"
+      end: "2027-11-30"
+    lead_days: 21
+    certainty: estimated
+    categories: [shopping-food, points]
+    tags: ["ネットショッピング", "割引", "ポイント"]
+    sources:
+      - amazon-jp-deals
+      - rakuten-event
+      - rakuten-rebates
+    draft_ids: []
+    notes_ja:
+      - "セール価格でも過去最安とは限らない。価格履歴を確認する"
+
+  - id: event-2027-furusato-kakekomi
+    title_ja: "ふるさと納税の駆け込み"
+    summary_ja: "年内の寄附が当年分の控除対象になる時期。12月31日が期限で返礼品も品切れが増える"
+    window:
+      start: "2027-11-15"
+      end: "2027-12-31"
+    lead_days: 30
+    certainty: certain
+    categories: [government]
+    tags: ["ふるさと納税", "返礼品", "節税"]
+    sources:
+      - furusato-choice
+      - chiba-pref
+    draft_ids: []
+    notes_ja:
+      - "控除上限額は年収・家族構成で変わる。上限超過分は自己負担になる"
+      - "ワンストップ特例の申請期限は翌年1月10日必着。5自治体を超えると確定申告が必要"
+
+  - id: event-2027-rakuten-super-sale-dec
+    title_ja: "楽天スーパーSALE（12月）"
+    summary_ja: "年末の大型セール。年内発送の締切とポイント有効期限が重なる"
+    window:
+      start: "2027-12-04"
+      end: "2027-12-11"
+    lead_days: 21
+    certainty: estimated
+    categories: [shopping-food, points]
+    tags: ["ネットショッピング", "ポイント", "割引"]
+    sources:
+      - rakuten-event
+      - rakuten-pointclub
+      - rakuten-rebates
+    draft_ids: []
+    notes_ja:
+      - "年内到着を狙う場合は配送締切を確認する"

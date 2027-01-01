@@ -3,13 +3,18 @@ import Base from "../layouts/Base.astro";
 import {
   CATEGORIES,
   DEADLINE_KIND_LABEL,
+  SEASONAL_PHASE_LABEL,
   calendarEvents,
+  categoryLabel,
   dealUrl,
+  fmtDate,
   fmtDateTime,
+  getSeasonalEvents,
   type CalendarEvent,
 } from "../lib/data";
 
 const events = calendarEvents();
+const seasonal = getSeasonalEvents();
 const now = Date.now();
 
 const monthFmt = new Intl.DateTimeFormat("ja-JP", {
@@ -32,7 +37,7 @@ for (const e of events) {
 const upcomingCount = events.filter((e) => new Date(e.at).getTime() >= now).length;
 ---
 
-<Base title="カレンダー" description="お得情報の締切・終了日・権利確定日などを月ごとに一覧。ICSダウンロード対応。" current="calendar">
+<Base title="カレンダー" description="お得情報の締切・終了日と、初売り・楽天スーパーSALEなどの季節イベントを一覧。ICSダウンロード対応。" current="calendar">
   <h1>カレンダー</h1>
   <p class="lead">
     お得情報の締切・終了日を月ごとにまとめています（今後の予定 {upcomingCount}件）。
@@ -40,6 +45,45 @@ const upcomingCount = events.filter((e) => new Date(e.at).getTime() >= now).leng
   <p>
     <a class="chip" href="/api/calendar.ics" download>全カテゴリのICSをダウンロード</a>
   </p>
+
+  {seasonal.length > 0 && (
+    <section id="seasonal">
+      <h2>季節イベント（開催期間）</h2>
+      <p class="lead">
+        初売り・楽天スーパーSALE・Amazonセール・ふるさと納税の駆け込みなど、毎年決まった時期に集中する商戦をまとめています。
+        開催期間中は関連する公式ソースの巡回を毎時に切り替え、更新を早めます。
+      </p>
+      <ul class="cal-list">
+        {seasonal.map((s) => {
+          const { event, phase } = s;
+          const note = phase === "active" && s.days_left !== null
+            ? `残り${s.days_left}日`
+            : phase !== "ended" && s.days_until_start !== null
+              ? `あと${s.days_until_start}日`
+              : "";
+          return (
+            <li class:list={["cal-item", { "is-past": phase === "ended" }]}>
+              <span class="cal-date">
+                {fmtDate(event.window.start)}
+                <small>{SEASONAL_PHASE_LABEL[phase]}{note ? `・${note}` : ""}</small>
+              </span>
+              <span class="cal-body">
+                <a class="title" href={`/deals/?cat=${event.categories[0]}`}>{event.title_ja}</a>
+                <br />
+                <small>{event.summary_ja}</small>
+                <br />
+                <small>
+                  {fmtDate(event.window.start)}〜{fmtDate(event.window.end)} ・{" "}
+                  {event.categories.map((c) => categoryLabel(c)).join("、")} ・{" "}
+                  {event.certainty === "certain" ? "日程確定" : "日程は見込み"}
+                </small>
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  )}
 
   <section>
     <h2>カテゴリ別に購読</h2>

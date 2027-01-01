@@ -18,6 +18,8 @@ class PatrolTest(unittest.TestCase):
         paths = patch.multiple(
             patrol, SOURCES=root / "sources.yaml", STATE=root / "state.json",
             CANDIDATES=root / "candidates.json",
+            # 季節カレンダーはテストごとに空（実データの窗口期に左右されない）。
+            CALENDAR=root / "events_calendar.yml",
         )
         paths.start()
         self.addCleanup(paths.stop)

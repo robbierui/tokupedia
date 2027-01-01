@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Validate deal YAML + guide frontmatter against schema_version 1.
 
-Contract: packages/core/src/types.ts (+ categories.ts). Real YAML parsing
-via pyyaml (tools/requirements.txt). Every violation is printed as its own
-line and the exit code is 1; success prints "OK: N deals, M guides".
+Also checks the seasonal calendar (data/events_calendar.yml) and the 予告 draft
+area (data/deals-drafts/, status: draft only). Contract: packages/core/src/types.ts
+(+ categories.ts, events.ts). Real YAML parsing via pyyaml (tools/requirements.txt).
+Every violation is printed as its own line and the exit code is 1; success prints
+"OK: N deals, M guides, K events, J drafts".
 """
 import datetime
 import json
@@ -16,6 +18,9 @@ import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TAG_FILE = ROOT / "packages/core/src/deal-tags.json"
+SOURCES_FILE = ROOT / "data/sources.yaml"
+EVENTS_FILE = ROOT / "data/events_calendar.yml"
+DRAFT_DIR = ROOT / "data/deals-drafts"
 VOCABULARY = json.loads(TAG_FILE.read_text(encoding="utf-8"))
 DEAL_TAGS = set(VOCABULARY["canonical"])
 ALIASES = VOCABULARY["aliases"]
@@ -42,6 +47,14 @@ DEAL_ALLOWED = set(DEAL_REQUIRED) | set(BASE_OPTIONAL) | {"grade", "start_at", "
                                                          "verification_due_at"}
 GUIDE_REQUIRED = BASE_REQUIRED + ["status"]
 GUIDE_ALLOWED = set(GUIDE_REQUIRED) | set(BASE_OPTIONAL) | {"noindex"}
+
+EVENT_CERTAINTIES = {"certain", "estimated"}
+EVENT_REQUIRED = ["id", "title_ja", "summary_ja", "window", "lead_days", "certainty",
+                  "categories", "tags", "sources"]
+EVENT_ALLOWED = set(EVENT_REQUIRED) | {"draft_ids", "notes_ja"}
+MAX_LEAD_DAYS = 120
+# `draft` is the 予告 staging state: valid only under data/deals-drafts/.
+DRAFT_STATUSES = DEAL_STATUSES | {"draft"}
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 DATETIME_JST_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+09:00$")
@@ -134,9 +147,9 @@ def check_deal_tags(c: Checker, data: dict) -> None:
             c.err(f"unknown deal tag {raw!r} (see {TAG_FILE.name})")
 
 
-def check_base(c: Checker, data: dict, kind: str) -> None:
+def check_base(c: Checker, data: dict, kind: str, extra_allowed: tuple = ()) -> None:
     required = DEAL_REQUIRED if kind == "deal" else GUIDE_REQUIRED
-    allowed = DEAL_ALLOWED if kind == "deal" else GUIDE_ALLOWED
+    allowed = (DEAL_ALLOWED if kind == "deal" else GUIDE_ALLOWED) | set(extra_allowed)
     for field in required:
         if field not in data:
             c.err(f"missing required field {field}")
@@ -221,8 +234,8 @@ def check_eligibility_structured(c: Checker, v) -> None:
                     c.err(f"household.{key} must be true/false, got {val!r}")
 
 
-def check_deal(c: Checker, data: dict) -> None:
-    check_base(c, data, "deal")
+def check_deal(c: Checker, data: dict, *, draft: bool = False) -> None:
+    check_base(c, data, "deal", ("event_id",) if draft else ())
     if "merchant" in data and not (isinstance(data["merchant"], str) and data["merchant"].strip()):
         c.err("merchant must be a non-empty string")
     if "grade" in data and data["grade"] not in GRADES:
@@ -230,7 +243,8 @@ def check_deal(c: Checker, data: dict) -> None:
     if data.get("verification_due_at") is not None:
         check_datetime_jst(c, "verification_due_at", data["verification_due_at"])
     # 速報 (pending) entries are unverified: they need an expiry and no S/A rank.
-    if data.get("verification_status") == "pending":
+    # Drafts are unpublished, so the 速報 rules apply only once they go live.
+    if not draft and data.get("verification_status") == "pending":
         if not data.get("verification_due_at"):
             c.err("verification_due_at is required when verification_status is pending")
         if data.get("grade") in {"S", "A"}:
@@ -284,8 +298,16 @@ def check_deal(c: Checker, data: dict) -> None:
     if "status" in data:
         if data["status"] == "expired":
             c.err("status 'expired' must not be stored; it is derived from end_at")
-        elif data["status"] not in DEAL_STATUSES:
-            c.err(f"status must be one of {sorted(DEAL_STATUSES)}, got {data['status']!r}")
+        elif data["status"] not in (DRAFT_STATUSES if draft else DEAL_STATUSES):
+            c.err(f"status must be one of {sorted(DRAFT_STATUSES if draft else DEAL_STATUSES)}, "
+                  f"got {data['status']!r}")
+    if draft:
+        # 予告の下書きは data/deals/ に移して公開する（status を active に直す）。
+        if data.get("status") != "draft":
+            c.err("status must be 'draft' under data/deals-drafts/ "
+                  "(set status: active and move the file to data/deals/ to publish)")
+        if not data.get("start_at"):
+            c.err("start_at is required for 予告 drafts")
 
 
 def check_guide(c: Checker, data: dict) -> None:
@@ -328,6 +350,152 @@ def load_guide(path: pathlib.Path, errors: list[str]):
     return data
 
 
+def date_str(value) -> str:
+    return value.isoformat() if isinstance(value, datetime.date) else str(value)
+
+
+def check_event(c: Checker, data: dict) -> None:
+    for field in EVENT_REQUIRED:
+        if field not in data:
+            c.err(f"missing required field {field}")
+    for field in data:
+        if field not in EVENT_ALLOWED:
+            c.err(f"unknown field {field} (not in the seasonal event schema)")
+    if not (isinstance(data.get("id"), str) and data["id"].startswith("event-")):
+        c.err(f"id must be a string starting with 'event-', got {data.get('id')!r}")
+    for field in ("title_ja", "summary_ja"):
+        if field in data and not (isinstance(data[field], str) and data[field].strip()):
+            c.err(f"{field} must be a non-empty string")
+    window = data.get("window")
+    if not isinstance(window, dict):
+        c.err(f"window must be a mapping with start/end, got {window!r}")
+    else:
+        for field in window:
+            if field not in {"start", "end"}:
+                c.err(f"window has unknown field {field}")
+        for field in ("start", "end"):
+            if field not in window:
+                c.err(f"window missing {field}")
+            else:
+                check_date(c, f"window.{field}", window[field])
+        if isinstance(window.get("start"), (datetime.date, str)) \
+                and isinstance(window.get("end"), (datetime.date, str)):
+            try:
+                if date_str(window["end"]) < date_str(window["start"]):
+                    c.err(f"window.end ({date_str(window['end'])}) is before "
+                          f"window.start ({date_str(window['start'])})")
+            except (TypeError, ValueError):
+                pass  # already reported by check_date
+    lead = data.get("lead_days")
+    if not (is_int(lead) and 0 <= lead <= MAX_LEAD_DAYS):
+        c.err(f"lead_days must be an integer between 0 and {MAX_LEAD_DAYS}, got {lead!r}")
+    if "certainty" in data and data["certainty"] not in EVENT_CERTAINTIES:
+        c.err(f"certainty must be one of {sorted(EVENT_CERTAINTIES)}, got {data['certainty']!r}")
+    if "categories" in data and check_str_list(c, "categories", data["categories"], non_empty=True):
+        for category in data["categories"]:
+            if category not in CATEGORIES:
+                c.err(f"unknown category {category!r}")
+    if "tags" in data and check_str_list(c, "tags", data["tags"], non_empty=True):
+        for raw in data["tags"]:
+            if ALIASES.get(raw, raw) not in DEAL_TAGS:
+                c.err(f"unknown event tag {raw!r} (see {TAG_FILE.name})")
+    if "sources" in data:
+        # sources.yaml との突き合わせは main() でまとめて行う。
+        check_str_list(c, "sources", data["sources"], non_empty=True)
+    if "draft_ids" in data:
+        check_str_list(c, "draft_ids", data["draft_ids"])
+    if "notes_ja" in data:
+        check_str_list(c, "notes_ja", data["notes_ja"])
+
+
+def load_source_ids() -> set[str]:
+    try:
+        data = yaml.safe_load(SOURCES_FILE.read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        return set()
+    return {str(s["id"]) for s in data.get("sources") or [] if isinstance(s, dict) and s.get("id")}
+
+
+def load_events(errors: list[str]) -> list[tuple[pathlib.Path, dict]]:
+    if not EVENTS_FILE.exists():
+        errors.append(f"{EVENTS_FILE.name}: file is missing")
+        return []
+    try:
+        calendar = yaml.safe_load(EVENTS_FILE.read_text(encoding="utf-8"))
+    except yaml.YAMLError as e:
+        errors.append(f"{EVENTS_FILE.name}: YAML parse error: {e}")
+        return []
+    if not isinstance(calendar, dict):
+        errors.append(f"{EVENTS_FILE.name}: top level must be a mapping")
+        return []
+    for field in calendar:
+        if field not in {"schema_version", "events"}:
+            errors.append(f"{EVENTS_FILE.name}: unknown field {field}")
+    if not (is_int(calendar.get("schema_version")) and calendar["schema_version"] == 1):
+        errors.append(f"{EVENTS_FILE.name}: schema_version must be 1")
+    raw_events = calendar.get("events")
+    if not isinstance(raw_events, list):
+        errors.append(f"{EVENTS_FILE.name}: events must be a list")
+        return []
+    events: list[tuple[pathlib.Path, dict]] = []
+    for index, event in enumerate(raw_events):
+        if not isinstance(event, dict):
+            errors.append(f"{EVENTS_FILE.name}[{index}]: must be a mapping")
+            continue
+        c = Checker(f"{EVENTS_FILE.name}[{event.get('id', index)}]")
+        check_event(c, event)
+        errors += c.errors
+        events.append((EVENTS_FILE, event))
+    return events
+
+
+def load_drafts(errors: list[str]) -> list[tuple[pathlib.Path, dict]]:
+    if not DRAFT_DIR.is_dir():
+        errors.append(f"{DRAFT_DIR.name}/: directory is missing")
+        return []
+    drafts: list[tuple[pathlib.Path, dict]] = []
+    for path in sorted(p for p in DRAFT_DIR.iterdir() if p.suffix in {".yaml", ".yml"}):
+        data = load_deal(path, errors)
+        if data is None:
+            continue
+        c = Checker(f"{DRAFT_DIR.name}/{path.name}")
+        check_deal(c, data, draft=True)
+        errors += c.errors
+        drafts.append((path, data))
+    return drafts
+
+
+def check_links(events: list[dict], drafts: list[tuple[pathlib.Path, dict]],
+                source_ids: set[str]) -> list[str]:
+    """イベント ↔ sources.yaml ↔ 予告下書きの相互参照を検証する。"""
+    errors: list[str] = []
+    event_ids: set[str] = set()
+    for event in events:
+        event_id = event.get("id")
+        if not isinstance(event_id, str):
+            continue
+        if event_id in event_ids:
+            errors.append(f"{EVENTS_FILE.name}: duplicate event id {event_id}")
+        event_ids.add(event_id)
+    draft_ids = {d.get("id") for _p, d in drafts if isinstance(d.get("id"), str)}
+    for event in events:
+        event_id = event.get("id")
+        for source_id in event.get("sources") or []:
+            if isinstance(source_id, str) and source_ids and source_id not in source_ids:
+                errors.append(f"{EVENTS_FILE.name}[{event_id}]: sources entry {source_id!r} "
+                              f"is not in {SOURCES_FILE.name}")
+        for draft_id in event.get("draft_ids") or []:
+            if isinstance(draft_id, str) and draft_id not in draft_ids:
+                errors.append(f"{EVENTS_FILE.name}[{event_id}]: draft_ids entry {draft_id!r} "
+                              f"does not exist in {DRAFT_DIR.name}/")
+    for path, draft in drafts:
+        event_id = draft.get("event_id")
+        if isinstance(event_id, str) and event_id not in event_ids:
+            errors.append(f"{DRAFT_DIR.name}/{path.name}: event_id {event_id!r} "
+                          f"is not in {EVENTS_FILE.name}")
+    return errors
+
+
 def main() -> int:
     vocab = Checker(TAG_FILE.name)
     check_vocabulary(vocab)
@@ -352,27 +520,43 @@ def main() -> int:
         check_guide(c, data)
         errors += c.errors
         items.append((path, data))
+    events = load_events(errors)
+    drafts = load_drafts(errors)
 
-    seen: dict[str, str] = {}
+    published: dict[str, str] = {}
     for path, data in items:
         item_id = data.get("id")
         if isinstance(item_id, str):
-            if item_id in seen:
-                errors.append(f"{path.name}: duplicate id {item_id} (also in {seen[item_id]})")
-            seen[item_id] = path.name
+            if item_id in published:
+                errors.append(f"{path.name}: duplicate id {item_id} (also in {published[item_id]})")
+            published[item_id] = path.name
+    published_ids = set(published)
+    # 下書きも id を予約する（公開時に既存 id と衝突させない）。
+    for path, data in drafts:
+        item_id = data.get("id")
+        if not isinstance(item_id, str):
+            continue
+        where = f"{DRAFT_DIR.name}/{path.name}"
+        if item_id in published:
+            errors.append(f"{where}: duplicate id {item_id} (also in {published[item_id]})")
+        published[item_id] = where
     for path, data in items:
         for rel in data.get("related_ids") or []:
             if isinstance(rel, str) and rel == data.get("id"):
                 errors.append(f"{path.name}: related_ids must not reference itself")
-            elif isinstance(rel, str) and rel not in seen:
+            elif isinstance(rel, str) and rel not in published_ids:
                 errors.append(f"{path.name}: related_ids entry {rel!r} does not exist")
 
+    errors += check_links([event for _p, event in events], drafts, load_source_ids())
+
+    counts = (f"{len(deal_files)} deals, {len(guide_files)} guides, "
+              f"{len(events)} events, {len(drafts)} drafts")
     if errors:
         for e in errors:
             print(f"ERROR: {e}")
-        print(f"FAILED: {len(errors)} error(s) in {len(deal_files)} deals, {len(guide_files)} guides")
+        print(f"FAILED: {len(errors)} error(s) in {counts}")
         return 1
-    print(f"OK: {len(deal_files)} deals, {len(guide_files)} guides")
+    print(f"OK: {counts}")
     return 0
 
 

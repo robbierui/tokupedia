@@ -36,7 +36,12 @@ from bs4 import BeautifulSoup
 from soupsieve import SelectorSyntaxError
 
 ROOT = Path(__file__).resolve().parent.parent
+# スクリプト実行（python3 tools/patrol.py）でも tools パッケージを解決する。
+sys.path.insert(0, str(ROOT))
+from tools import seasonal  # noqa: E402  (ROOT を sys.path に入れてから読む)
+
 SOURCES = ROOT / "data" / "sources.yaml"
+CALENDAR = ROOT / "data" / "events_calendar.yml"
 STATE = ROOT / "data" / "patrol-state.json"
 CANDIDATES = ROOT / "data" / "patrol-candidates.json"
 JST = timezone(timedelta(hours=9))
@@ -362,8 +367,11 @@ def pr_body(d: dict, state: dict) -> str:
         f"- 生成: {d['generated_at']} / モード: {d['mode']}",
         f"- チェック: {d['sources_checked']}/{d['sources_total']} ソース、変化 {d['changed']} 件、エラー {len(d['errors'])} 件",
         "- 巡回状態を更新します。候補がある場合は審査後に別途 deal 化します。",
-        "",
     ]
+    promoted = (d.get("seasonal") or {}).get("promoted_sources") or []
+    if promoted:
+        lines.append(f"- 季節イベントの窗口期内: {', '.join(promoted)} を hot 巡回に昇格")
+    lines.append("")
     for source_id, entry in state.items():
         failures = entry.get("consecutive_failures", 0)
         if failures >= 2:
@@ -379,6 +387,21 @@ def pr_body(d: dict, state: dict) -> str:
     return "\n".join(lines)
 
 
+def select_targets(sources: list[dict], tier: str, now: datetime,
+                   promoted: set[str], force_all: bool = False) -> list[dict]:
+    """分層巡回の対象を選ぶ。季節イベントの窗口期は hot へ昇格させるだけ。"""
+    if force_all:
+        return sources
+    hot = [s for s in sources if seasonal.effective_frequency(s, promoted) == "hot"]
+    if tier == "hot":
+        return hot
+    # daily tier は hot + daily（weekly は月曜のみ）。昇格した weekly は毎日巡回する。
+    return [
+        s for s in sources
+        if seasonal.effective_frequency(s, promoted) != "weekly" or now.weekday() == 0
+    ]
+
+
 def main() -> int:
     started = time.time()
     now = datetime.now(JST)
@@ -388,17 +411,15 @@ def main() -> int:
 
     # 分層巡回: PATROL_TIER=hot は hot ソースのみ（毎時）、daily は主時段に
     # hot+daily（weekly は月曜のみ）。手動実行 PATROL_FORCE_ALL=1 で全件。
+    # 季節イベントの窗口期内は、そのイベントが指定するソースを hot に昇格する。
     force_all = os.environ.get("PATROL_FORCE_ALL") == "1"
     tier = os.environ.get("PATROL_TIER", "daily")
-    if force_all:
-        targets = sources
-    elif tier == "hot":
-        targets = [s for s in sources if s.get("frequency") == "hot"]
-    else:
-        targets = [
-            s for s in sources
-            if s.get("frequency") != "weekly" or now.weekday() == 0
-        ]
+    calendar = seasonal.load_calendar(CALENDAR)["events"]
+    promoted = seasonal.promoted_source_ids(calendar, now)
+    active_event_ids = [e["id"] for e in seasonal.active_events(calendar, now)]
+    targets = select_targets(sources, tier, now, promoted, force_all)
+    if promoted:
+        print(f"seasonal: {'、'.join(active_event_ids)} -> hot 昇格 {len(promoted)} 件")
 
     candidates, errors = [], []
     for s in targets:
@@ -477,6 +498,10 @@ def main() -> int:
         "sources_checked": len(targets),
         "changed": len(candidates),
         "errors": errors,
+        "seasonal": {
+            "active_event_ids": active_event_ids,
+            "promoted_sources": sorted(promoted),
+        },
         "candidates": candidates,
     }
     CANDIDATES.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
