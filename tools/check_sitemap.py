@@ -1,6 +1,7 @@
 """npm run build の後に python3 tools/check_sitemap.py で掲載対象を検証する。"""
 
 import json
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
@@ -10,10 +11,15 @@ NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
 
 def main():
-    deals = json.loads((DIST / "api/deals.json").read_text(encoding="utf-8"))["deals"]
+    data = json.loads((DIST / "api/deals.json").read_text(encoding="utf-8"))
+    generated_at = datetime.fromisoformat(data["generated_at"])
     guides = json.loads((DIST / "api/guides.json").read_text(encoding="utf-8"))["guides"]
     expected = {"/", "/deals/", "/guides/", "/calendar/", "/mcp/", "/privacy/"}
-    expected.update(d["url"] for d in deals if d["effective_status"] != "expired")
+    # archived や needs_review では effective_status に期限切れが現れない。
+    for deal in data["deals"]:
+        end_at = deal.get("end_at")
+        if not end_at or datetime.fromisoformat(end_at) >= generated_at:
+            expected.add(deal["url"])
     expected.update(g["url"] for g in guides if g.get("noindex") is not True)
 
     sitemap = ElementTree.parse(DIST / "sitemap.xml")
