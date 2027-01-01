@@ -1,7 +1,15 @@
 ---
 import Base from "../../layouts/Base.astro";
 import DealCard from "../../components/DealCard.astro";
-import { CATEGORIES, CERTAINTY_BADGE, GRADE_LABEL, getDeals, getFlashDeals } from "../../lib/data";
+import {
+  CATEGORIES,
+  CERTAINTY_BADGE,
+  GRADE_LABEL,
+  categoryVisual,
+  getDeals,
+  getFlashDeals,
+  relatedInCategory,
+} from "../../lib/data";
 
 const deals = getDeals();
 const flash = getFlashDeals();
@@ -9,6 +17,10 @@ const counts = new Map<string, number>();
 for (const d of deals) counts.set(d.category, (counts.get(d.category) ?? 0) + 1);
 const activeCats = CATEGORIES.filter((c) => (counts.get(c.id) ?? 0) > 0);
 const emptyCats = CATEGORIES.filter((c) => (counts.get(c.id) ?? 0) === 0);
+// Shelves for the categories on this page; empty ones are dropped (no filler).
+const guideShelves = activeCats
+  .map((category) => ({ category, items: relatedInCategory(category.id, "guide", 2) }))
+  .filter((shelf) => shelf.items.length > 0);
 ---
 
 <Base title="お得情報" description="期限のあるキャンペーン・特典・セール情報を、対象条件・注意点・確認日つきで整理。" current="deals">
@@ -84,6 +96,24 @@ const emptyCats = CATEGORIES.filter((c) => (counts.get(c.id) ?? 0) === 0);
   </ul>
   <p class="empty-note" id="empty-note" hidden>条件に合うお得情報はありません。</p>
 
+  {guideShelves.length > 0 && (
+    <section id="related-guides-section" aria-labelledby="related-guides">
+      <h2 id="related-guides">カテゴリ別の攻略ガイド</h2>
+      <p class="lead">掲載中のお得情報と同じカテゴリの攻略ガイドです。条件の読み方や選び方の確認にどうぞ。</p>
+      <ul class="tight related-list">
+        {guideShelves.map(({ category, items }) => (
+          <li data-shelf-category={category.id}>
+            <span class="badge plain">{categoryVisual(category.id).emoji} {category.label_ja}</span>{" "}
+            {items.map((item, i) => (
+              <>{i > 0 && " / "}<a href={item.url}>{item.title_ja}</a></>
+            ))}
+          </li>
+        ))}
+      </ul>
+      <a class="more-link" href="/guides/">攻略ガイドをすべて見る →</a>
+    </section>
+  )}
+
   <script>
     const chips = Array.from(document.querySelectorAll<HTMLButtonElement>(".chips [data-filter]"));
     const grade = document.querySelector<HTMLSelectElement>('select[name="grade"]')!;
@@ -134,6 +164,16 @@ const emptyCats = CATEGORIES.filter((c) => (counts.get(c.id) ?? 0) === 0);
       }
       document.getElementById("result-count")!.textContent = shown + "件を表示中";
       document.getElementById("empty-note")!.hidden = shown !== 0;
+      // The category shelf follows the same filter; hide it when nothing is left.
+      const shelves = Array.from(document.querySelectorAll<HTMLElement>("[data-shelf-category]"));
+      let shelvesShown = 0;
+      for (const shelf of shelves) {
+        const match = cat === "all" || shelf.dataset.shelfCategory === cat;
+        shelf.hidden = !match;
+        if (match) shelvesShown++;
+      }
+      const shelfSection = document.getElementById("related-guides-section");
+      if (shelfSection) shelfSection.hidden = shelvesShown === 0;
     }
 
     function update() {
