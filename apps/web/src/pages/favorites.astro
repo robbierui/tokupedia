@@ -65,7 +65,7 @@ const timing = Object.fromEntries(getDeals().map((deal) => {
           badge.className = "badge plain";
           badge.textContent = fav.type === "guide" ? "攻略ガイド" : "お得情報";
           meta.appendChild(badge);
-          if (fav.type === "deal" && Object.hasOwn(timing, fav.id)) {
+          if (fav.type === "deal" && Object.prototype.hasOwnProperty.call(timing, fav.id)) {
             showDeadline(article, meta, timing[fav.id], now);
           }
           var h3 = document.createElement("h3");
