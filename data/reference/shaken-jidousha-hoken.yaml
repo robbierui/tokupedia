@@ -1,0 +1,54 @@
+# 車検・自動車保険ガイドの易変数字（法定費用・限度額・等級等）
+# 数字は公式サイトで確認し、確認日と出典URLを必ず記録する。制度・条件は変わるため定期再確認。
+schema_version: 1
+verified_at: "2027-01-01"
+stale_after_days: 180
+items:
+  - key: juryozei_keizoku
+    label: "自動車重量税（自家用乗用車・継続検査2年分）"
+    value: "車両重量0.5トンごとに課税。エコカー以外・13年未満: 軽自動車6,600円、1.0トン以下16,400円、1.5トン以下24,600円、2.0トン以下32,800円。本則税率: 1.5トン以下15,000円、軽自動車5,000円。エコカー以外13年経過: 1.5トン以下34,200円、軽自動車8,200円。18年経過: 1.5トン以下37,800円、軽自動車8,800円"
+    conditions: "2026年5月1日からの税額表。エコカー減税の対象かどうかで税率区分が変わる。次回税額は国交省の次回自動車重量税額照会サービスでも確認できる"
+    source_url: "https://mlit.go.jp/jidosha/content/001999427.pdf"
+    verified_at: "2027-01-01"
+  - key: jibaiseki_hokenryo
+    label: "自賠責保険料（基準料率・24か月）"
+    value: "保険期間の始期が2026年11月1日以降の契約: 自家用乗用自動車18,560円、軽自動車18,660円（沖縄県・離島等を除く）。全社共通の基準料率"
+    conditions: "実際に契約する保険期間により金額は変わる。2026年10月31日以前に始期がある契約は改定前の料率"
+    source_url: "https://giroj.or.jp/ratemaking/cali"
+    verified_at: "2027-01-01"
+  - key: kensa_tesuryo
+    label: "検査手数料（継続検査・印紙代）"
+    value: "2026年4月1日改定後: 指定整備工場の保安基準適合証提出は窓口申請2,100円、OSS申請1,850円。持込検査は普通自動車2,600円、小型自動車・軽自動車2,500円"
+    conditions: "検査登録印紙と自動車審査証紙の合計。車種・申請方法で変わる"
+    source_url: "https://www.jidoushatouroku-portal.mlit.go.jp/assets/pdf/knstrk-tesuryo.pdf"
+    verified_at: "2027-01-01"
+  - key: hotei_hiyou_gokei_rei
+    label: "法定費用の合計例"
+    value: "軽自動車（エコカー以外・13年未満・指定工場窓口申請）27,360円（重量税6,600円+自賠責18,660円+検査手数料2,100円）。車両重量1.5トン以下の普通車（同条件）45,260円（24,600円+18,560円+2,100円）"
+    conditions: "自賠責は24か月基準料率での試算。実際の保険期間・重量税区分で変わる"
+    source_url: "https://mlit.go.jp/jidosha/content/001999427.pdf"
+    verified_at: "2027-01-01"
+  - key: shaken_2kagetsu_mae
+    label: "車検を受けられる期間"
+    value: "2025年4月1日から、有効期間満了日の2か月前から残りの有効期間を失うことなく継続検査を受けられる。自家用乗用車の有効期間は新車3年、2回目以降2年"
+    conditions: "2か月より前に受けると次の満了日が早まる"
+    source_url: "https://wwwtb.mlit.go.jp/kinki/content/000351017.pdf"
+    verified_at: "2027-01-01"
+  - key: jibaiseki_gendogaku
+    label: "自賠責保険の支払限度額"
+    value: "被害者1名につき、傷害による損害120万円、死亡による損害3,000万円、後遺障害による損害は障害の程度に応じて75万円〜4,000万円。物損と自分自身のけがは対象外"
+    conditions: "限度額を超える賠償は任意保険で備える"
+    source_url: "https://mlit.go.jp/jidosha/anzen/04relief/jibai/payment.html"
+    verified_at: "2027-01-01"
+  - key: jibaiseki_mikanyu_bassoku
+    label: "自賠責保険未加入運行の罰則"
+    value: "自賠責保険に加入せずに運行すると1年以下の懲役または50万円以下の罰金、交通違反点数6点で免許停止処分"
+    conditions: "証明書不携帯のみでも罰金の対象"
+    source_url: "https://mlit.go.jp/jidosha/anzen/04relief/jibai/punish.html"
+    verified_at: "2027-01-01"
+  - key: nonfleet_tokyu
+    label: "ノンフリート等級制度"
+    value: "1〜20等級、新規契約は原則6等級、1年間無事故で翌年1等級上がる。保険を使う事故は内容に応じて3等級または1等級ダウンし、事故有係数適用期間（3等級ダウン事故3年、1等級ダウン事故1年、上限6年）が設定される。20等級の割引率は無事故63%割引、事故有51%割引が代表例"
+    conditions: "割引率は保険会社により異なる場合がある。等級は保険会社を変えても引き継げるのが原則"
+    source_url: "https://sompo-japan.co.jp/kinsurance/automobile/thekuruma/cost/con1"
+    verified_at: "2027-01-01"
