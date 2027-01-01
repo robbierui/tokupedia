@@ -176,6 +176,13 @@ ul.tight li, ol.tight li { margin: 4px 0; }
 .toc ul { margin: 0; padding-left: 1.2em; }
 
 /* calendar */
+.ics-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin: 16px 0 20px; box-shadow: var(--shadow); }
+.ics-box h2 { font-size: 1rem; margin: 0 0 6px; }
+.ics-box p { margin: 0 0 8px; font-size: 0.85rem; color: var(--body); }
+.ics-box .chips { margin: 10px 0 8px; }
+.ics-box .chip.all { background: var(--accent-soft); border-color: #99f6e4; color: var(--accent-dark); }
+.ics-box .chip.all:hover { border-color: var(--accent); }
+.ics-hint { margin: 0; font-size: 0.76rem; color: var(--muted); }
 .cal-month { margin-top: 24px; }
 .cal-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .cal-item { display: flex; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 16px; box-shadow: var(--shadow); }

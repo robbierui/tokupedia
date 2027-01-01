@@ -18,6 +18,7 @@ Generated: ${nowJST()} / Deals: ${getDeals().length} / Guides: ${getGuides().len
 - ${SITE_URL}/api/deals.json — all deals, full fields + effective_status + url
 - ${SITE_URL}/api/guides.json — guide metadata (summary included, body excluded) + url
 - ${SITE_URL}/api/calendar.ics — deadlines and end dates as iCalendar events
+- ${SITE_URL}/api/calendar/{category}.ics — per-category iCalendar feed (11 categories)
 - ${SITE_URL}/rss.xml — deals + guides, newest update first (RSS 2.0)
 - ${SITE_URL}/llms.txt — this file
 - Human pages: ${SITE_URL}/deals/ , ${SITE_URL}/guides/ , ${SITE_URL}/calendar/

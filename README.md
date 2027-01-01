@@ -29,6 +29,7 @@
 | `/api/deals.json` | お得情報の全フィールド + `effective_status`（終了判定済み）+ `url` |
 | `/api/guides.json` | 攻略ガイドのメタデータ + `url`（本文は含まず、概要つき） |
 | `/api/calendar.ics` | 締切・終了日の iCalendar（カレンダーアプリ取り込み用） |
+| `/api/calendar/{category}.ics` | 11カテゴリ別の締切・終了日 iCalendar |
 | `/rss.xml` | お得情報 + 攻略ガイドの更新順 RSS 2.0 |
 | `/llms.txt` | AIアシスタント向け案内（フィールドの意味、対象条件の照合方法、利用時の礼儀） |
 

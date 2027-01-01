@@ -1,5 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
+import { effectiveStatus, fmtDate, getDeals } from "../lib/data";
+
+const deals = getDeals();
+const dealsData = deals.map((d) => ({
+  id: d.id,
+  end_at: d.end_at ?? null,
+  status: effectiveStatus(d),
+  end_date_fmt: d.end_at ? fmtDate(d.end_at) : null,
+}));
 ---
 
 <Base title="お気に入り" description="星マークを付けたお得情報と攻略ガイドの一覧。" current="favorites" noIndex>
@@ -10,34 +19,113 @@ import Base from "../layouts/Base.astro";
     まだお気に入りはありません。<a href="/deals/">お得情報</a>や<a href="/guides/">攻略ガイド</a>の星マークから追加できます。
   </p>
 
+  <script type="application/json" id="deals-data" set:html={JSON.stringify(dealsData)} />
+
   <script is:inline>
     (function () {
       var KEY = "tokupedia:favorites:v1";
       var listEl = document.getElementById("fav-list");
       var emptyEl = document.getElementById("fav-empty");
+
+      function getDealsMap() {
+        var map = {};
+        try {
+          var rawDeals = JSON.parse(document.getElementById("deals-data").textContent || "[]");
+          rawDeals.forEach(function (d) { map[d.id] = d; });
+        } catch (e) {}
+        return map;
+      }
+
+      function daysUntil(iso, now) {
+        if (!iso) return null;
+        var t = new Date(iso).getTime();
+        if (isNaN(t)) return null;
+        return Math.ceil((t - now.getTime()) / 86400000);
+      }
+
       function load() {
         try { return JSON.parse(localStorage.getItem(KEY)) || []; }
         catch (e) { return []; }
       }
+
       function render() {
         var favs = load();
         listEl.innerHTML = "";
         emptyEl.hidden = favs.length !== 0;
+        var now = new Date();
+        var dealsMap = getDealsMap();
+
         favs.forEach(function (fav) {
           var li = document.createElement("li");
           var article = document.createElement("article");
-          article.className = "card";
-          var meta = document.createElement("div");
-          meta.className = "meta";
+          var isGuide = fav.type === "guide";
+          var isDeal = fav.type === "deal" || (!isGuide && fav.id && fav.id.startsWith("deal-"));
+          var deal = isDeal ? dealsMap[fav.id] : null;
+
+          var ended = false;
+          var days = null;
+          if (deal) {
+            if (deal.status === "archived") {
+              ended = true;
+            } else if (deal.end_at && new Date(deal.end_at).getTime() < now.getTime()) {
+              ended = true;
+            } else if (deal.status === "expired") {
+              ended = true;
+            }
+
+            if (!ended && deal.end_at) {
+              days = daysUntil(deal.end_at, now);
+            }
+          }
+
+          article.className = ended ? "card is-ended" : "card";
+
+          var cardBody = document.createElement("div");
+          cardBody.className = "card-body";
+
+          var valueRow = document.createElement("div");
+          valueRow.className = "value-row";
+
           var badge = document.createElement("span");
           badge.className = "badge plain";
-          badge.textContent = fav.type === "guide" ? "攻略ガイド" : "お得情報";
-          meta.appendChild(badge);
+          badge.textContent = isGuide ? "攻略ガイド" : "お得情報";
+          valueRow.appendChild(badge);
+
+          if (isDeal) {
+            if (ended) {
+              var endedBadge = document.createElement("span");
+              endedBadge.className = "badge ended";
+              endedBadge.textContent = "終了済み";
+              valueRow.appendChild(endedBadge);
+
+              if (deal && deal.end_date_fmt) {
+                var endedPill = document.createElement("span");
+                endedPill.className = "deadline-pill";
+                endedPill.textContent = deal.end_date_fmt + " 終了";
+                valueRow.appendChild(endedPill);
+              }
+            } else if (days !== null && days >= 0 && days <= 7) {
+              var soonPill = document.createElement("span");
+              soonPill.className = "deadline-pill soon";
+              soonPill.textContent = days === 0 ? "⏳ 本日終了" : "⏳ あと" + days + "日";
+              valueRow.appendChild(soonPill);
+            } else if (deal && deal.end_date_fmt) {
+              var regularPill = document.createElement("span");
+              regularPill.className = "deadline-pill";
+              regularPill.textContent = deal.end_date_fmt + "まで";
+              valueRow.appendChild(regularPill);
+            }
+          }
+
           var h3 = document.createElement("h3");
           var a = document.createElement("a");
           a.href = fav.url;
           a.textContent = fav.title;
           h3.appendChild(a);
+
+          cardBody.appendChild(valueRow);
+          cardBody.appendChild(h3);
+
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "fav-btn";
@@ -48,8 +136,8 @@ import Base from "../layouts/Base.astro";
           btn.setAttribute("aria-pressed", "true");
           btn.setAttribute("aria-label", "お気に入りから外す");
           btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"></path></svg>';
-          article.appendChild(meta);
-          article.appendChild(h3);
+
+          article.appendChild(cardBody);
           article.appendChild(btn);
           li.appendChild(article);
           listEl.appendChild(li);

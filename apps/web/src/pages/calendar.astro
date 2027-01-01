@@ -1,8 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
 import {
+  CATEGORIES,
   DEADLINE_KIND_LABEL,
   calendarEvents,
+  categoryVisual,
   dealUrl,
   fmtDateTime,
   type CalendarEvent,
@@ -10,6 +12,11 @@ import {
 
 const events = calendarEvents();
 const now = Date.now();
+
+const catCounts = new Map<string, number>();
+for (const e of events) {
+  catCounts.set(e.deal.category, (catCounts.get(e.deal.category) ?? 0) + 1);
+}
 
 const monthFmt = new Intl.DateTimeFormat("ja-JP", {
   timeZone: "Asia/Tokyo",
@@ -31,15 +38,40 @@ for (const e of events) {
 const upcomingCount = events.filter((e) => new Date(e.at).getTime() >= now).length;
 ---
 
-<Base title="カレンダー" description="お得情報の締切・終了日・権利確定日などを月ごとに一覧。ICSダウンロード対応。" current="calendar">
+<Base title="カレンダー" description="お得情報の締切・終了日・権利確定日などを月ごとに一覧。カテゴリ別ICS購読にも対応。" current="calendar">
   <h1>カレンダー</h1>
   <p class="lead">
     お得情報の締切・終了日を月ごとにまとめています（今後の予定 {upcomingCount}件）。
-    カレンダーアプリに取り込めるICSファイルも配布しています。
+    カレンダーアプリ（Googleカレンダー、iPhone / Mac等）に取り込めるICSファイルも配布しています。
   </p>
-  <p>
-    <a class="chip" href="/api/calendar.ics" download>ICSをダウンロード</a>
-  </p>
+
+  <div class="ics-box">
+    <h2>ICSカレンダー購読</h2>
+    <p class="count-note">
+      カレンダーアプリに登録すると、締切や終了日を自動で確認できます。全カテゴリ一括または関心のあるカテゴリを選んで購読できます。
+    </p>
+    <ul class="chips" aria-label="カレンダーICS購読">
+      <li>
+        <a class="chip all" href="/api/calendar.ics" download>
+          📅 全カテゴリ一括<span class="count">{events.length}件</span>
+        </a>
+      </li>
+      {CATEGORIES.map((cat) => {
+        const vis = categoryVisual(cat.id);
+        const count = catCounts.get(cat.id) ?? 0;
+        return (
+          <li>
+            <a class="chip" href={`/api/calendar/${cat.id}.ics`} download title={`${cat.label_ja}のICSをダウンロード`}>
+              {vis.emoji} {cat.label_ja}<span class="count">{count}件</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+    <p class="ics-hint">
+      ※ URLをコピーしてカレンダーアプリの「URLで購読」に登録すると、最新の締切が自動同期されます。
+    </p>
+  </div>
 
   {events.length === 0 && <p class="empty-note">登録されている締切はまだありません。</p>}
 
