@@ -30,7 +30,7 @@ const deals = [
   ...fields,
 }));
 
-test("static API, listing, Pagefind markup and ICS share the public set", (t) => {
+test("static API, listing, Pagefind markup, ICS and sitemap share the public set", (t) => {
   const root = mkdtempSync(join(tmpdir(), "publication-"));
   const outDir = join(root, "dist");
   const read = (file) => readFileSync(join(outDir, file), "utf8");
@@ -59,6 +59,9 @@ test("static API, listing, Pagefind markup and ICS share the public set", (t) =>
   assert.match(read("api/calendar.ics"), /METHOD:PUBLISH/);
   assert.match(read("deals/live/index.html"), /data-pagefind-body/);
   assert.doesNotMatch(read("deals/expired/index.html"), /data-pagefind-body/);
+  const sitemap = read("sitemap.xml");
+  assert.match(sitemap, /\/deals\/live\//);
+  assert.doesNotMatch(sitemap, /\/deals\/(expired|archived|review)\//);
 
   // Only an undated deal remains. Empty downloads still need a component.
   writeFileSync(join(root, "data/deals/deal-live.yaml"), JSON.stringify({ ...deals[0], deadlines: [] }));
