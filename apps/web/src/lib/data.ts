@@ -77,6 +77,7 @@ export type EvaluatedDeal = Deal & ReturnType<typeof dealState>;
 export const dealsAsOf = new Date();
 let allDealsCache: EvaluatedDeal[] | undefined;
 let dealsCache: EvaluatedDeal[] | undefined;
+let flashCache: EvaluatedDeal[] | undefined;
 let guidesCache: { guide: Guide; body: string; slug: string }[] | undefined;
 
 /** Include historical records only for permanent detail URLs and saved favorites. */
@@ -86,9 +87,26 @@ export function getAllDeals(): EvaluatedDeal[] {
   return allDealsCache;
 }
 
+/** The public set: verified, running deals. Feeds, API, RSS, sitemap, calendar. */
 export function getDeals(): EvaluatedDeal[] {
   dealsCache ??= getAllDeals().filter((deal) => deal.is_public);
   return dealsCache;
+}
+
+/**
+ * 速報: pending records shown in their own section. Never part of getDeals(),
+ * so featured/ranking, RSS, JSON API, sitemap, calendar and search skip them.
+ * Soonest verification deadline first.
+ */
+export function getFlashDeals(): EvaluatedDeal[] {
+  flashCache ??= getAllDeals()
+    .filter((deal) => deal.is_flash)
+    .sort((a, b) => {
+      const da = a.verification_due_at ? Date.parse(a.verification_due_at) : Infinity;
+      const db = b.verification_due_at ? Date.parse(b.verification_due_at) : Infinity;
+      return da - db;
+    });
+  return flashCache;
 }
 
 export function getGuides() {

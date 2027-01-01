@@ -33,6 +33,9 @@ export function getStaticPaths() {
 interface Props { deal: EvaluatedDeal }
 const { deal } = Astro.props;
 const status = deal.effective_status;
+// 速報 (pending): unverified, so no S/A rank, no share/X payload, no public set.
+const pending = deal.verification_status === "pending";
+const due = deal.verification_due_at ? fmtDate(deal.verification_due_at) : null;
 const badges = eligibilityBadges(deal);
 const related = dynamicRelated(deal);
 const hostOf = (u: string) => {
@@ -51,7 +54,8 @@ const hostOf = (u: string) => {
 
   <div class="detail-head">
     <div class="meta">
-      {deal.grade && <span class:list={["badge", "grade", `grade-${deal.grade}`]}>{GRADE_LABEL[deal.grade] ?? `${deal.grade}ランク`}</span>}
+      {deal.grade && !pending && <span class:list={["badge", "grade", `grade-${deal.grade}`]}>{GRADE_LABEL[deal.grade] ?? `${deal.grade}ランク`}</span>}
+      {pending && <span class="badge flash">要確認</span>}
       <span class="badge plain">{categoryLabel(deal.category)}</span>
       <span>{deal.merchant}</span>
       <span class:list={["badge", status === "active" ? "" : status === "needs_review" ? "review" : "ended"]}>
@@ -62,7 +66,7 @@ const hostOf = (u: string) => {
     <p class="lead">{deal.summary_ja}</p>
     <div class="detail-actions">
       <FavButton id={deal.id} type="deal" title={deal.title_ja} url={dealUrl(deal)} inline />
-      <ShareButtons title={deal.title_ja} />
+      {!pending && <ShareButtons title={deal.title_ja} />}
     </div>
   </div>
 
@@ -70,8 +74,17 @@ const hostOf = (u: string) => {
     <span>✓ 確認日 <b>{deal.verified_at ? fmtDate(deal.verified_at) : "未確認"}</b></span>
     <span>公式出典 <b>{deal.source_urls.length}件</b></span>
     <span>お得額は<b>{CERTAINTY_BADGE[deal.certainty] ?? deal.certainty}</b></span>
+    {pending && due && <span>確認期限 <b>{due}</b></span>}
     <a href={correctionUrl(deal.title_ja, dealUrl(deal))} rel="noopener noreferrer" target="_blank">誤りを報告</a>
   </p>
+
+  {pending && (
+    <div class="note-box disclosure">
+      {deal.verification_overdue
+        ? `確認期限（${due ?? "未設定"}）を過ぎたため、速報の一覧からは外れています。公式ソースで内容をご確認ください。`
+        : `公式ソースで確認中の速報です。金額・条件は変わる可能性があるため、申し込み前に必ず公式ページをご確認ください。SNSでの共有は確認後にご利用ください。`}
+    </div>
+  )}
 
   <h2>概要</h2>
   <table class="info-table">
@@ -102,9 +115,15 @@ const hostOf = (u: string) => {
         <th>確認日</th>
         <td>
           {deal.verified_at ? fmtDate(deal.verified_at) : "未確認"}
-          {deal.verification_status === "pending" && "（確認待ち）"}
+          {pending && "（確認待ち）"}
         </td>
       </tr>
+      {pending && (
+        <tr>
+          <th>確認期限</th>
+          <td>{due ?? "未設定"}（この日を過ぎると速報の一覧から自動で外れます）</td>
+        </tr>
+      )}
       {deal.tags.length > 0 && (
         <tr>
           <th>タグ</th>
@@ -199,6 +218,6 @@ const hostOf = (u: string) => {
     条件・金額は変更されることがあります。申し込み前に公式ソースで最新情報をご確認ください。
     広告・アフィリエイトリンクは含まれていません。
   </p>
-  <ShareButtons title={deal.title_ja} />
+  {!pending && <ShareButtons title={deal.title_ja} />}
   <Comments />
 </Base>

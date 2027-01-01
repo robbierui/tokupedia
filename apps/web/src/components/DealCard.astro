@@ -12,9 +12,11 @@ import {
 } from "../lib/data";
 import FavButton from "./FavButton.astro";
 
-interface Props { deal: EvaluatedDeal; featured?: boolean }
-const { deal, featured = false } = Astro.props;
+interface Props { deal: EvaluatedDeal; featured?: boolean; flash?: boolean }
+const { deal, featured = false, flash = false } = Astro.props;
 const status = deal.effective_status;
+// 速報 cards are unverified: no S/A rank until a human confirms the source.
+const grade = flash ? undefined : deal.grade;
 const ended = status === "expired" || status === "archived";
 const days = deal.days_left;
 const url = dealUrl(deal);
@@ -25,10 +27,10 @@ const eligTags = eligibilityShort(deal);
 
 <li>
   <article
-    class:list={["card", { "is-ended": ended, "is-featured": featured }]}
+    class:list={["card", { "is-ended": ended, "is-featured": featured, "is-flash": flash }]}
     data-category={deal.category}
     data-status={status}
-    data-grade={deal.grade}
+    data-grade={grade}
     data-certainty={deal.certainty}
     data-deadline={deal.end_at}
     data-amount={deal.value_max_jpy ?? deal.value_min_jpy}
@@ -36,7 +38,7 @@ const eligTags = eligibilityShort(deal);
   >
     <a class="thumb" href={url} style={`background:${vis.tint}`} aria-hidden="true" tabindex="-1">
       <span>{vis.emoji}</span>
-      {deal.grade && <span class:list={["grade-tag", `grade-${deal.grade}`]}>{deal.grade}</span>}
+      {grade && <span class:list={["grade-tag", `grade-${grade}`]}>{grade}</span>}
     </a>
     <div class="card-body">
       <div class="value-row">
@@ -55,7 +57,12 @@ const eligTags = eligibilityShort(deal);
         {eligTags.map((t) => <span class="badge elig">{t}</span>)}
         <span>{deal.merchant}</span>
         <span>{deal.region}</span>
-        <span class="trust">確認日 {deal.verified_at ? fmtDate(deal.verified_at) : "未確認"}・出典{deal.source_urls.length}件</span>
+        <span class="trust">
+          {flash
+            ? `未確認・確認期限 ${deal.verification_due_at ? fmtDate(deal.verification_due_at) : "未設定"}・出典${deal.source_urls.length}件`
+            : `確認日 ${deal.verified_at ? fmtDate(deal.verified_at) : "未確認"}・出典${deal.source_urls.length}件`}
+        </span>
+        {flash && <span class="badge flash">要確認</span>}
         {ended && <span class="badge ended">{STATUS_LABEL[status]}</span>}
         {status === "needs_review" && <span class="badge review">{STATUS_LABEL[status]}</span>}
       </div>
