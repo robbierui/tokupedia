@@ -129,3 +129,9 @@ class PatrolTest(unittest.TestCase):
         self.assertEqual(result["candidates"][0]["field_diff"], [
             {"field": "金額・ポイント", "old": ["￥600"], "new": ["¥1,200"]},
         ])
+
+    def test_quote_uses_complete_amount(self):
+        prefix = "別案件12,000ポイント" + "案内" * 120
+        self.check_page(200, f"<main>{prefix}対象1,000ポイント</main>")
+        _, result = self.check_page(200, f"<main>{prefix}対象2,000ポイント</main>")
+        self.assertIn("対象2,000ポイント", result["candidates"][0]["quote"])

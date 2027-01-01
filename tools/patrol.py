@@ -178,7 +178,7 @@ def review_changes(prev: dict, entry: dict, classification: dict | None, text: s
         old.update(prev.get("classified_fields", {}))
 
     changes = []
-    anchor = None
+    offset = None
     for field in dict.fromkeys([*current, *old]):
         before, after = old.get(field), current.get(field)
         if before == after:
@@ -190,22 +190,27 @@ def review_changes(prev: dict, entry: dict, classification: dict | None, text: s
             if not removed and not added:
                 continue
             before, after = removed, added
-            if added and not anchor:
-                anchor = added[0]
+            if added and offset is None:
+                if field in PAGE_FIELDS:
+                    # 部分一致（12,000円の中の2,000円）ではなく抽出時と同じ位置を使う。
+                    offset = next(match.start() for match in PAGE_FIELDS[field].finditer(text)
+                                  if match.group() == added[0])
+                else:
+                    offset = text.index(added[0])
         changes.append({"field": field, "old": before, "new": after})
 
-    if not anchor:
+    if offset is None:
         for change in changes:
             title, sep, _ = change["field"].partition(" / ")
             if sep and title in text:
-                anchor = title
+                offset = text.index(title)
                 break
     if not changes and old_snippet != snippet:
         changes.append({"field": "snippet", "old": old_snippet, "new": snippet})
         # 共通の冒頭が長い場合も変更箇所の近くを引用する。
         offset = len(os.path.commonprefix([old_snippet or "", snippet]))
-    else:
-        offset = text.find(anchor or next(iter(current["deal_signals"]), ""))
+    elif offset is None:
+        offset = text.find(next(iter(current["deal_signals"]), ""))
     start = max(0, min(offset - 45, len(text) - 140))
     return {
         "previous_available": "review_fields" in prev,
