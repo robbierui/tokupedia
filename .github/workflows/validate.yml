@@ -11,6 +11,28 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test:publication
+
+  guide-checks:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # PRのマージコミットと両親（ベースとPR先端）を取得
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: ガイド別「要確認」件数
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          GUIDE_CHECK_MAX: ${{ vars.GUIDE_CHECK_MAX }}
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/base" "$BASE_SHA"
+          python3 tools/count_guide_checks.py --base-dir "$RUNNER_TEMP/base"
+
   validate:
     runs-on: ubuntu-latest
     steps:
