@@ -61,12 +61,12 @@ prices:
     source_url: "https://www.softbank.jp/internet/sbhikari/price/"
     verified_at: "2026-12-31"
   - brand: "NURO光"
-    plan: "要確認（公式ページ間で月額口径が不一致）"
+    plan: "NURO光(H)/(M) 2.5ギガ 3年自動更新（2026-09-01以降申込）"
     category: hikari
-    monthly_jpy: null
-    conditions: "契約36ヶ月、工事55000円（36回分割）、解約金3643/2653円は確認済み。月額は確定値として扱わない"
-    source_url: "https://www.nuro.jp/hikari/"
-    verified_at: "2026-12-31"
+    monthly_jpy: "戸建(H)5720 / マンション(M)4730（ホームゲートウェイ550込）"
+    conditions: "契約36ヶ月・3年単位自動更新、工事55000円（36回分割・同額割引で実質無料、36ヶ月未満解約は残債一括）、契約事務手数料6050円、解約金(H)3643円/(M)2653円（満了月含む3ヶ月間は無料）。10ギガは(H)6600円/(M)6270円"
+    source_url: "https://www.nuro.jp/hikari/house/price/"
+    verified_at: "2027-01-01"
   - brand: "楽天ひかり"
     plan: "2年自動更新"
     category: hikari
