@@ -59,6 +59,16 @@ npm run build     # 静的サイトをビルドし、検索索引も生成（app
 npm run validate  # データ検証（tools/validate.py）
 ```
 
+### ガイドの「要確認」件数
+
+`python3 tools/count_guide_checks.py` で `content/guides/*.md` 全文の「要確認」を出現回数で集計します。
+`--base-dir <比較元のリポジトリのパス>` を付けるとガイド別の差分も表示します。
+
+PR の validate サマリにはベースとマージ後の件数が並び、増加したガイドごとに警告が出ます。
+既定は警告のみです。合計の上限を設けるには GitHub Actions のリポジトリ変数
+`GUIDE_CHECK_MAX` に非負整数を設定します。全件解消後に `0` にすると、1件以上で
+`guide-checks` が失敗します。ローカルでは `--max-count 0` で同じ判定を試せます。
+
 ## ライセンス
 
 - コード: MIT（`LICENSE`）
