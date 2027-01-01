@@ -1,7 +1,7 @@
 name: archive-expired
 on:
   schedule:
-    - cron: "30 15 * * *" # JST 00:30
+    - cron: "41 15 * * *" # JST 00:41
   workflow_dispatch:
 permissions:
   contents: write

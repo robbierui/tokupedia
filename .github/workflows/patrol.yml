@@ -1,7 +1,7 @@
 name: patrol
 on:
   schedule:
-    - cron: "0 23 * * *" # JST 08:00
+    - cron: "23 22 * * *" # JST 07:23 (avoid top-of-hour schedule congestion; 2027-01-01 08:00 run was delayed/dropped)
   workflow_dispatch:
 permissions:
   contents: write
