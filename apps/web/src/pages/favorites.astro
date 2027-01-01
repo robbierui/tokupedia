@@ -1,11 +1,23 @@
 ---
 import Base from "../layouts/Base.astro";
+import { getDeals } from "../lib/data";
+
+const timing = Object.fromEntries(getDeals().map((deal) => {
+  const deadlines = deal.deadlines
+    .filter((dl) => dl.kind !== "grant")
+    .map((dl) => Date.parse(dl.at))
+    .filter(Number.isFinite);
+  const end = deal.end_at ? Date.parse(deal.end_at) : null;
+  if (end != null && Number.isFinite(end)) deadlines.push(end);
+  deadlines.sort((a, b) => a - b);
+  return [deal.id, { end, deadlines, archived: deal.status === "archived" }];
+}));
 ---
 
 <Base title="お気に入り" description="星マークを付けたお得情報と攻略ガイドの一覧。" current="favorites" noIndex>
   <h1>お気に入り</h1>
-  <p class="lead">星マークを付けた情報の一覧です。この端末のブラウザ内にだけ保存されます。</p>
-  <ul class="card-list" id="fav-list"></ul>
+  <p class="lead">星マークを付けた情報の一覧です。ログインすると他の端末と同期できます。</p>
+  <ul class="card-list" id="fav-list" data-timing={JSON.stringify(timing)}></ul>
   <p class="empty-note" id="fav-empty" hidden>
     まだお気に入りはありません。<a href="/deals/">お得情報</a>や<a href="/guides/">攻略ガイド</a>の星マークから追加できます。
   </p>
@@ -15,24 +27,47 @@ import Base from "../layouts/Base.astro";
       var KEY = "tokupedia:favorites:v1";
       var listEl = document.getElementById("fav-list");
       var emptyEl = document.getElementById("fav-empty");
+      var timing = JSON.parse(listEl.dataset.timing);
+      function showDeadline(article, meta, deal, now) {
+        var badge = document.createElement("span");
+        if (deal.archived || (deal.end != null && deal.end < now)) {
+          article.classList.add("is-ended");
+          badge.className = "badge ended";
+          badge.textContent = deal.archived ? "アーカイブ" : "期限切れ";
+        } else {
+          var next = deal.deadlines.find(function (at) { return at >= now; });
+          if (next == null) return;
+          var days = Math.ceil((next - now) / 86400000);
+          if (days > 7) return;
+          badge.className = "deadline-pill soon";
+          badge.textContent = "締切まであと" + days + "日";
+        }
+        meta.appendChild(badge);
+      }
       function load() {
         try { return JSON.parse(localStorage.getItem(KEY)) || []; }
         catch (e) { return []; }
       }
       function render() {
         var favs = load();
+        var now = Date.now();
         listEl.innerHTML = "";
         emptyEl.hidden = favs.length !== 0;
         favs.forEach(function (fav) {
           var li = document.createElement("li");
           var article = document.createElement("article");
           article.className = "card";
+          var body = document.createElement("div");
+          body.className = "card-body";
           var meta = document.createElement("div");
           meta.className = "meta";
           var badge = document.createElement("span");
           badge.className = "badge plain";
           badge.textContent = fav.type === "guide" ? "攻略ガイド" : "お得情報";
           meta.appendChild(badge);
+          if (fav.type === "deal" && Object.prototype.hasOwnProperty.call(timing, fav.id)) {
+            showDeadline(article, meta, timing[fav.id], now);
+          }
           var h3 = document.createElement("h3");
           var a = document.createElement("a");
           a.href = fav.url;
@@ -48,15 +83,23 @@ import Base from "../layouts/Base.astro";
           btn.setAttribute("aria-pressed", "true");
           btn.setAttribute("aria-label", "お気に入りから外す");
           btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"></path></svg>';
-          article.appendChild(meta);
-          article.appendChild(h3);
+          body.appendChild(meta);
+          body.appendChild(h3);
+          article.appendChild(body);
           article.appendChild(btn);
           li.appendChild(article);
           listEl.appendChild(li);
         });
       }
       document.addEventListener("tokupedia:favorites-changed", render);
+      window.addEventListener("pageshow", function (event) {
+        if (event.persisted) render();
+      });
       render();
     })();
   </script>
 </Base>
+
+<style>
+  #fav-list :global(.meta) { padding-right: 36px; }
+</style>
