@@ -1,0 +1,78 @@
+# 引っ越し・賃貸初期費用ガイドの易変数字（上限ルール・期限・手数料率等）
+# 数字は公式サイトで確認し、確認日と出典URLを必ず記録する。制度・条件は変わるため定期再確認。
+schema_version: 1
+verified_at: "2027-01-01"
+stale_after_days: 180
+items:
+  - key: chukai_tesuryo_jougen
+    label: "賃貸仲介手数料（媒介報酬）の上限"
+    value: "宅地建物取引業法46条に基づく告示で上限が定められる。貸主・借主の合計額（税込）は1か月分の賃料×1.1倍以内。居住用建物では依頼者の一方から受ける額（税込）は1か月分の賃料×0.55倍以内が原則で、仲介の依頼を受けるに当たって当該依頼者の承諾を得ている場合はこの原則の例外となる（合計上限は変わらない）"
+    conditions: "上限は定価ではない。長期の空家等の特例では合計上限が賃料×2.2倍になる場合があるが、借主負担の上限は通常どおり。承諾は依頼を受ける時点で得ておく必要がある（国交省の解釈・運用の考え方）"
+    source_url: "https://www.mlit.go.jp/totikensangyo/const/1_6_bf_000013.html"
+    verified_at: "2027-01-01"
+  - key: shikikin_henkan_minpo
+    label: "敷金の返還と原状回復義務（民法）"
+    value: "民法622条の2: 賃貸借が終了し賃貸物の返還を受けたとき、賃貸人は敷金から賃借人の債務額を控除した残額を返還しなければならない。賃借人は敷金を賃料に充てるよう請求できない。民法621条: 原状回復義務の対象は通常の使用・収益による損耗と経年変化を除いた損傷で、賃借人の責めに帰することができない事由によるものも除く"
+    conditions: "2020年4月施行の改正民法で明文化。特約がある場合は契約内容と説明・合意の状況による"
+    source_url: "https://laws.e-gov.go.jp/law/129AC0000000089"
+    verified_at: "2027-01-01"
+  - key: genjo_kaifuku_guideline
+    label: "原状回復ガイドラインの負担区分と耐用年数"
+    value: "国土交通省「原状回復をめぐるトラブルとガイドライン」（再改訂版、2011年8月）: 経年変化・通常損耗は貸主負担、故意・過失・善管注意義務違反等は借主負担が一般原則。借主負担の場合も経過年数を考慮し、クロス・カーペット等は耐用年数6年で残存価値1円となる直線で負担割合を算定する考え方が示されている"
+    conditions: "ガイドラインに法的拘束力はなく、一般的な基準。契約に特約がある場合はその内容・説明・合意が問題になる"
+    source_url: "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000020.html"
+    verified_at: "2027-01-01"
+  - key: kagi_kokan_futan
+    label: "鍵の取替え費用の負担（ガイドライン）"
+    value: "破損・鍵紛失のない場合の鍵の取替えは、入居者の入れ替わりによる物件管理上の問題であり、貸主の負担とすることが妥当と整理されている。鍵の紛失・不適切な使用による破損の場合は借主負担"
+    conditions: "実務では入居時鍵交換を借主負担とする契約も多い。契約書の定めを確認し、負担の見直しや他費用との調整を交渉する余地がある"
+    source_url: "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000020.html"
+    verified_at: "2027-01-01"
+  - key: hikkoshi_yakkan_kaiyaku
+    label: "標準引越運送約款の解約・延期手数料"
+    value: "申込者の都合による解約・延期手数料の上限は、受取日の前々日が運賃及び料金の20%以内、前日30%以内、当日50%以内。それより前はかからない（2018年6月1日施行の改正）"
+    conditions: "業者が受取日の3日前までに見積書記載内容の変更有無等を確認しなかった場合は請求しない扱い。すでに着手した附帯サービスの費用は別途精算される場合がある。独自約款の事業者では異なる場合がある"
+    source_url: "https://www.mlit.go.jp/jidosha/jidosha_tk4_000033.html"
+    verified_at: "2027-01-01"
+  - key: hikkoshi_hanboki
+    label: "引越しの繁忙期"
+    value: "引越しは3月から4月にかけて依頼が集中し、3月の引越件数は通常月の約2倍。国土交通省は引越時期の分散を呼びかけている"
+    conditions: "繁忙期は価格が上がりやすく予約も取りにくい。日程をずらせる場合は混雑時期を避けることが有効"
+    source_url: "https://wwwtb.mlit.go.jp/hokkaido/content/000334251.pdf"
+    verified_at: "2027-01-01"
+  - key: tennyu_tenshutsu_todoke
+    label: "転出届・転入届・転居届の期限"
+    value: "住民基本台帳法: 転入届は転入をした日から14日以内（22条）、転居届は転居をした日から14日以内（23条）、転出届はあらかじめ届け出る（24条）。正当な理由なく届出をしない場合や虚偽の届出は5万円以下の過料（52条）"
+    conditions: "マイナンバーカードの住所変更は転入・転居届と併せて市区町村窓口で行う。受付方法・必要書類は自治体により異なる"
+    source_url: "https://laws.e-gov.go.jp/law/342AC0000000081"
+    verified_at: "2027-01-01"
+  - key: kokuho_todoke
+    label: "国民健康保険の資格取得届出期限"
+    value: "国民健康保険法施行規則2条: 都道府県の区域内に住所を有するに至ったため被保険者の資格を取得した者がいる場合、世帯主は14日以内に届書を住所地の市町村に提出しなければならない"
+    conditions: "会社員等の被用者保険加入者は対象外。転出時の脱退手続きも旧住所の市区町村で確認する"
+    source_url: "https://elaws.e-gov.go.jp/document?lawid=333M50000100053_20241202_506M60000100119"
+    verified_at: "2027-01-01"
+  - key: kuruma_henko_toroku
+    label: "自動車の変更登録期限"
+    value: "道路運送車両法12条: 所有者の住所等に変更があったときは、その事由があった日から15日以内に変更登録の申請をしなければならない"
+    conditions: "軽自動車は軽自動車検査協会、車庫証明は警察署で別途手続き。保管場所の変更も届出が必要"
+    source_url: "https://elaws.e-gov.go.jp/api/1/articles;lawId=326AC0000000185;article=12"
+    verified_at: "2027-01-01"
+  - key: menkyo_jusho_henko
+    label: "運転免許証の記載事項変更"
+    value: "道路交通法94条1項: 免許証の記載事項（住所等）に変更を生じたときは、速やかに住所地を管轄する公安委員会に届け出て、免許証に変更事項の記載を受けなければならない"
+    conditions: "窓口は運転免許センター・試験場や一部の警察署。届出をしない場合は罰則の対象になり得る"
+    source_url: "https://elaws.e-gov.go.jp/api/1/articles;lawId=335AC0000000105;article=94"
+    verified_at: "2027-01-01"
+  - key: yubin_tenso
+    label: "郵便の転送サービス"
+    value: "転居届を提出すると、1年間、旧住所あての郵便物等を新住所に無料で転送する。転送期間は届出日から1年間で、更新には再度の転居届が必要"
+    conditions: "申込みは郵便局窓口・ポスト投函・e転居（Web・アプリ）。転送不要郵便物は転送されず差出人に返還される"
+    source_url: "https://post.japanpost.jp/question/100.html"
+    verified_at: "2027-01-01"
+  - key: shohisha_hotline_188
+    label: "消費者ホットライン188"
+    value: "全国共通の電話番号188（いやや）で最寄りの消費生活センター等につながり、消費者トラブルの相談ができる"
+    conditions: "賃貸の費用請求や原状回復精算に納得できない場合の相談先の一つ。契約書・見積書・精算明細を手元に用意する"
+    source_url: "https://gov-online.go.jp/article/201807/entry-8222.html"
+    verified_at: "2027-01-01"
