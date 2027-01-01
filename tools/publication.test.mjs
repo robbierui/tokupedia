@@ -3,7 +3,7 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { build } from "astro";
+import { execFileSync } from "node:child_process";
 import worker from "../apps/mcp/src/index.js";
 import { dealState } from "../packages/core/src/publication.ts";
 
@@ -30,23 +30,22 @@ const deals = [
   ...fields,
 }));
 
-test("static API, listing, Pagefind markup and ICS share the public set", async (t) => {
+test("static API, listing, Pagefind markup and ICS share the public set", (t) => {
   const root = mkdtempSync(join(tmpdir(), "publication-"));
   const outDir = join(root, "dist");
   const read = (file) => readFileSync(join(outDir, file), "utf8");
-  const original = process.env.TOKUPEDIA_ROOT;
-  t.after(() => {
-    if (original == null) delete process.env.TOKUPEDIA_ROOT;
-    else process.env.TOKUPEDIA_ROOT = original;
-    rmSync(root, { recursive: true, force: true });
+  // Isolate Astro's module cache and data root for each build.
+  const build = () => execFileSync("astro", ["build", "--outDir", outDir], {
+    cwd: "apps/web",
+    env: { ...process.env, TOKUPEDIA_ROOT: root },
   });
+  t.after(() => rmSync(root, { recursive: true, force: true }));
   mkdirSync(join(root, "data/deals"), { recursive: true });
   mkdirSync(join(root, "content/guides"), { recursive: true });
   for (const deal of deals) {
     writeFileSync(join(root, "data/deals", deal.id + ".yaml"), JSON.stringify(deal));
   }
-  process.env.TOKUPEDIA_ROOT = root;
-  await build({ root: "./apps/web", outDir, logLevel: "silent" });
+  build();
   const api = JSON.parse(read("api/deals.json"));
   assert.equal(api.count, 1);
   assert.deepEqual(api.deals.map((d) => d.id), ["deal-live"]);
@@ -57,8 +56,16 @@ test("static API, listing, Pagefind markup and ICS share the public set", async 
     assert.match(body, /deal-live/);
     assert.doesNotMatch(body, /deal-(expired|archived|review)/);
   }
+  assert.match(read("api/calendar.ics"), /METHOD:PUBLISH/);
   assert.match(read("deals/live/index.html"), /data-pagefind-body/);
   assert.doesNotMatch(read("deals/expired/index.html"), /data-pagefind-body/);
+
+  // Only an undated deal remains. Empty downloads still need a component.
+  writeFileSync(join(root, "data/deals/deal-live.yaml"), JSON.stringify({ ...deals[0], deadlines: [] }));
+  build();
+  const empty = read("api/calendar.ics");
+  assert.match(empty, /BEGIN:VTIMEZONE/);
+  assert.doesNotMatch(empty, /BEGIN:VEVENT|METHOD:PUBLISH/);
 });
 
 test("all MCP deal tools recheck cached active records, even with a future grant", async (t) => {

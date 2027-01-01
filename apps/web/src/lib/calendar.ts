@@ -39,18 +39,22 @@ function foldLine(line: string): string {
 export function calendarResponse(category?: CategoryId): Response {
   const stamp = icsTime(new Date());
   const name = category ? `トクペディア ${categoryLabel(category)}` : "トクペディア 締切カレンダー";
+  const events = calendarEvents().filter((e) =>
+    (!category || e.deal.category === category) && Number.isFinite(Date.parse(e.at))
+  );
+  const publish = !category && events.length > 0;
   const lines: string[] = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
     "PRODID:-//Tokupedia//tokupedia//JA",
     "CALSCALE:GREGORIAN",
     // Category subscriptions are calendar snapshots, not iTIP scheduling messages.
-    ...(category ? [] : ["METHOD:PUBLISH"]),
+    ...(publish ? ["METHOD:PUBLISH"] : []),
     `X-WR-CALNAME:${escapeText(name)}`,
     "X-WR-TIMEZONE:Asia/Tokyo",
   ];
   // RFC 5545 requires a component even when the feed has no events.
-  if (category) {
+  if (!publish) {
     lines.push(
       "BEGIN:VTIMEZONE",
       "TZID:Asia/Tokyo",
@@ -63,10 +67,8 @@ export function calendarResponse(category?: CategoryId): Response {
       "END:VTIMEZONE",
     );
   }
-  for (const e of calendarEvents()) {
-    if (category && e.deal.category !== category) continue;
+  for (const e of events) {
     const start = new Date(e.at);
-    if (Number.isNaN(start.getTime())) continue;
     const end = new Date(start.getTime() + 3_600_000);
     const url = `${SITE_URL}${dealUrl(e.deal)}`;
     lines.push(
