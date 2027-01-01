@@ -82,6 +82,41 @@ export interface Deal extends BaseContent {
   verification_due_at?: string;
 }
 
+/** Date-only window in JST. The end date is inclusive (23:59:59). */
+export interface SeasonalWindow {
+  start: string; // YYYY-MM-DD
+  end: string; // YYYY-MM-DD
+}
+
+/** certain = 日程確定 / estimated = 過去年の傾向からの見込み */
+export type SeasonalCertainty = "certain" | "estimated";
+
+/** A shopping season (初売り・楽天スーパーSALE・ふるさと納税の駆け込み etc.). */
+export interface SeasonalEvent {
+  id: string;
+  title_ja: string;
+  summary_ja: string;
+  window: SeasonalWindow;
+  /** Days before the window opens when the event enters the lead (予告) phase. */
+  lead_days: number;
+  certainty: SeasonalCertainty;
+  categories: CategoryId[];
+  /** Canonical deal tags (deal-tags.json); defaults for 予告 drafts. */
+  tags: string[];
+  /** data/sources.yaml ids promoted to the hot tier while the window is open. */
+  sources: string[];
+  draft_ids?: string[];
+  notes_ja?: string[];
+}
+
+export interface SeasonalCalendar {
+  schema_version: number;
+  events: SeasonalEvent[];
+}
+
+/** upcoming = 開催前 / lead = 予告期間 / active = 窗口期内 / ended = 終了 */
+export type SeasonalPhase = "upcoming" | "lead" | "active" | "ended";
+
 export interface Guide extends BaseContent {
   type: "guide";
   status: GuideStatus;

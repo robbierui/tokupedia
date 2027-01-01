@@ -5,6 +5,7 @@ import GuideCard from "../components/GuideCard.astro";
 import ShareButtons from "../components/ShareButtons.astro";
 import {
   DEADLINE_KIND_LABEL,
+  SEASONAL_PHASE_LABEL,
   categoriesWithDeals,
   categoryVisual,
   dealUrl,
@@ -12,6 +13,7 @@ import {
   getDeals,
   getFlashDeals,
   getGuides,
+  getOpenSeasonalEvents,
   guideUrl,
   upcomingEvents,
   valueRangeLabel,
@@ -27,6 +29,7 @@ const ranking = [...active]
   .slice(0, 5);
 const soon = upcomingEvents(5);
 const cats = categoriesWithDeals();
+const seasonal = getOpenSeasonalEvents(3);
 ---
 
 <Base title="トクペディア" current="home">
@@ -134,6 +137,25 @@ const cats = categoriesWithDeals();
             ))}
           </ol>
           <a class="more-link" href="/calendar/">カレンダーで一覧 →</a>
+        </div>
+      )}
+
+      {seasonal.length > 0 && (
+        <div class="side-box">
+          <h2>🗓 季節イベント</h2>
+          <ul class="rank-list">
+            {seasonal.map((s) => (
+              <li>
+                <span>
+                  <a href="/calendar/#seasonal">{s.event.title_ja}</a>
+                  <span class="sub">
+                    {fmtDate(s.event.window.start)}〜{fmtDate(s.event.window.end)} ・ {SEASONAL_PHASE_LABEL[s.phase]}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <a class="more-link" href="/calendar/#seasonal">季節イベントを一覧で見る →</a>
         </div>
       )}
 

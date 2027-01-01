@@ -7,8 +7,8 @@
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { parse as parseYaml } from "yaml";
-import type { Deal, Guide } from "./types";
-import { dealStatus } from "./types";
+import type { Deal, Guide, SeasonalCalendar } from "./types";
+import { SCHEMA_VERSION, dealStatus } from "./types";
 import vocabulary from "./deal-tags.json";
 
 export interface GuideDoc {
@@ -78,6 +78,22 @@ export function loadGuides(root: string = findRepoRoot()): GuideDoc[] {
         slug: f.replace(/\.md$/, ""),
       };
     });
+}
+
+const SEASONAL_FILE = "events_calendar.yml";
+
+/**
+ * Seasonal windows from data/events_calendar.yml. Build roots (tests, isolated
+ * checkouts) may not ship the file: treat it as "no seasonal events" there.
+ */
+export function loadSeasonalCalendar(root: string = findRepoRoot()): SeasonalCalendar {
+  const path = join(root, "data", SEASONAL_FILE);
+  if (!existsSync(path)) return { schema_version: SCHEMA_VERSION, events: [] };
+  const data = parseYaml(readFileSync(path, "utf-8")) as SeasonalCalendar | null;
+  if (!data || !Array.isArray(data.events)) {
+    throw new Error(`${SEASONAL_FILE}: events must be a list`);
+  }
+  return { schema_version: data.schema_version ?? SCHEMA_VERSION, events: data.events };
 }
 
 const GRADE_ORDER: Record<string, number> = { S: 0, A: 1, B: 2, C: 3 };

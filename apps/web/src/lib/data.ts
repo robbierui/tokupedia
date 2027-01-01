@@ -5,20 +5,25 @@
  */
 import {
   CATEGORIES,
+  SEASONAL_PHASE_LABEL,
   dealState,
   loadDeals,
   loadGuides,
+  loadSeasonalCalendar,
+  seasonalStates,
   slugOf,
   sortDeals,
   type CategoryId,
   type Deal,
   type DealStatus,
   type Guide,
+  type SeasonalEvent,
+  type SeasonalState,
 } from "@tokupedia/core";
 
 export const SITE_URL = "https://tokupedia.pages.dev";
-export { CATEGORIES, slugOf };
-export type { CategoryId, Deal, DealStatus, Guide };
+export { CATEGORIES, SEASONAL_PHASE_LABEL, slugOf };
+export type { CategoryId, Deal, DealStatus, Guide, SeasonalEvent, SeasonalState };
 
 type Raw = Record<string, any>;
 
@@ -91,6 +96,20 @@ export function getAllDeals(): EvaluatedDeal[] {
 export function getDeals(): EvaluatedDeal[] {
   dealsCache ??= getAllDeals().filter((deal) => deal.is_public);
   return dealsCache;
+}
+
+let seasonalCache: SeasonalState[] | undefined;
+
+/** Seasonal windows (data/events_calendar.yml): running first, then next up. */
+export function getSeasonalEvents(): SeasonalState[] {
+  seasonalCache ??= seasonalStates(loadSeasonalCalendar().events, dealsAsOf);
+  return seasonalCache;
+}
+
+/** Running or about to start (lead/予告 included); ended windows are dropped. */
+export function getOpenSeasonalEvents(limit = 0): SeasonalState[] {
+  const open = getSeasonalEvents().filter((s) => s.phase !== "ended");
+  return limit > 0 ? open.slice(0, limit) : open;
 }
 
 /**

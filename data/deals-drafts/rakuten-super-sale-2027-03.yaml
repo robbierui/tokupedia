@@ -1,0 +1,46 @@
+schema_version: 1
+id: deal-rakuten-super-sale-2027-03
+type: deal
+status: draft
+event_id: event-2027-rakuten-super-sale-mar
+title_ja: "【予告・未確認】楽天スーパーSALE（2027年3月）"
+summary_ja: "楽天市場の大型セール。エントリー期間と購入期間が分かれ、期間中はポイント倍率アップと半額クーポンが配布される（日程・倍率は公式発表待ち）"
+category: shopping-food
+tags: ["ネットショッピング", "ポイント", "割引"]
+merchant: "楽天市場"
+grade: B
+value_min_jpy: null
+value_max_jpy: null
+required_spend_jpy: null
+certainty: estimated
+start_at: "2027-03-04T00:00:00+09:00"
+end_at: "2027-03-11T23:59:59+09:00"
+deadlines:
+- kind: entry
+  at: "2027-03-09T23:59:59+09:00"
+  label_ja: "エントリー期限（予定）"
+- kind: purchase
+  at: "2027-03-11T23:59:59+09:00"
+  label_ja: "購入期限（予定）"
+region: "全国"
+eligibility:
+- "楽天会員で、購入前にエントリーする方"
+- "ポイント倍率アップは上限ポイント数と対象商品の条件がある"
+eligibility_structured:
+  region_codes: [JP]
+  new_customer_only: false
+  requires: []
+  household: null
+steps:
+- "公式のセールページで開催日程とエントリー期間を確認する"
+- "エントリーしてから対象商品を買い物かごに入れる"
+- "クーポンの利用条件とポイント上限を確認する"
+risk_notes:
+- "日程は未発表の見込み。公式発表後に日時と確認日を入れてから公開する"
+- "エントリー前の買い物は倍率アップの対象外。付与は数週間後になる"
+source_urls:
+- "https://event.rakuten.co.jp/"
+verification_status: pending
+created_at: "2027-01-01T05:30:00+09:00"
+updated_at: "2027-01-01T05:30:00+09:00"
+related_ids: []
