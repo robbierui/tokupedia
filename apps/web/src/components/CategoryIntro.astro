@@ -1,0 +1,51 @@
+---
+import { CATEGORIES, categoryVisual } from "../lib/data";
+import { CATEGORY_INTRO } from "../lib/category-intro";
+
+// All intros are rendered (SEO-visible); the script shows the selected one.
+const intros = CATEGORIES.map((c) => ({
+  id: c.id,
+  label: `${categoryVisual(c.id).emoji} ${c.label_ja}`,
+  text: CATEGORY_INTRO[c.id],
+}));
+---
+
+<section id="category-intro" class="category-intro" aria-live="polite" hidden>
+  {intros.map((intro) => (
+    <div data-cat-intro={intro.id} hidden>
+      <h2>{intro.label}</h2>
+      <p>{intro.text}</p>
+    </div>
+  ))}
+</section>
+
+<script>
+  const section = document.getElementById("category-intro");
+  const blocks = Array.from(document.querySelectorAll<HTMLElement>("[data-cat-intro]"));
+  function show(cat: string | null) {
+    let any = false;
+    for (const block of blocks) {
+      const match = block.dataset.catIntro === cat;
+      block.hidden = !match;
+      if (match) any = true;
+    }
+    if (section) section.hidden = !any;
+  }
+  show(new URLSearchParams(location.search).get("cat"));
+  document.addEventListener("click", (ev) => {
+    const chip = (ev.target as HTMLElement).closest<HTMLElement>("[data-filter]");
+    if (chip) show(chip.dataset.filter ?? null);
+  });
+</script>
+
+<style>
+  .category-intro {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 4px 16px 12px;
+    margin: 0 0 14px;
+  }
+  .category-intro h2 { margin-top: 12px; }
+  .category-intro p { margin: 0; color: var(--body); line-height: 1.8; font-size: 0.94rem; }
+</style>

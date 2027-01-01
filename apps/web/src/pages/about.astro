@@ -1,0 +1,84 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="About Tokupedia"
+  description="Tokupedia is a non-profit, open-source site of curated deals and evergreen life guides for people living in Japan. No ads, no affiliate links; checked against official sources."
+  current="about"
+>
+  <h1>About Tokupedia</h1>
+  <p class="lead">A non-profit, open-source guide to deals and everyday life in Japan.</p>
+
+  <div class="prose">
+    <h2>What it is</h2>
+    <p>
+      Tokupedia is a non-profit, open-source website for people living in Japan. It publishes two
+      kinds of practical information in Japanese: curated deals that are available now or recur
+      regularly, and evergreen life guides that explain how common systems, procedures, and
+      services work. Every deal and guide is checked against official sources, and pages link to
+      the source material so readers can confirm details themselves. Tokupedia has no ads and no
+      affiliate links. The same public data is also available through a
+      <a href="/api/deals.json">static JSON API</a> and an <a href="/mcp/">MCP server</a>, so
+      personal AI assistants can read it and match deals to the people they assist.
+    </p>
+
+    <h2>Why it exists</h2>
+    <p>
+      Life in Japan involves many systems that are documented, but not always in one place or in
+      plain language. Deals circulate quickly on social media with missing conditions. Guides go
+      stale after a rule changes. Tokupedia exists to provide a calmer reference: information that
+      is specific, sourced, and maintained. We do not try to publish everything. We prioritize
+      listings with clear eligibility, deadlines, regions, and official terms, and guides that
+      answer common questions without unnecessary detail. Because there is no advertising or
+      affiliate revenue, there is no incentive to rank a deal higher or push a product. Because
+      the project is open source, the public can inspect how it works, reuse the data, and report
+      corrections.
+    </p>
+
+    <h2>How verification works</h2>
+    <p>
+      Each entry is checked against an official source: a government ministry or municipal office,
+      a utility, a bank, a retailer, or the service operator responsible for the offer. We record
+      the source URL, the date checked, and the key conditions. For deals, that usually means
+      price, eligibility, region, deadline, and exclusions. For guides, it means the legal or
+      administrative basis and the steps a resident needs to take. Verification is a process, not
+      a guarantee. Official pages change, campaigns end early, and local offices may apply rules
+      differently. When a source is unavailable or ambiguous, we say so rather than filling gaps
+      with guesses. We label uncertainty, link to primary sources, and correct errors when they
+      are reported. A listing on Tokupedia should never replace the official terms.
+    </p>
+
+    <h2>For AI assistants</h2>
+    <p>
+      Tokupedia is designed to be read by both people and software. The static JSON API exposes
+      public data as files that can be cached, diffed, and versioned without a live backend. The
+      MCP server exposes the same data to personal AI assistants that support the Model Context
+      Protocol, with four read-only tools for searching deals, matching a coarse profile, reading
+      guides, and listing upcoming deadlines. Assistants should show the source link, last-checked
+      date, and conditions before recommending action. Tokupedia does not need to know who the user
+      is; the data is public, and matching uses coarse tags only — no personal information. See the
+      <a href="/mcp/">MCP server page</a> and <a href="/llms.txt">llms.txt</a> for details.
+    </p>
+
+    <h2>Open source &amp; license</h2>
+    <p>
+      The code behind Tokupedia is released under the MIT License. Written content and curated data
+      are released under Creative Commons Attribution 4.0 International (CC BY 4.0), unless a page
+      says otherwise. You may reuse and adapt the material with attribution, a link to the license,
+      and an indication of changes. The source is on
+      <a href="https://github.com/robbierui/tokupedia" rel="noopener">GitHub</a>; corrections with
+      official source links are welcome. Tokupedia is non-profit and does not accept paid
+      placement, advertising, or affiliate arrangements.
+    </p>
+
+    <h2>Disclaimer</h2>
+    <p>
+      Tokupedia is for general information only. It is not legal, financial, tax, medical,
+      immigration, or other professional advice. Deals, prices, eligibility rules, and
+      administrative procedures change. Always confirm details with the official source before
+      applying, paying, or making a decision. Nothing on Tokupedia is a promise that you qualify
+      for a deal or that a procedure will work in your case.
+    </p>
+  </div>
+</Base>

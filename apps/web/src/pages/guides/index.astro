@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import GuideCard from "../../components/GuideCard.astro";
+import CategoryIntro from "../../components/CategoryIntro.astro";
 import { CATEGORIES, categoryVisual, getGuides, relatedInCategory } from "../../lib/data";
 
 const guides = getGuides();
@@ -16,6 +17,7 @@ const dealShelves = present
 <Base title="攻略ガイド" description="決済手段の選び方、チャージ路線図、ポイント交換など、いつでも使える定番の攻略ガイド。" current="guides">
   <h1>攻略ガイド</h1>
   <p class="lead">期限に追われない、長く使える定番コンテンツです。</p>
+  <CategoryIntro />
 
   <ul class="chips" id="category-chips" aria-label="カテゴリで絞り込む">
     <li><button type="button" class="chip" data-filter="all" aria-pressed="true">すべて<span class="count">{guides.length}本</span></button></li>

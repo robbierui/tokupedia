@@ -14,7 +14,9 @@ interface Props {
     | "home"
     | "privacy"
     | "mcp"
-    | "changelog";
+    | "changelog"
+    | "glossary"
+    | "about";
   /** Exclude this page from the Pagefind index (search/favorites). */
   noIndex?: boolean;
   /** Emit <meta name="robots" content="noindex,follow"> (high-risk guides). */
@@ -119,6 +121,8 @@ const article = articleSection && {
           <a href="/search/">検索</a>
           <a href="/favorites/">お気に入り</a>
           <a href="/rss.xml">RSS</a>
+          <a href="/glossary/">用語集</a>
+          <a href="/about/">About</a>
           <a href="/changelog/">更新履歴</a>
           <a href="/privacy/">プライバシーポリシー</a>
           <a href="/api/deals.json">JSON API</a>

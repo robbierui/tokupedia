@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import DealCard from "../../components/DealCard.astro";
+import CategoryIntro from "../../components/CategoryIntro.astro";
 import {
   CATEGORIES,
   CERTAINTY_BADGE,
@@ -26,6 +27,7 @@ const guideShelves = activeCats
 <Base title="お得情報" description="期限のあるキャンペーン・特典・セール情報を、対象条件・注意点・確認日つきで整理。" current="deals">
   <h1>お得情報</h1>
   <p class="lead">掲載中のお得情報をカテゴリや条件で絞り込めます。</p>
+  <CategoryIntro />
 
   {flash.length > 0 && (
     <section class="flash-section" id="flash" aria-labelledby="flash-title" data-pagefind-ignore>

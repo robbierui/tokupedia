@@ -1,0 +1,45 @@
+---
+import type { GuideFaq } from "../lib/guide-faq";
+
+interface Props { faqs: GuideFaq[] }
+const { faqs } = Astro.props;
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+---
+
+{faqs.length > 0 && (
+  <section class="guide-faq" aria-labelledby="guide-faq-title">
+    <h2 id="guide-faq-title">よくある質問</h2>
+    {faqs.map((f) => (
+      <details class="faq-item">
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(faqJsonLd).replace(/</g, "\\u003c")}
+    />
+  </section>
+)}
+
+<style>
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    margin: 0 0 8px;
+  }
+  .faq-item summary { font-weight: 700; cursor: pointer; line-height: 1.6; }
+  .faq-item p { margin: 8px 0 2px; color: var(--body); line-height: 1.8; font-size: 0.94rem; }
+</style>

@@ -5,6 +5,8 @@ import FavButton from "../../components/FavButton.astro";
 import Comments from "../../components/Comments.astro";
 import RelatedList from "../../components/RelatedList.astro";
 import ShareButtons from "../../components/ShareButtons.astro";
+import GuideFaq from "../../components/GuideFaq.astro";
+import { GUIDE_FAQ } from "../../lib/guide-faq";
 import {
   categoryLabel,
   correctionUrl,
@@ -50,6 +52,7 @@ const html = rendered.replace(/<h2>([\s\S]*?)<\/h2>/g, (_m, inner: string) => {
   return `<h2 id="${slugify(text)}">${inner}</h2>`;
 });
 
+const faqs = GUIDE_FAQ[guide.id.replace(/^guide-/, "")] ?? [];
 const relatedGuides = dynamicRelated(guide, 3, { types: ["guide"] });
 const relatedDeals = dynamicRelated(guide, 3, { types: ["deal"] });
 const unverifiedCount = (body.match(/要確認/g) ?? []).length;
@@ -118,6 +121,7 @@ const hostOf = (u: string) => {
       {guide.tags.map((t) => <a class="badge plain" href={`/search/?q=${encodeURIComponent(t)}`}>{t}</a>)}
     </p>
   )}
+  <GuideFaq faqs={faqs} />
   <RelatedList items={relatedGuides} title="関連ガイド" />
   <RelatedList items={relatedDeals} title="関連お得情報" />
 

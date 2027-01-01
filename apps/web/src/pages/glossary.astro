@@ -1,0 +1,64 @@
+---
+import Base from "../layouts/Base.astro";
+import { CATEGORIES, categoryVisual } from "../lib/data";
+import { GLOSSARY } from "../lib/glossary";
+
+const groups = CATEGORIES.map((category) => ({
+  category,
+  terms: GLOSSARY.filter((t) => t.category === category.id).sort((a, b) =>
+    a.reading.localeCompare(b.reading, "ja"),
+  ),
+})).filter((g) => g.terms.length > 0);
+---
+
+<Base
+  title="用語集"
+  description="ポイ活・お金・通信・住まいなど、日本の暮らしのお得情報でよく出てくる用語をカテゴリ別に解説。"
+  current="glossary"
+>
+  <h1>用語集</h1>
+  <p class="lead">
+    お得情報や攻略ガイドでよく出てくる用語を、カテゴリ別にまとめました（全{GLOSSARY.length}語）。
+    制度や条件は変わることがあるため、金額や期限などの具体的な数字は各ガイドと公式ページでご確認ください。
+  </p>
+
+  <nav class="glossary-nav" aria-label="用語集のカテゴリ">
+    {groups.map(({ category, terms }) => (
+      <a href={`#cat-${category.id}`}>
+        {categoryVisual(category.id).emoji} {category.label_ja}（{terms.length}）
+      </a>
+    ))}
+  </nav>
+
+  {groups.map(({ category, terms }) => (
+    <section id={`cat-${category.id}`} class="glossary-group">
+      <h2>{categoryVisual(category.id).emoji} {category.label_ja}</h2>
+      <dl class="glossary-list">
+        {terms.map((t) => (
+          <div class="glossary-item">
+            <dt>{t.term}<span class="reading">（{t.reading}）</span></dt>
+            <dd>{t.definition}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="glossary-links">
+        <a href={`/deals/?cat=${category.id}`}>{category.label_ja}のお得情報を見る →</a>
+        {" / "}
+        <a href={`/guides/?cat=${category.id}`}>{category.label_ja}の攻略ガイドを見る →</a>
+      </p>
+    </section>
+  ))}
+
+  <style>
+    .glossary-nav { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 8px; }
+    .glossary-nav a { font-size: 0.85rem; font-weight: 700; color: var(--body); padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: #fff; }
+    .glossary-nav a:hover { border-color: var(--accent); color: var(--accent-dark); text-decoration: none; }
+    .glossary-group { scroll-margin-top: 96px; }
+    .glossary-list { margin: 0; display: grid; gap: 8px; }
+    .glossary-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 14px; }
+    .glossary-item dt { font-weight: 700; }
+    .glossary-item .reading { color: var(--muted); font-weight: 400; font-size: 0.85rem; }
+    .glossary-item dd { margin: 4px 0 0; color: var(--body); font-size: 0.92rem; line-height: 1.7; }
+    .glossary-links { font-size: 0.88rem; }
+  </style>
+</Base>
