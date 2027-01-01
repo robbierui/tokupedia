@@ -42,7 +42,13 @@ const hostOf = (u: string) => {
 };
 ---
 
-<Base title={deal.title_ja} description={deal.summary_ja} current="deals" noIndex={ended}>
+<Base
+  title={deal.title_ja}
+  description={deal.summary_ja}
+  current="deals"
+  articleSection={categoryLabel(deal.category)}
+  noIndex={ended}
+>
   <p class="breadcrumb"><a href="/deals/">お得情報</a> / {categoryLabel(deal.category)}</p>
 
   <div class="detail-head">

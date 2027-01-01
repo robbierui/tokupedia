@@ -56,7 +56,13 @@ const hostOf = (u: string) => {
 };
 ---
 
-<Base title={guide.title_ja} description={guide.summary_ja} current="guides" robotsNoindex={guide.noindex === true}>
+<Base
+  title={guide.title_ja}
+  description={guide.summary_ja}
+  current="guides"
+  articleSection={categoryLabel(guide.category)}
+  robotsNoindex={guide.noindex === true}
+>
   <p class="breadcrumb"><a href="/guides/">攻略ガイド</a> / {categoryLabel(guide.category)}</p>
 
   <div class="detail-head">
