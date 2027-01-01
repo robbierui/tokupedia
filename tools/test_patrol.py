@@ -27,9 +27,9 @@ class PatrolTest(unittest.TestCase):
         }
         patrol.SOURCES.write_text(yaml.safe_dump({"sources": [self.source]}))
 
-    def check_page(self, status, page=""):
+    def check_page(self, status, page="", api_key=""):
         with patch.object(patrol, "fetch", return_value=(status, page)), \
-                patch.dict(os.environ, GROQ_API_KEY=""):
+                patch.dict(os.environ, GROQ_API_KEY=api_key):
             self.assertEqual(patrol.main(), 0)
         entry = json.loads(patrol.STATE.read_text())["shop"]
         return entry, json.loads(patrol.CANDIDATES.read_text())
@@ -65,3 +65,75 @@ class PatrolTest(unittest.TestCase):
         migrated, result = self.check_page(200, "広告<main>特典</main>")
         self.assertEqual(result["changed"], 0)
         self.assertEqual(migrated["hash"], patrol.text_hash("特典"))
+
+    def test_field_diff_and_evidence_after_failure(self):
+        prefix = "案内" * 300
+        _, first = self.check_page(200, f"<main>{prefix}10%還元 1月31日まで</main>")
+        self.assertIn("前回値なし", patrol.pr_body(first, {}))
+        self.check_page(503)
+        failed, empty = self.check_page(503)
+        self.assertIn("2 回連続失敗", patrol.pr_body(empty, {"shop": failed}))
+        text = f"{prefix}20%還元 1月31日まで"
+        _, result = self.check_page(200, f"<main>{text}</main>")
+        candidate = result["candidates"][0]
+        self.assertEqual(candidate["field_diff"], [
+            {"field": "割合", "old": ["10%"], "new": ["20%"]},
+        ])
+        self.assertIn(candidate["quote"], text)
+        self.assertIn("20%還元", candidate["quote"])
+        body = patrol.pr_body(result, {})
+        self.assertIn(self.source["url"], body)
+        self.assertIn(candidate["quote"], body)
+        self.assertIn("` 10% ` → ` 20% `", body)
+        self.assertNotIn("deal_signals", body)
+
+    def test_classification_reordering_and_temporary_failure(self):
+        one = {"title_ja": "特典A", "value_hint_jpy": 500, "grade_hint": "A"}
+        two = {"title_ja": "特典B", "grade_hint": "B"}
+        with patch.object(patrol, "groq_classify", side_effect=[
+            {"items": [one, two]}, None,
+            {"items": [two, {**one, "value_hint_jpy": 800}]},
+        ]):
+            self.check_page(200, "<main>特典A 特典B</main>", "test")
+            _, skipped = self.check_page(200, "<main>特典A 特典B 更新</main>", "test")
+            _, result = self.check_page(200, "<main>特典B 特典A 更新</main>", "test")
+        self.assertNotIn("value_hint_jpy", patrol.pr_body(skipped, {}))
+        self.assertEqual(result["candidates"][0]["field_diff"], [
+            {"field": "特典A / value_hint_jpy", "old": 500, "new": 800},
+        ])
+
+    def test_legacy_baseline_and_exclusion(self):
+        legacy = {"hash": patrol.text_hash("500円"), "checked_at": "2026-12-31"}
+        patrol.STATE.write_text(json.dumps({"shop": legacy}))
+        _, unchanged = self.check_page(200, "<main>500円</main>")
+        self.assertEqual(unchanged["changed"], 0)
+        with patch.object(patrol, "groq_classify") as classify:
+            _, result = self.check_page(200, "<main>法人限定 800円</main>", "test")
+            classify.assert_not_called()
+        body = patrol.pr_body(result, {})
+        self.assertIn("除外シグナル: 法人限定", body)
+        self.assertIn("` 500円 ` → ` 800円 `", body)
+
+    def test_truncated_classification_is_not_an_empty_result(self):
+        with patch("urllib.request.urlopen") as request:
+            response = request.return_value.__enter__.return_value
+            for content, expected in [('[{"title_ja":"特典"', None), ("[]", {"items": []})]:
+                response.read.return_value = json.dumps({
+                    "choices": [{"message": {"content": content}}],
+                }).encode()
+                self.assertEqual(patrol.groq_classify("test", self.source, "特典"), expected)
+
+    def test_yen_prefix(self):
+        text = patrol.extract_text("￥1<span>万</span> ￥1千まで ￥600 千冊以上")
+        self.assertEqual(patrol.page_fields(text, [], [])["金額・ポイント"], ["￥1 万", "￥1千", "￥600"])
+        self.check_page(200, "<main>月額￥600<span>千冊以上</span> 特典￥1千円</main>")
+        _, result = self.check_page(200, "<main>月額¥1,200 特典￥1万円</main>")
+        self.assertEqual(result["candidates"][0]["field_diff"], [
+            {"field": "金額・ポイント", "old": ["￥600", "￥1千円"], "new": ["¥1,200", "￥1万円"]},
+        ])
+
+    def test_quote_uses_complete_amount(self):
+        prefix = "別案件12,000ポイント" + "案内" * 120
+        self.check_page(200, f"<main>{prefix}対象1,000ポイント</main>")
+        _, result = self.check_page(200, f"<main>{prefix}対象2,000ポイント</main>")
+        self.assertIn("対象2,000ポイント", result["candidates"][0]["quote"])
