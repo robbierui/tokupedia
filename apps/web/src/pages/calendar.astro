@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import {
+  CATEGORIES,
   DEADLINE_KIND_LABEL,
   calendarEvents,
   dealUrl,
@@ -35,11 +36,20 @@ const upcomingCount = events.filter((e) => new Date(e.at).getTime() >= now).leng
   <h1>カレンダー</h1>
   <p class="lead">
     お得情報の締切・終了日を月ごとにまとめています（今後の予定 {upcomingCount}件）。
-    カレンダーアプリに取り込めるICSファイルも配布しています。
   </p>
   <p>
-    <a class="chip" href="/api/calendar.ics" download>ICSをダウンロード</a>
+    <a class="chip" href="/api/calendar.ics" download>全カテゴリのICSをダウンロード</a>
   </p>
+
+  <section>
+    <h2>カテゴリ別に購読</h2>
+    <p>カテゴリのリンクをコピーして、カレンダーアプリの「URLで追加」に貼り付けてください。スマートフォンではリンクを長押ししてコピーできます。</p>
+    <div class="chips">
+      {CATEGORIES.map(({ id, label_ja }) => (
+        <a class="chip" href={`/api/calendar/${id}.ics`}>{label_ja}</a>
+      ))}
+    </div>
+  </section>
 
   {events.length === 0 && <p class="empty-note">登録されている締切はまだありません。</p>}
 
