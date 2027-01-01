@@ -44,7 +44,8 @@ export function calendarResponse(category?: CategoryId): Response {
     "VERSION:2.0",
     "PRODID:-//Tokupedia//tokupedia//JA",
     "CALSCALE:GREGORIAN",
-    "METHOD:PUBLISH",
+    // Category subscriptions are calendar snapshots, not iTIP scheduling messages.
+    ...(category ? [] : ["METHOD:PUBLISH"]),
     `X-WR-CALNAME:${escapeText(name)}`,
     "X-WR-TIMEZONE:Asia/Tokyo",
   ];
