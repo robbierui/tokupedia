@@ -1,0 +1,52 @@
+---
+import { marked } from "marked";
+import Base from "../layouts/Base.astro";
+import { loadChangelog } from "../lib/changelog";
+
+const { intro, entries } = loadChangelog();
+const introHtml = await marked.parse(intro, { gfm: true });
+const rendered = await Promise.all(
+  entries.map(async (entry) => ({
+    ...entry,
+    html: await marked.parse(entry.body, { gfm: true }),
+  })),
+);
+---
+
+<Base
+  title="更新履歴"
+  description="トクペディアの更新履歴。サイト公開からの主な変更点を新しい順にまとめています。"
+  current="changelog"
+>
+  <h1>更新履歴</h1>
+  <div class="lead" set:html={introHtml} />
+
+  <nav class="changelog-nav" aria-label="更新履歴の日付">
+    {rendered.map((entry) => <a href={`#${entry.anchor}`}>{entry.date}</a>)}
+  </nav>
+
+  {rendered.map((entry) => (
+    <article class="guide-body changelog-entry" id={entry.anchor}>
+      <h2>{entry.date}</h2>
+      <Fragment set:html={entry.html} />
+    </article>
+  ))}
+
+  <p class="verified-note">
+    このページはリポジトリ直下の
+    <a href="https://github.com/robbierui/tokupedia/blob/main/CHANGELOG.md">CHANGELOG.md</a>
+    をビルド時に読み込んで生成しています。
+  </p>
+</Base>
+
+<style>
+  .changelog-nav { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
+  .changelog-nav a { font-size: 0.85rem; font-weight: 700; color: var(--body); padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-variant-numeric: tabular-nums; }
+  .changelog-nav a:hover { border-color: var(--accent); color: var(--accent-dark); text-decoration: none; }
+  .changelog-entry { margin-bottom: 14px; scroll-margin-top: 96px; }
+  .changelog-entry h2 { margin-top: 14px; font-variant-numeric: tabular-nums; }
+  .changelog-entry :global(h3) { font-size: 0.95rem; color: var(--accent-dark); margin: 16px 0 6px; }
+  .changelog-entry :global(ul) { margin: 0; padding-left: 1.25em; }
+  .changelog-entry :global(li) { margin: 5px 0; }
+  .changelog-entry :global(code) { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+</style>

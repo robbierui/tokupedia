@@ -5,7 +5,16 @@ import { CATEGORIES, categoryVisual } from "../lib/data";
 interface Props {
   title: string;
   description?: string;
-  current?: "deals" | "guides" | "calendar" | "search" | "favorites" | "home" | "privacy" | "mcp";
+  current?:
+    | "deals"
+    | "guides"
+    | "calendar"
+    | "search"
+    | "favorites"
+    | "home"
+    | "privacy"
+    | "mcp"
+    | "changelog";
   /** Exclude this page from the Pagefind index (search/favorites). */
   noIndex?: boolean;
   /** Emit <meta name="robots" content="noindex,follow"> (high-risk guides). */
@@ -110,6 +119,7 @@ const article = articleSection && {
           <a href="/search/">検索</a>
           <a href="/favorites/">お気に入り</a>
           <a href="/rss.xml">RSS</a>
+          <a href="/changelog/">更新履歴</a>
           <a href="/privacy/">プライバシーポリシー</a>
           <a href="/api/deals.json">JSON API</a>
           <a href="/llms.txt">AIアシスタント向け案内</a>

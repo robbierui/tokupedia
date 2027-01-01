@@ -8,6 +8,7 @@ export const GET: APIRoute = ({ site }) => {
     "/guides/",
     "/calendar/",
     "/mcp/",
+    "/changelog/",
     "/privacy/",
     ...getDeals().map(dealUrl),
     ...getGuides()
