@@ -8,6 +8,7 @@ import {
   CERTAINTY_LABEL,
   DEADLINE_KIND_LABEL,
   GRADE_LABEL,
+  SITE_URL,
   correctionUrl,
   STATUS_LABEL,
   categoryLabel,
@@ -40,9 +41,83 @@ const ended = status === "expired" || status === "archived" || status === "needs
 const hostOf = (u: string) => {
   try { return new URL(u).hostname; } catch { return u; }
 };
+const canonicalUrl = `${SITE_URL}${dealUrl(deal)}`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": `${SITE_URL}/`,
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "お得情報",
+          "item": `${SITE_URL}/deals/`,
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": deal.title_ja,
+          "item": canonicalUrl,
+        },
+      ],
+    },
+    {
+      "@type": "Article",
+      "@id": `${canonicalUrl}#article`,
+      "isPartOf": {
+        "@type": "WebPage",
+        "@id": canonicalUrl,
+      },
+      "headline": deal.title_ja,
+      "description": deal.summary_ja,
+      "inLanguage": "ja",
+      "mainEntityOfPage": canonicalUrl,
+      "datePublished": deal.created_at,
+      "dateModified": deal.updated_at || deal.verified_at || deal.created_at,
+      "image": `${SITE_URL}/og-image.png`,
+      "author": {
+        "@type": "Organization",
+        "name": "トクペディア",
+        "url": SITE_URL,
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "トクペディア",
+        "url": SITE_URL,
+        "logo": {
+          "@type": "ImageObject",
+          "url": `${SITE_URL}/icons/icon-512.png`,
+        },
+      },
+      "about": {
+        "@type": "Offer",
+        "name": deal.title_ja,
+        "description": deal.summary_ja,
+        "seller": {
+          "@type": "Organization",
+          "name": deal.merchant,
+        },
+        "areaServed": deal.region,
+        ...(deal.start_at ? { validFrom: deal.start_at } : {}),
+        ...(deal.end_at ? { validThrough: deal.end_at } : {}),
+        ...(deal.value_max_jpy != null
+          ? { price: deal.value_max_jpy, priceCurrency: "JPY" }
+          : {}),
+      },
+    },
+  ],
+};
 ---
 
-<Base title={deal.title_ja} description={deal.summary_ja} current="deals" noIndex={ended}>
+<Base title={deal.title_ja} description={deal.summary_ja} current="deals" noIndex={ended} jsonLd={jsonLd}>
   <p class="breadcrumb"><a href="/deals/">お得情報</a> / {categoryLabel(deal.category)}</p>
 
   <div class="detail-head">

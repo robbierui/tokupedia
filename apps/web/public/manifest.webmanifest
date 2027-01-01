@@ -1,1 +1,44 @@
-{"background_color":"#fffaf3","categories":["finance","shopping","lifestyle"],"description":"日本在住者向けお得情報とくらしの攻略ガイド。広告・アフィリエイトなし、公式ソースと確認日つき。","display":"standalone","icons":[{"purpose":"any","sizes":"any","src":"/icons/icon.svg","type":"image/svg+xml"},{"purpose":"maskable","sizes":"any","src":"/icons/icon.svg","type":"image/svg+xml"}],"lang":"ja","name":"トクペディア","scope":"/","short_name":"トクペディア","start_url":"/","theme_color":"#0f766e"}
+{
+  "name": "トクペディア",
+  "short_name": "トクペディア",
+  "description": "日本在住者向けお得情報とくらしの攻略ガイド。広告・アフィリエイトなし、公式ソースと確認日つき。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fffaf3",
+  "theme_color": "#0f766e",
+  "lang": "ja",
+  "categories": ["finance", "shopping", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

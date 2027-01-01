@@ -11,6 +11,7 @@ import {
   getGuides,
   guideUrl,
   dynamicRelated,
+  SITE_URL,
   type Guide,
 } from "../../lib/data";
 
@@ -54,9 +55,68 @@ const unverifiedCount = (body.match(/要確認/g) ?? []).length;
 const hostOf = (u: string) => {
   try { return new URL(u).hostname; } catch { return u; }
 };
+const canonicalUrl = `${SITE_URL}${guideUrl(guide)}`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": `${SITE_URL}/`,
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "攻略ガイド",
+          "item": `${SITE_URL}/guides/`,
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": guide.title_ja,
+          "item": canonicalUrl,
+        },
+      ],
+    },
+    {
+      "@type": "Article",
+      "@id": `${canonicalUrl}#article`,
+      "isPartOf": {
+        "@type": "WebPage",
+        "@id": canonicalUrl,
+      },
+      "headline": guide.title_ja,
+      "description": guide.summary_ja,
+      "inLanguage": "ja",
+      "mainEntityOfPage": canonicalUrl,
+      "datePublished": guide.created_at,
+      "dateModified": guide.updated_at || guide.verified_at || guide.created_at,
+      "image": `${SITE_URL}/og-image.png`,
+      "author": {
+        "@type": "Organization",
+        "name": "トクペディア",
+        "url": SITE_URL,
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "トクペディア",
+        "url": SITE_URL,
+        "logo": {
+          "@type": "ImageObject",
+          "url": `${SITE_URL}/icons/icon-512.png`,
+        },
+      },
+    },
+  ],
+};
 ---
 
-<Base title={guide.title_ja} description={guide.summary_ja} current="guides" robotsNoindex={guide.noindex === true}>
+<Base title={guide.title_ja} description={guide.summary_ja} current="guides" robotsNoindex={guide.noindex === true} jsonLd={jsonLd}>
   <p class="breadcrumb"><a href="/guides/">攻略ガイド</a> / {categoryLabel(guide.category)}</p>
 
   <div class="detail-head">

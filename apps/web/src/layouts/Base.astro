@@ -10,9 +10,21 @@ interface Props {
   noIndex?: boolean;
   /** Emit <meta name="robots" content="noindex,follow"> (high-risk guides). */
   robotsNoindex?: boolean;
+  /** Custom OGP / Twitter image URL (defaults to og-image.png). */
+  ogImage?: string;
+  /** JSON-LD structured data object or array of objects. */
+  jsonLd?: Record<string, any> | Array<Record<string, any>>;
 }
 
-const { title, description, current, noIndex = false, robotsNoindex = false } = Astro.props;
+const {
+  title,
+  description,
+  current,
+  noIndex = false,
+  robotsNoindex = false,
+  ogImage = "https://tokupedia.pages.dev/og-image.png",
+  jsonLd,
+} = Astro.props;
 const pageTitle =
   title === "トクペディア"
     ? "トクペディア | 日本在住者向けお得情報とくらしの攻略"
@@ -31,21 +43,36 @@ const desc =
     <meta name="description" content={desc} />
     {robotsNoindex && <meta name="robots" content="noindex,follow" />}
     <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#0f766e" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="トクペディア" />
     <link rel="alternate" type="application/rss+xml" title="トクペディア RSS" href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="トクペディア" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={`https://tokupedia.pages.dev${Astro.url.pathname}`} />
-    <meta property="og:image" content="https://tokupedia.pages.dev/icons/icon.svg" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content={ogImage} />
+    {jsonLd && (
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify(Array.isArray(jsonLd) ? { "@context": "https://schema.org", "@graph": jsonLd } : jsonLd)}
+      />
+    )}
   </head>
   <body>
     <header class="site-header" data-pagefind-ignore>
@@ -90,6 +117,7 @@ const desc =
           <a href="/favorites/">お気に入り</a>
           <a href="/rss.xml">RSS</a>
           <a href="/privacy/">プライバシーポリシー</a>
+          <a href="/sitemap.xml">サイトマップ</a>
           <a href="/api/deals.json">JSON API</a>
           <a href="/llms.txt">AIアシスタント向け案内</a>
           <a href="/mcp/">MCPサーバー</a>
