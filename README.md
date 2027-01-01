@@ -59,6 +59,13 @@ npm run build     # 静的サイトをビルドし、検索索引も生成（app
 npm run validate  # データ検証（tools/validate.py）
 ```
 
+### サイトマップの掲載対象
+
+`npm run build` の後に `python3 tools/check_sitemap.py` を実行すると、`sitemap.xml` が
+公開中のお得情報と `noindex` でないガイドだけを含むかを検証します。期限切れのお得情報や
+`noindex` のガイドが混ざっていれば失敗します。CI の `validate` ワークフロー（`sitemap`
+ジョブ）でも同じ検証を実行します。
+
 ### ガイドの「要確認」件数
 
 `python3 tools/count_guide_checks.py` で `content/guides/*.md` 全文の「要確認」を出現回数で集計します。
