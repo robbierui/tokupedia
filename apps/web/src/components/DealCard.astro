@@ -26,7 +26,16 @@ const eligTags = eligibilityShort(deal);
 ---
 
 <li>
-  <article class:list={["card", { "is-ended": ended, "is-featured": featured }]} data-category={deal.category} data-status={status}>
+  <article
+    class:list={["card", { "is-ended": ended, "is-featured": featured }]}
+    data-category={deal.category}
+    data-status={status}
+    data-grade={deal.grade}
+    data-certainty={deal.certainty}
+    data-deadline={deal.end_at}
+    data-amount={deal.value_max_jpy ?? deal.value_min_jpy}
+    data-verified={deal.verified_at}
+  >
     <a class="thumb" href={url} style={`background:${vis.tint}`} aria-hidden="true" tabindex="-1">
       <span>{vis.emoji}</span>
       {deal.grade && <span class:list={["grade-tag", `grade-${deal.grade}`]}>{deal.grade}</span>}
