@@ -46,7 +46,7 @@ const upcomingCount = events.filter((e) => new Date(e.at).getTime() >= now).leng
     お得情報の締切・終了日を月ごとにまとめています（今後の予定 {upcomingCount}件）。
   </p>
   <p>
-    <a class="chip" href="/api/calendar.ics" download>全カテゴリのICSをダウンロード</a>
+    <a class="chip" href="/api/calendar.ics" download>全カテゴリのカレンダー（ICS）をダウンロード</a>
   </p>
 
   {seasonal.length > 0 && (
@@ -96,7 +96,7 @@ const upcomingCount = events.filter((e) => new Date(e.at).getTime() >= now).leng
   )}
 
   <section>
-    <h2>カテゴリ別に購読</h2>
+    <h2>カテゴリ別のカレンダーを購読</h2>
     <p>カテゴリのリンクをコピーして、カレンダーアプリの「URLで追加」に貼り付けてください。スマートフォンではリンクを長押ししてコピーできます。</p>
     <div class="chips">
       {CATEGORIES.map(({ id, label_ja }) => (
@@ -105,7 +105,7 @@ const upcomingCount = events.filter((e) => new Date(e.at).getTime() >= now).leng
     </div>
   </section>
 
-  {events.length === 0 && <p class="empty-note">登録されている締切はまだありません。</p>}
+  {events.length === 0 && <p class="empty-note">登録済みの締切はまだありません。</p>}
 
   {[...byMonth.entries()].map(([month, monthEvents]) => (
     <section class="cal-month">

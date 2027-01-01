@@ -38,7 +38,8 @@ const status = deal.effective_status;
 const pending = deal.verification_status === "pending";
 const due = deal.verification_due_at ? fmtDate(deal.verification_due_at) : null;
 const badges = eligibilityBadges(deal);
-const related = dynamicRelated(deal);
+const relatedDeals = dynamicRelated(deal, 3, { types: ["deal"] });
+const relatedGuides = dynamicRelated(deal, 3, { types: ["guide"] });
 const hostOf = (u: string) => {
   try { return new URL(u).hostname; } catch { return u; }
 };
@@ -199,7 +200,8 @@ const hostOf = (u: string) => {
     </>
   )}
 
-  {related.length > 0 && <RelatedList items={related} />}
+  <RelatedList items={relatedDeals} title="関連お得情報" />
+      <RelatedList items={relatedGuides} title="関連ガイド" />
 
   <p class="verified-note">
     確認日: {deal.verified_at ? fmtDate(deal.verified_at) : "未確認"}。

@@ -38,7 +38,7 @@ const TOOLS = [
   },
   {
     name: "get_guide",
-    description: "Get one evergreen guide (full Markdown body) by slug. List slugs via search or https://tokupedia.pages.dev/api/guides.json",
+    description: "Fetch a single evergreen guide by slug, returned as a full Markdown body. Discover valid slugs via search or https://tokupedia.pages.dev/api/guides.json",
     inputSchema: {
       type: "object", additionalProperties: false,
       properties: { slug: { type: "string", pattern: "^[a-z0-9][a-z0-9-]{0,80}$" } },
@@ -47,7 +47,7 @@ const TOOLS = [
   },
   {
     name: "upcoming_deadlines",
-    description: "List deal deadlines/end dates within the next N days (active deals only).",
+    description: "List application deadlines and end dates for deals falling within the next N days (active deals only).",
     inputSchema: {
       type: "object", additionalProperties: false,
       properties: { days: { type: "integer", minimum: 1, maximum: 60, default: 30 } },

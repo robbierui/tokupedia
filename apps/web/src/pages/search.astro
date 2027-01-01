@@ -6,6 +6,7 @@ import Base from "../layouts/Base.astro";
   <h1>検索</h1>
   <p class="lead">お得情報と攻略ガイドをキーワードで検索できます。</p>
   <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  <div class="chips" id="search-chips" aria-label="よく検索されるキーワード"></div>
   <div id="search"></div>
   <p class="empty-note" id="search-fallback" hidden>
     検索インデックスを読み込めませんでした。
@@ -14,9 +15,29 @@ import Base from "../layouts/Base.astro";
   <script is:inline src="/pagefind/pagefind-ui.js"></script>
   <script is:inline>
     (function () {
+      // 表記ゆれ・略称を正規の語へ寄せる（Sybil詞表から精選、canonicalは本文に実在する語のみ）
+      var ALIASES = [
+        ["クレカ", "クレジットカード"],
+        ["引越し", "引っ越し"],
+        ["スマホ代", "通信費"],
+        ["携帯代", "通信費"],
+        ["ネット代", "光回線"],
+        ["車検代", "車検"],
+        ["ペット保険料", "ペット保険"],
+        ["ポイ活", "ポイント"],
+      ];
+      function applyAliases(term) {
+        var out = term;
+        ALIASES.forEach(function (pair) {
+          out = out.split(pair[0]).join(pair[1]);
+        });
+        return out;
+      }
+      var CHIPS = ["楽天カード", "ふるさと納税", "MNP", "格安SIM", "ペット保険", "車検", "サブスク解約", "ポイント交換"];
       function init() {
         if (window.PagefindUI) {
-          new window.PagefindUI({
+          var ui = new window.PagefindUI({
+            processTerm: applyAliases,
             element: "#search",
             showSubResults: true,
             showImages: false,
@@ -34,6 +55,17 @@ import Base from "../layouts/Base.astro";
               searching: "「[SEARCH_TERM]」を検索中…",
             },
           });
+          var chips = document.getElementById("search-chips");
+          CHIPS.forEach(function (word) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "chip";
+            b.textContent = word;
+            b.addEventListener("click", function () { ui.triggerSearch(word); });
+            chips.appendChild(b);
+          });
+          var q = new URLSearchParams(location.search).get("q");
+          if (q) ui.triggerSearch(q);
         } else {
           document.getElementById("search-fallback").hidden = false;
         }

@@ -36,7 +36,7 @@ const timing = Object.fromEntries(getAllDeals().map((deal) => {
         if (deal.archived || deadlineState(deal.end, now).is_expired) {
           article.classList.add("is-ended");
           badge.className = "badge ended";
-          badge.textContent = deal.archived ? "アーカイブ" : "期限切れ";
+          badge.textContent = deal.archived ? "アーカイブ" : "締切済み";
         } else {
           var next = deal.deadlines.find(function (at) { return at >= now; });
           if (next == null) return;

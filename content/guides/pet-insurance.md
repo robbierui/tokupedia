@@ -2,7 +2,7 @@
 schema_version: 1
 id: guide-pet-insurance
 type: guide
-title_ja: "ペット保険の選び方"
+title_ja: "ペット保険の選び方｜補償割合・免責・上限・対象外の見方"
 summary_ja: "補償割合・免責・上限・対象外の見方、主要ペット保険の特徴比較、窓口精算と後日請求、乗り換え時の注意を解説。"
 category: pet
 tags: ["ペット保険", "犬", "猫", "補償"]

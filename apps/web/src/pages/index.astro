@@ -42,10 +42,10 @@ const seasonal = getOpenSeasonalEvents(3);
     <div class="stats">
       <span><b>{active.length}</b>件 開催中のお得情報</span>
       <span><b>{guides.length}</b>本 攻略ガイド</span>
-      <span><b>{cats.length}</b>カテゴリ掲載中</span>
+      <span><b>{cats.length}</b>カテゴリ</span>
     </div>
     <a class="cta" href="/deals/">🔥 お得情報を見る</a>
-    <ShareButtons title="日本で暮らす人のための、お得情報と攻略" url="https://tokupedia.pages.dev/" />
+    <ShareButtons title="日本で暮らす人のための、お得情報と攻略ガイド" url="https://tokupedia.pages.dev/" />
   </section>
 
   <div class="home-grid">
@@ -56,10 +56,10 @@ const seasonal = getOpenSeasonalEvents(3);
           {featured.map((deal) => <DealCard deal={deal} featured />)}
         </ul>
       ) : (
-        <p class="empty-note">現在、精選のお得情報はありません。</p>
+        <p class="empty-note">現在、厳選したお得情報はありません。</p>
       )}
 
-      <h2>お得情報フィード</h2>
+      <h2>新着お得情報</h2>
       <ul class="card-list">
         {feed.map((deal) => <DealCard deal={deal} />)}
       </ul>
@@ -136,7 +136,7 @@ const seasonal = getOpenSeasonalEvents(3);
               </li>
             ))}
           </ol>
-          <a class="more-link" href="/calendar/">カレンダーで一覧 →</a>
+          <a class="more-link" href="/calendar/">カレンダーで一覧を見る →</a>
         </div>
       )}
 
@@ -155,7 +155,7 @@ const seasonal = getOpenSeasonalEvents(3);
               </li>
             ))}
           </ul>
-          <a class="more-link" href="/calendar/#seasonal">季節イベントを一覧で見る →</a>
+          <a class="more-link" href="/calendar/#seasonal">季節イベント一覧を見る →</a>
         </div>
       )}
 

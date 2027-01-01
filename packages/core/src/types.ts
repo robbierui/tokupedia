@@ -114,7 +114,7 @@ export interface SeasonalCalendar {
   events: SeasonalEvent[];
 }
 
-/** upcoming = 開催前 / lead = 予告期間 / active = 窗口期内 / ended = 終了 */
+/** upcoming = 開催前 / lead = 予告期間 / active = 開催期間内 / ended = 終了 */
 export type SeasonalPhase = "upcoming" | "lead" | "active" | "ended";
 
 export interface Guide extends BaseContent {

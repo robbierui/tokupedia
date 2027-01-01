@@ -2,7 +2,7 @@
 schema_version: 1
 id: guide-subscription-cancel
 type: guide
-title_ja: "サブスク解約・自動更新の注意点大全"
+title_ja: "サブスク解約・自動更新の注意点大全｜解約入口とタイミング"
 summary_ja: "主要サブスクの解約入口、無料トライアルの解約タイミング、ストア課金とWeb課金の違い、自動更新日の管理方法を整理。"
 category: subscription
 tags: ["サブスク", "解約", "自動更新", "無料トライアル"]

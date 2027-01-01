@@ -1,6 +1,6 @@
 # 予告 deal の下書き置き場（`data/deals-drafts/`）
 
-季節イベント（`data/events_calendar.yml`）の窗口期に合わせて先に用意しておく
+季節イベント（`data/events_calendar.yml`）の開催期間に合わせて先に用意しておく
 「予告 deal」の下書きを置く場所です。ここに置いたファイルは **サイトにも静的 API にも出ません**
 （`packages/core/src/loaders.ts` は `data/deals/` だけを読みます）。
 

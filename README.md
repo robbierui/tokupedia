@@ -6,7 +6,7 @@
 - **攻略ガイド**：店舗別決済の選び方、キャッシュレスのチャージ路線図、ポイント交換路線図、カードの年会費無料条件など、いつでも使える定番コンテンツ
 - **カレンダー**：締切・権利確定日・ポイント失効に加え、初売り・楽天スーパーSALEなどの季節イベント（開催期間）を一覧
 
-> Tokupedia is an open-source collection of money-saving deals and evergreen guides for people living in Japan. Content is in Japanese. Code: MIT / Data: CC BY 4.0.
+> Tokupedia is an open-source collection of limited-time deals and evergreen guides for people living in Japan. Each deal lists eligibility conditions, notes, and verification dates, prioritizing official sources. There are no ads or affiliate links. Content is in Japanese. Code: MIT / Data & content: CC BY 4.0.
 
 ## 方針
 
@@ -23,10 +23,10 @@
 ## 季節イベントカレンダー
 
 初売り・楽天スーパーSALE・Amazonセール・ふるさと納税の駆け込みなど、毎年決まった時期に集中する商戦を
-`data/events_calendar.yml` の `window`（窗口期＝開始日〜終了日、JST・終了日を含む）で定義しています。
+`data/events_calendar.yml` の `window`（開催期間＝開始日〜終了日、JST・終了日を含む）で定義しています。
 
-- 窗口期内は `tools/patrol.py` が `sources` に並べた公式ソースを hot（毎時巡回）へ自動昇格します。
-  `data/sources.yaml` の `frequency` は書き換えないので、窗口期を外れると元の頻度に戻ります。
+- 開催期間内は `tools/patrol.py` が `sources` に並べた公式ソースを hot（毎時巡回）へ自動昇格します。
+  `data/sources.yaml` の `frequency` は書き換えないので、開催期間を外れると元の頻度に戻ります。
 - 開催前は `lead_days` 日前から「予告期間」として扱い、サイトのカレンダーに予定として表示します。
 - 予告 deal の下書きは `data/deals-drafts/` に `status: draft` で置きます。サイトにも静的 API にも出ず、
   人間が公式発表を確認して `data/deals/` へ移したときに初めて公開されます（自動作成・自動公開はしません）。
@@ -37,7 +37,7 @@
 
 ## AIアシスタント向けAPI
 
-人間向けサイトに加え、AIアシスタントがそのまま読める静的APIを第三の柱として公開しています。
+人間向けサイトに加え、AIアシスタントがそのまま読める静的APIも公開しています。
 デプロイのたびに生成される静的ファイルなので、認証なしでそのまま取得できます。
 
 | エンドポイント | 内容 |
@@ -59,7 +59,7 @@ MCP サーバーも公開済みです：`https://tokupedia-mcp.ruihao.workers.de
 ```
 packages/core/          スキーマ・型・カテゴリ定義と loaders（web/app/API 共用、データ読み込みの唯一の入口）
 data/deals/             お得情報（YAML、1件1ファイル）
-data/events_calendar.yml 季節イベント（窗口期）の定義
+data/events_calendar.yml 季節イベント（開催期間）の定義
 data/deals-drafts/      予告 deal の下書き（status: draft、サイト非公開）
 content/guides/         攻略ガイド（Markdown + frontmatter）
 CHANGELOG.md            更新履歴（/changelog/ ページの内容源、ビルド時に読み込み）

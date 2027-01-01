@@ -50,7 +50,8 @@ const html = rendered.replace(/<h2>([\s\S]*?)<\/h2>/g, (_m, inner: string) => {
   return `<h2 id="${slugify(text)}">${inner}</h2>`;
 });
 
-const related = dynamicRelated(guide);
+const relatedGuides = dynamicRelated(guide, 3, { types: ["guide"] });
+const relatedDeals = dynamicRelated(guide, 3, { types: ["deal"] });
 const unverifiedCount = (body.match(/要確認/g) ?? []).length;
 const hostOf = (u: string) => {
   try { return new URL(u).hostname; } catch { return u; }
@@ -64,7 +65,7 @@ const hostOf = (u: string) => {
   articleSection={categoryLabel(guide.category)}
   robotsNoindex={guide.noindex === true}
 >
-  <p class="breadcrumb"><a href="/guides/">攻略ガイド</a> / {categoryLabel(guide.category)}</p>
+  <p class="breadcrumb"><a href="/guides/">攻略ガイド</a> / <a href={`/guides/?cat=${guide.category}`}>{categoryLabel(guide.category)}</a></p>
 
   <div class="detail-head">
     <div class="meta">
@@ -112,7 +113,13 @@ const hostOf = (u: string) => {
     </>
   )}
 
-  {related.length > 0 && <RelatedList items={related} />}
+  {guide.tags.length > 0 && (
+    <p class="tag-row" data-pagefind-index-attrs="data-keywords" data-keywords={guide.tags.join(" ")}>
+      {guide.tags.map((t) => <a class="badge plain" href={`/search/?q=${encodeURIComponent(t)}`}>{t}</a>)}
+    </p>
+  )}
+  <RelatedList items={relatedGuides} title="関連ガイド" />
+  <RelatedList items={relatedDeals} title="関連お得情報" />
 
   <p class="verified-note">
     確認日: {guide.verified_at ? fmtDate(guide.verified_at) : "未確認"}。

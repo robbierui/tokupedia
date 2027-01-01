@@ -188,6 +188,8 @@ export function resolveRelated(ids: string[] | undefined): RelatedItem[] {
 const ECOSYSTEM_KEYWORDS = [
   "楽天", "PayPay", "dポイント", "d払い", "Vポイント", "Ponta", "WAON",
   "nanaco", "JAL", "ANA", "au PAY", "Suica", "マイナポイント",
+  // concept words so cross-category guides can relate (保険/解約/乗り換え…)
+  "保険", "解約", "乗り換え", "チャージ", "年会費", "決済",
 ];
 
 function ecosystemsOf(text: string): Set<string> {

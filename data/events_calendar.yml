@@ -1,16 +1,16 @@
-# 季節イベントカレンダー（季節窗口期の定義）
+# 季節イベントカレンダー（季節開催期間の定義）
 #
 # 「初売り」「楽天スーパーSALE」「Amazonタイムセール祭り」「ふるさと納税の駆け込み」など、
 # 毎年決まった時期に集中する商戦を window（開始日〜終了日、JST・終了日を含む）で定義する。
 #
-# - 窗口期内は tools/patrol.py が sources に並べた公式ソースを hot（毎時巡回）へ自動昇格する。
+# - 開催期間内は tools/patrol.py が sources に並べた公式ソースを hot（毎時巡回）へ自動昇格する。
 #   data/sources.yaml の frequency はそのまま（昇格は巡回時だけの上書き）。
 # - 予告 deal は data/deals-drafts/ に status: draft で置く。公開は人間の確認後
 #   （data/deals/ へ移動 + verified_at 記入）。自動作成・自動公開はしない。
 # - certainty: certain = 日程が確定（恒例・法令で固定） / estimated = 過去年の傾向からの見込み
 # - lead_days: 開催何日前から「予告期間」として扱うか（下書きの準備と告知に使う）
 # - categories / tags: 予告下書きの既定値（tags は packages/core/src/deal-tags.json の canonical）
-# - sources: data/sources.yaml の id（窗口期内に hot へ昇格）
+# - sources: data/sources.yaml の id（開催期間内に hot へ昇格）
 # - draft_ids: data/deals-drafts/ の下書き id（任意、双方向の一致は必須ではない）
 schema_version: 1
 events:
