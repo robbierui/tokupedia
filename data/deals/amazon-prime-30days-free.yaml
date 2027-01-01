@@ -1,0 +1,39 @@
+schema_version: 1
+id: deal-amazon-prime-30days-free
+type: deal
+title_ja: "Amazonプライムを30日間無料体験（初回登録）"
+summary_ja: "初めてAmazonプライムに登録する方は、30日間無料で配送特典・Prime Video等を利用できる（体験後は月額600円）"
+category: subscription
+tags: ["動画配信", "無料トライアル", "配送"]
+merchant: "Amazon.co.jp"
+grade: B
+value_min_jpy: 600
+value_max_jpy: 600
+required_spend_jpy: 0
+certainty: certain
+deadlines: []
+region: "全国"
+eligibility:
+- "Amazonプライムに初めて登録する方"
+- "支払い方法の登録が必要"
+eligibility_structured:
+  region_codes: [JP]
+  new_customer_only: true
+  requires: []
+  household: null
+steps:
+- "公式ページから30日間無料体験に申し込む"
+- "30日間、お急ぎ便等の配送特典やPrime Video等を利用する"
+- "継続しない場合は無料期間終了前に解約する"
+risk_notes:
+- "無料期間終了後は月額600円（年額プランは5,900円）で自動更新される"
+- "過去にプライム会員だった方は無料体験の対象外の場合がある"
+source_urls:
+- "https://www.amazon.co.jp/amazonprime"
+verification_status: verified
+verified_at: "2027-01-01"
+verified_by: tokupedia-team
+created_at: "2027-01-01T00:00:00+09:00"
+updated_at: "2027-01-01T00:00:00+09:00"
+status: active
+related_ids: []
