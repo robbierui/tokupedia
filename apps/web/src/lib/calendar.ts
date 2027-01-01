@@ -49,6 +49,20 @@ export function calendarResponse(category?: CategoryId): Response {
     `X-WR-CALNAME:${escapeText(name)}`,
     "X-WR-TIMEZONE:Asia/Tokyo",
   ];
+  // RFC 5545 requires a component even when the feed has no events.
+  if (category) {
+    lines.push(
+      "BEGIN:VTIMEZONE",
+      "TZID:Asia/Tokyo",
+      "BEGIN:STANDARD",
+      "DTSTART:19700101T000000",
+      "TZOFFSETFROM:+0900",
+      "TZOFFSETTO:+0900",
+      "TZNAME:JST",
+      "END:STANDARD",
+      "END:VTIMEZONE",
+    );
+  }
   for (const e of calendarEvents()) {
     if (category && e.deal.category !== category) continue;
     const start = new Date(e.at);
