@@ -2,26 +2,26 @@
  "rakuten-event": {
   "hash": "773b8ca2a9820ac35c79be6fb90a0eed812e59e9a59041d42196cff326ca8ce7",
   "status": 200,
-  "checked_at": "2026-12-31T12:13:00.008031+09:00",
+  "checked_at": "2027-01-01T10:00:07.127208+09:00",
   "text_len": 2400
  },
  "rakuten-sec-campaign": {
   "hash": "c910e334f0a8576688fa819c357314541203c0f5d84a214b38f0c22743190232",
   "status": 200,
-  "checked_at": "2026-12-31T12:13:00.008031+09:00",
+  "checked_at": "2027-01-01T10:00:07.127208+09:00",
   "text_len": 2000
  },
  "amazon-jp-deals": {
   "hash": "f783c91a7c10545d0976b203703bb9002661f5d2a1302089f21e063f6c8bf138",
   "status": 200,
-  "checked_at": "2026-12-31T12:13:00.008031+09:00",
+  "checked_at": "2027-01-01T10:00:07.127208+09:00",
   "text_len": 1266
  },
  "paypay-campaign": {
-  "hash": "8aba4f7e51ea342a252d8c6fdf203d3a4c0d177ad5c1bc42da23dda0ee23361d",
+  "hash": "08694a3f0d28cc71183ddc60e5515c74e1d190afcb4ee2d99f1238954417c7bd",
   "status": 200,
-  "checked_at": "2026-12-31T12:13:00.008031+09:00",
-  "text_len": 2048
+  "checked_at": "2027-01-01T10:00:07.127208+09:00",
+  "text_len": 1616
  },
  "dpoint-campaign": {
   "hash": "3799f98d4055cfc4a70415749cc036ae9f6ff6c4d4b73dc46dc07c97769d94bd",
@@ -32,62 +32,62 @@
  "aupay-campaign": {
   "hash": "262bf4bd8bebfae3844c5f2d35ea0e04e62f876c09b9eb93e3a710ea8597e6dd",
   "status": 200,
-  "checked_at": "2026-12-31T12:13:00.008031+09:00",
+  "checked_at": "2027-01-01T10:00:07.127208+09:00",
   "text_len": 77
  },
  "saison-card-campaign": {
   "hash": "9e160edc4f644cd38bdb398ce31b552b1057408df3a52ddad0aa991b549d777a",
   "status": 200,
-  "checked_at": "2026-12-31T12:13:00.008031+09:00",
+  "checked_at": "2027-01-01T10:00:07.127208+09:00",
   "text_len": 11
  },
  "ana-campaign": {
   "hash": "ee4ec7bbe14ce2bfc3124ca1ee38d40c4a0b9971433efa7dda98e3a2e6e4439f",
   "status": 200,
-  "checked_at": "2026-12-31T12:13:00.008031+09:00",
+  "checked_at": "2027-01-01T10:00:07.127208+09:00",
   "text_len": 243
  },
  "softbank-campaign": {
   "hash": "1eaabcd707ee4d2a7580c3646430f8635f2850189a7bff3ceae2c99ea1255dab",
   "status": 200,
-  "checked_at": "2026-12-31T12:13:00.008031+09:00",
+  "checked_at": "2027-01-01T10:00:07.127208+09:00",
   "text_len": 2160
  },
  "linemo-campaign": {
   "hash": "de1ca96a4473cefb90057d3717937aef765b8cf80ac66cf4625da08a5b50cfce",
   "status": 200,
-  "checked_at": "2026-12-31T12:13:00.008031+09:00",
+  "checked_at": "2027-01-01T10:00:07.127208+09:00",
   "text_len": 310
  },
  "au-campaign": {
   "hash": "dc733c599be94753ca4e1d9ac978f329e128bdd88b2deabbda310d3aec0baaef",
   "status": 200,
-  "checked_at": "2026-12-31T12:13:00.008031+09:00",
+  "checked_at": "2027-01-01T10:00:07.127208+09:00",
   "text_len": 4804
  },
  "mercari-news": {
-  "hash": "f212898c1c83c3e6bc9e562cd56a258a9bddc6130305acad6bc15968e359d4c1",
+  "hash": "c258565ec9f1b7fb6fada91575a618004d8e72077e65b24ff64b5c15581a79f5",
   "status": 200,
-  "checked_at": "2026-12-31T12:13:00.008031+09:00",
-  "text_len": 2043
+  "checked_at": "2027-01-01T10:00:07.127208+09:00",
+  "text_len": 1978
  },
  "seven-eleven-campaign": {
-  "hash": "2c021c7c5f5e2f76cb6cc47d8f3d7158e6880039bc3a33ecd943a85bb7bbc304",
+  "hash": "f7cc24089177d047237e013752c623bdf29415d97f1fc7373c77248e0cb49227",
   "status": 200,
-  "checked_at": "2026-12-31T12:13:00.008031+09:00",
-  "text_len": 2472
+  "checked_at": "2027-01-01T10:00:07.127208+09:00",
+  "text_len": 2541
  },
  "familymart-campaign": {
-  "hash": "f2b37e68c71a39a5c7bd64ad1f9cfff085483855330bd1e41023fcb1097c4c03",
+  "hash": "fe0d467ac183c2a03c3ac622bec5bb41226bf5f81c108bb4aa706037a8e5293c",
   "status": 200,
-  "checked_at": "2026-12-31T12:13:00.008031+09:00",
-  "text_len": 6290
+  "checked_at": "2027-01-01T10:00:07.127208+09:00",
+  "text_len": 5547
  },
  "lawson-campaign": {
-  "hash": "68671b2b533a13f4c4726ab143463e249d64f30d738842707cfacc6ca2861d4c",
+  "hash": "a9266f92ae61bce7f4a4dc088c8585c2ce435fbf099917a6f67f56de9f2234d6",
   "status": 200,
-  "checked_at": "2026-12-31T12:13:00.008031+09:00",
-  "text_len": 608
+  "checked_at": "2027-01-01T10:00:07.127208+09:00",
+  "text_len": 607
  },
  "tokyo-metro": {
   "hash": "42a73b9ddaf44f5230370a10711062e1bc43b6a39121238c5f4ddbc3ac4b9ca5",
@@ -96,39 +96,39 @@
   "text_len": 11081
  },
  "spotify-premium": {
-  "hash": "db7cc0bf74373036a1cd9c77d1d033d1ade77afd0002d164941fccda5019e05f",
+  "hash": "4686643c6082b17aab931317f1895d7ff94be2f3f2ea4592459fba7bf9f34e0f",
   "status": 200,
-  "checked_at": "2026-12-31T12:13:00.008031+09:00",
-  "text_len": 2644
+  "checked_at": "2027-01-01T10:00:07.127208+09:00",
+  "text_len": 2519
  },
  "unext-campaign": {
   "hash": "fa6ac26073fa2e8419b2af0cccb8288f084b1c0f35e9fb878c57e6a99807652b",
   "status": 200,
-  "checked_at": "2026-12-31T12:13:00.008031+09:00",
+  "checked_at": "2027-01-01T10:00:07.127208+09:00",
   "text_len": 535
  },
  "jalan-campaign": {
   "hash": "6d70823286662cd6b6038706bd45d0cf04c9f7832af112b30dd1ae4859af2093",
   "status": 200,
-  "checked_at": "2026-12-31T12:13:00.008031+09:00",
+  "checked_at": "2027-01-01T10:00:07.127208+09:00",
   "text_len": 398
  },
  "smart-ex": {
   "hash": "754296d81ed521befd0b2d7d3a13053dab899815dc68cdbc7ecb1713bf1b8905",
   "status": 200,
-  "checked_at": "2026-12-31T12:13:00.008031+09:00",
+  "checked_at": "2027-01-01T10:00:07.127208+09:00",
   "text_len": 1055
  },
  "smbc-campaign": {
   "hash": "ffc06aa6b2654bd8d83656766ad213f82f1d09fff33ef5738595f0f9ec70b436",
   "status": 200,
-  "checked_at": "2026-12-31T12:13:00.008031+09:00",
+  "checked_at": "2027-01-01T10:00:07.127208+09:00",
   "text_len": 164
  },
  "paypay-bank": {
   "hash": "a54ae57d0c0d7b63529bb212618b66978dc7edc26126c9fe6cff61ec3c07c686",
   "status": 200,
-  "checked_at": "2026-12-31T12:13:00.008031+09:00",
+  "checked_at": "2027-01-01T10:00:07.127208+09:00",
   "text_len": 408
  },
  "waon-campaign": {
@@ -140,25 +140,25 @@
  "nanaco-campaign": {
   "hash": "0966ab3f306a53e434453acee1a6dde9cd471bc81e4b8e13091bbe10d551dc0a",
   "status": 200,
-  "checked_at": "2026-12-31T12:13:00.008031+09:00",
+  "checked_at": "2027-01-01T10:00:07.127208+09:00",
   "text_len": 136
  },
  "rakuten-pointclub": {
   "hash": "bcd3076ab4a96038c3e11461f9779af2e6aa14a92d56d6907aca50f174dee71c",
   "status": 200,
-  "checked_at": "2026-12-31T12:13:00.008031+09:00",
+  "checked_at": "2027-01-01T10:00:07.127208+09:00",
   "text_len": 510
  },
  "docomo-home5g": {
-  "hash": "008fb97aeca3d03172e0765c238b7045beb3645226ce0f08835039b0828d5f35",
+  "hash": "fc089fa09e41d7bebc06bec25962b5064e15ac7d9f678f836c229bb1b99e7fca",
   "status": 200,
-  "checked_at": "2026-12-31T12:13:00.008031+09:00",
+  "checked_at": "2027-01-01T10:00:07.127208+09:00",
   "text_len": 1002
  },
  "biglobe-campaign": {
   "hash": "48ae1bf983f51a691f4f291b081358d7108673990807e39eee3fd050f9957e78",
   "status": 200,
-  "checked_at": "2026-12-31T12:13:00.008031+09:00",
+  "checked_at": "2027-01-01T10:00:07.127208+09:00",
   "text_len": 1172
  },
  "chiba-pref": {
@@ -192,10 +192,10 @@
   "text_len": 2732
  },
  "amazon-prime": {
-  "hash": "a6bf7a78b87d7dca3adc4b29f03803d3f0488bd521389ff817a07687c671a095",
+  "hash": "84da1edfc7e047e8998128c534b0849bcfbf3f3e26986bab94569f6646ecb9cc",
   "status": 200,
-  "checked_at": "2026-12-31T12:13:00.008031+09:00",
-  "text_len": 2012
+  "checked_at": "2027-01-01T10:00:07.127208+09:00",
+  "text_len": 2022
  },
  "subaru-campaign": {
   "hash": "0f61e70354dcfbdfcc9fda327b9cf722202b8485498cac8cacefda664fde94fe",
@@ -210,9 +210,9 @@
   "text_len": 415
  },
  "rakuten-mobile-campaign": {
-  "hash": "c4f2d1e0c516417f43319568c8de2689a1e49c33d5551c3633adf367c07a3be5",
+  "hash": "e2702eddc10f3fab5a97805af3b16902c08ec5fc975077f086c59de30e37a648",
   "status": 200,
-  "checked_at": "2026-12-31T12:13:00.008031+09:00",
-  "text_len": 3794
+  "checked_at": "2027-01-01T10:00:07.127208+09:00",
+  "text_len": 3738
  }
 }
