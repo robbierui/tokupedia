@@ -193,3 +193,43 @@ sources:
     url: "https://fcard.pocketcard.co.jp/campaign/"
     category: money
     frequency: hot
+  # 2027-01-01 追加（代替一手源・不足カテゴリ補強。全て patrol UA で 200・本文抽出確認済み）
+  # 403で見送り: アイペット損保/トヨタ/ベネッセ/JAL/三井住友カード/マツダ/イオンカード、接続断: 楽天カード/PR TIMESキーワード
+  - id: pshoken
+    name: "PS保険（ペット保険）"
+    url: "https://www.pshoken.co.jp/"
+    content_selector: "main"
+    category: pet
+    frequency: weekly
+  - id: aeonpet
+    name: "イオンペット"
+    url: "https://www.aeonpet.com/"
+    category: pet
+    frequency: weekly
+  - id: homes
+    name: "LIFULL HOME'S"
+    url: "https://www.homes.co.jp/"
+    content_selector: "main"
+    category: housing
+    frequency: weekly
+  - id: daihatsu
+    name: "ダイハツ"
+    url: "https://www.daihatsu.co.jp/"
+    content_selector: "main"
+    category: car
+    frequency: weekly
+  - id: mext
+    name: "文部科学省"
+    url: "https://www.mext.go.jp/"
+    category: parenting-education
+    frequency: weekly
+  - id: inzai-city
+    name: "印西市"
+    url: "https://www.city.inzai.lg.jp/"
+    category: government
+    frequency: weekly
+  - id: chiba-city
+    name: "千葉市"
+    url: "https://www.city.chiba.jp/"
+    category: government
+    frequency: weekly

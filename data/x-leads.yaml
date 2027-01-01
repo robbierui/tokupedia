@@ -1,0 +1,25 @@
+# X线索源清单（@tokupedia_jp 已关注的官方号，2027-01-01 整理）
+# 重要: X 只作线索，触发定向巡检；收录仍须核官方一手来源，不得直接按 X 帖收录。
+# 关注节奏: 每天 5-8 个，约 500 长期目标，限流即停。本清单随关注进展更新。
+schema_version: 1
+updated_at: "2027-01-01"
+policy: "leads-only; verify on official source before publishing"
+accounts:
+  - handle: "@moppy_official"
+    name: "モッピー公式"
+    category: points
+  - handle: "@ecnavi"
+    name: "ECナビ公式"
+    category: points
+  - handle: "@point_town"
+    name: "ポイントタウン公式"
+    category: points
+  - handle: "@chobirich_staff"
+    name: "ちょびリッチ公式"
+    category: points
+  - handle: "@MikoshiOfficial"
+    name: "みこし公式"
+    category: points
+  - handle: "@gmo_poikatsu"
+    name: "GMOポイ活公式"
+    category: points
