@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import DealCard from "../../components/DealCard.astro";
-import { CATEGORIES, getDeals } from "../../lib/data";
+import { CATEGORIES, CERTAINTY_BADGE, GRADE_LABEL, getDeals } from "../../lib/data";
 
 const deals = getDeals(); // active first, expired sink to the bottom
 const counts = new Map<string, number>();
@@ -12,7 +12,7 @@ const emptyCats = CATEGORIES.filter((c) => (counts.get(c.id) ?? 0) === 0);
 
 <Base title="お得情報" description="期限のあるキャンペーン・特典・セール情報を、対象条件・注意点・確認日つきで整理。" current="deals">
   <h1>お得情報</h1>
-  <p class="lead">ランク順（S→C）に表示しています。終了したものは下部に「終了済み」として残します。</p>
+  <p class="lead">終了済みのお得情報は一覧の下部に表示します。</p>
 
   <ul class="chips" id="category-chips" aria-label="カテゴリで絞り込む">
     <li><button type="button" class="chip" data-filter="all" aria-pressed="true">すべて<span class="count">{deals.length}件</span></button></li>
@@ -39,44 +39,152 @@ const emptyCats = CATEGORIES.filter((c) => (counts.get(c.id) ?? 0) === 0);
     </details>
   )}
 
-  <p class="count-note" id="result-count">{deals.length}件を表示中</p>
+  <div class="controls" data-pagefind-ignore>
+    <label>グレード
+      <select name="grade">
+        <option value="">すべて</option>
+        {Object.keys(GRADE_LABEL).map((grade) => <option value={grade}>{grade}</option>)}
+      </select>
+    </label>
+    <label>確定性
+      <select name="certainty">
+        <option value="">すべて</option>
+        {Object.entries(CERTAINTY_BADGE).map(([value, label]) => <option value={value}>{label}</option>)}
+      </select>
+    </label>
+    <label>並び替え
+      <select name="sort">
+        <option value="">ランク順（S→C）</option>
+        <option value="deadline">締切が近い順</option>
+        <option value="amount">金額が高い順</option>
+        <option value="verified">確認日が新しい順</option>
+      </select>
+    </label>
+  </div>
+  <div class="results">
+    <span class="count-note" id="result-count" role="status">{deals.length}件を表示中</span>
+    <button type="button" id="reset-filters">条件をリセット</button>
+  </div>
   <ul class="card-list" id="deal-list">
     {deals.map((deal) => <DealCard deal={deal} />)}
   </ul>
-  <p class="empty-note" id="empty-note" hidden>このカテゴリのお得情報はまだありません。</p>
+  <p class="empty-note" id="empty-note" hidden>条件に合うお得情報はありません。</p>
 
-  <script is:inline>
-    (function () {
-      var chips = document.querySelectorAll("#category-chips [data-filter]");
-      var items = document.querySelectorAll("#deal-list > li");
-      var countEl = document.getElementById("result-count");
-      var emptyEl = document.getElementById("empty-note");
-      function apply(cat) {
-        var shown = 0;
-        items.forEach(function (li) {
-          var card = li.querySelector("[data-category]");
-          var match = cat === "all" || (card && card.getAttribute("data-category") === cat);
-          li.hidden = !match;
-          if (match) shown++;
-        });
-        chips.forEach(function (chip) {
-          chip.setAttribute("aria-pressed", chip.getAttribute("data-filter") === cat ? "true" : "false");
-        });
-        countEl.textContent = shown + "件を表示中";
-        emptyEl.hidden = shown !== 0;
-      }
-      chips.forEach(function (chip) {
-        chip.addEventListener("click", function () {
-          var cat = chip.getAttribute("data-filter");
-          apply(cat);
-          var url = new URL(location.href);
-          if (cat === "all") url.searchParams.delete("cat");
-          else url.searchParams.set("cat", cat);
-          history.replaceState(null, "", url);
-        });
+  <script>
+    const chips = Array.from(document.querySelectorAll<HTMLButtonElement>(".chips [data-filter]"));
+    const grade = document.querySelector<HTMLSelectElement>('select[name="grade"]')!;
+    const certainty = document.querySelector<HTMLSelectElement>('select[name="certainty"]')!;
+    const sort = document.querySelector<HTMLSelectElement>('select[name="sort"]')!;
+    const controls = [grade, certainty, sort];
+    const list = document.getElementById("deal-list")!;
+    const items = Array.from(list.querySelectorAll("li"), (li) => {
+      const card = li.querySelector("article")!;
+      const data = card.dataset;
+      return {
+        li, data,
+        ended: card.classList.contains("is-ended"),
+        deadline: data.deadline ? Date.parse(data.deadline) : Infinity,
+        amount: data.amount ? Number(data.amount) : -Infinity,
+        verified: data.verified ? Date.parse(data.verified) : -Infinity,
+      };
+    });
+
+    const params = new URLSearchParams(location.search);
+    let category = chips.find((chip) => chip.dataset.filter === params.get("cat")) ?? chips[0];
+    const details = category.closest("details");
+    if (details) details.open = true;
+    for (const select of controls) {
+      select.value = params.get(select.name) ?? "";
+      if (select.selectedIndex < 0) select.selectedIndex = 0;
+    }
+
+    function render() {
+      chips.forEach((chip) => chip.setAttribute("aria-pressed", String(chip === category)));
+      const cat = category.dataset.filter;
+      // Start from the original rank order so ties and reset are deterministic.
+      const ordered = [...items].sort((a, b) => {
+        if (a.ended !== b.ended) return a.ended ? 1 : -1;
+        switch (sort.value) {
+          case "deadline": return a.deadline - b.deadline;
+          case "amount": return b.amount - a.amount;
+          case "verified": return b.verified - a.verified;
+          default: return 0;
+        }
       });
-      var initial = new URLSearchParams(location.search).get("cat");
-      if (initial) apply(initial);
-    })();
+      let shown = 0;
+      for (const { li, data } of ordered) {
+        const match = (cat === "all" || data.category === cat)
+          && (!grade.value || data.grade === grade.value)
+          && (!certainty.value || data.certainty === certainty.value);
+        li.hidden = !match;
+        if (match) shown++;
+        list.append(li);
+      }
+      document.getElementById("result-count")!.textContent = shown + "件を表示中";
+      document.getElementById("empty-note")!.hidden = shown !== 0;
+    }
+
+    function update() {
+      const url = new URL(location.href);
+      const cat = category.dataset.filter!;
+      if (cat === "all") url.searchParams.delete("cat");
+      else url.searchParams.set("cat", cat);
+      for (const { name, value } of controls) {
+        if (value) url.searchParams.set(name, value);
+        else url.searchParams.delete(name);
+      }
+      history.replaceState(history.state, "", url);
+      render();
+    }
+
+    chips.forEach((chip) => chip.addEventListener("click", () => {
+      category = chip;
+      update();
+    }));
+    controls.forEach((select) => select.addEventListener("change", update));
+    document.getElementById("reset-filters")!.addEventListener("click", () => {
+      category = chips[0];
+      controls.forEach((select) => select.selectedIndex = 0);
+      update();
+    });
+    render();
   </script>
+
+  <style>
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.4fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    label { min-width: 0; color: var(--body); font-size: 0.84rem; font-weight: 700; }
+    select {
+      display: block;
+      width: 100%;
+      margin-top: 4px;
+      padding: 9px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 400;
+    }
+    .results { display: flex; align-items: center; justify-content: space-between; margin: 4px 0; }
+    #reset-filters {
+      background: none;
+      border: 0;
+      color: var(--accent);
+      font: inherit;
+      font-size: 0.86rem;
+      padding: 10px 0;
+      cursor: pointer;
+    }
+    #reset-filters:hover { text-decoration: underline; }
+    @media (max-width: 580px) {
+      .controls { grid-template-columns: 1fr 1.3fr; }
+      label:last-child { grid-column: 1 / -1; }
+    }
+  </style>
 </Base>
