@@ -1,0 +1,45 @@
+schema_version: 1
+id: deal-rakuten-ichiba-newyear-pointup-2027
+type: deal
+title_ja: "楽天市場 新春ポイントアップ祭：エントリー＆合計5,000円以上で最大7倍、上限5,000ポイント"
+summary_ja: "2027年1月1日〜3日、エントリーのうえ楽天市場で合計5,000円（税込）以上買うとポイント2倍、45,000円以上で7倍になる（特典上限5,000ポイント）"
+category: shopping-food
+tags: ["ネットショッピング", "ポイント"]
+merchant: "楽天市場"
+grade: A
+value_min_jpy: null
+value_max_jpy: 5000
+required_spend_jpy: 5000
+certainty: estimated
+start_at: "2027-01-01T00:00:00+09:00"
+end_at: "2027-01-03T23:59:59+09:00"
+deadlines:
+- kind: entry
+  at: "2027-01-03T23:59:59+09:00"
+  label_ja: "エントリー・購入期限"
+region: "全国"
+eligibility:
+- "全楽天会員で、買い物の前にエントリーする方"
+- "期間中のお買い物合計金額が5,000円（税込・送料別・クーポン適用後）以上"
+eligibility_structured:
+  region_codes: [JP]
+  new_customer_only: false
+  requires: []
+  household: null
+steps:
+- "公式ページでエントリーする（エントリー前の買い物は対象外）"
+- "2027年1月3日23:59までに楽天市場で合計5,000円以上買い物する"
+- "合計金額に応じて2倍（5,000円〜）・3倍（10,000円〜）・5倍（30,000円〜）・7倍（45,000円〜）のポイントが付く"
+risk_notes:
+- "特典ポイントは税抜・送料別・クーポン適用後の金額に対して付与され、上限は5,000ポイント（期間限定）"
+- "特典ポイント付与は2027年2月15日頃、有効期限は2027年3月31日23:59まで"
+- "倍率は通常ポイント1倍を含む。実際に得られる特典は購入金額により大きく異なる"
+source_urls:
+- "https://event.rakuten.co.jp/newyear/campaign/pointup/"
+verification_status: verified
+verified_at: "2027-01-01"
+verified_by: tokupedia-team
+created_at: "2027-01-01T14:00:00+09:00"
+updated_at: "2027-01-01T14:00:00+09:00"
+status: active
+related_ids: []

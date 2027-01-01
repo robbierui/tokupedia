@@ -1,0 +1,45 @@
+schema_version: 1
+id: deal-rebates-apple-new-year-2027
+type: deal
+title_ja: "楽天リーベイツ経由 Appleの初売り2027：Gift Card＋楽天ポイント還元（例：iPhone 17で20,781円相当）"
+summary_ja: "2027年1月2日〜5日、楽天リーベイツ経由でApple Storeオンラインの初売り対象製品を買うと、Apple Gift Cardに加え楽天ポイント還元が付く"
+category: shopping-food
+tags: ["ネットショッピング", "ポイント", "割引"]
+merchant: "楽天リーベイツ"
+grade: S
+value_min_jpy: null
+value_max_jpy: 20781
+required_spend_jpy: null
+certainty: estimated
+start_at: "2027-01-02T00:00:00+09:00"
+end_at: "2027-01-05T23:59:59+09:00"
+deadlines:
+- kind: purchase
+  at: "2027-01-05T23:59:59+09:00"
+  label_ja: "お買い物対象期間終了"
+region: "全国"
+eligibility:
+- "楽天リーベイツ経由でApple Storeオンラインで初売り対象製品を購入する方"
+- "事前エントリー特典・楽天カード特典はそれぞれ条件を満たす方"
+eligibility_structured:
+  region_codes: [JP]
+  new_customer_only: false
+  requires: []
+  household: null
+steps:
+- "事前エントリーを済ませる"
+- "2027年1月2日00:00〜1月5日23:59に楽天リーベイツ経由でApple Storeオンラインへ進む"
+- "初売り対象製品を購入する（楽天カード払いで特典が上乗せされる場合がある）"
+risk_notes:
+- "還元例はiPhone 17 256GB（159,800円）購入時：Apple Gift Card 12,000円分＋Appleキャンペーン3%＋事前エントリー1.5%＋楽天カード1.5%で合計20,781円相当。製品・条件により大きく異なる"
+- "初売り対象製品・Apple Watchアクセサリー以外は1.0%還元"
+- "特典ポイントには景品表示法による進呈上限・条件がある。Apple Storeアプリは楽天カード分割特典の対象外"
+source_urls:
+- "https://www.rebates.jp/event/apple-new-year"
+verification_status: verified
+verified_at: "2027-01-01"
+verified_by: tokupedia-team
+created_at: "2027-01-01T14:00:00+09:00"
+updated_at: "2027-01-01T14:00:00+09:00"
+status: active
+related_ids: []
