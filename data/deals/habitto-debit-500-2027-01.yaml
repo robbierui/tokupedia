@@ -1,0 +1,43 @@
+schema_version: 1
+id: deal-habitto-debit-500-2027-01
+type: deal
+title_ja: "Habittoデビットカード：対象の買い物累計5,000円以上でもれなく500円キャッシュバック（1月17日まで）"
+summary_ja: "2027年1月17日まで、Habittoデビットカードでネット通販・スーパーなどの対象の買い物を累計5,000円以上使うと、もれなく現金500円がキャッシュバックされる。エントリー不要、1人1回"
+category: money
+tags: ["クレジットカード"]
+merchant: "Habitto（GMOあおぞらネット銀行ハビト支店）"
+grade: B
+value_min_jpy: null
+value_max_jpy: 500
+required_spend_jpy: 5000
+certainty: certain
+start_at: "2026-12-14T00:00:00+09:00"
+end_at: "2027-01-17T23:59:59+09:00"
+deadlines:
+- kind: entry
+  at: "2027-01-17T23:59:59+09:00"
+  label_ja: "利用期限"
+region: "全国"
+eligibility:
+- "2027年1月17日までにハビト支店口座のアプリ連携が完了している方"
+eligibility_structured:
+  region_codes: [JP]
+  new_customer_only: false
+  requires: []
+  household: null
+steps:
+- "Habittoデビットカードで対象の買い物（ネット通販・スーパー等）を累計5,000円以上使う"
+- "エントリーは不要。2027年1月29日までに500円が振り込まれる"
+risk_notes:
+- "コンビニ・飲食店・カフェ・デリバリー・サブスク・交通系ICチャージ・公共料金等は対象外"
+- "業種区分（MCC）判定のため対象外になる取引がある。5,000円を少し超える利用が安全"
+- "通常の0.8％現金還元は別枠で付く"
+source_urls:
+- "https://www.habitto.com/newsroom/nenmatsu-card-campaign/"
+verification_status: verified
+verified_at: "2027-01-02"
+verified_by: tokupedia-team
+created_at: "2027-01-02T15:30:00+09:00"
+updated_at: "2027-01-02T15:30:00+09:00"
+status: active
+related_ids: []

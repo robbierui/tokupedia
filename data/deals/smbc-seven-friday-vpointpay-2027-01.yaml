@@ -1,0 +1,44 @@
+schema_version: 1
+id: deal-smbc-seven-friday-vpointpay-2027-01
+type: deal
+title_ja: "金曜日はセブン‐イレブンでVポイントPay最大20％還元（上乗せ10％・上限500ポイント、1月29日まで・要エントリー）"
+summary_ja: "2027年1月29日までの金曜日、エントリーのうえセブン‐イレブンでVポイントPayのスマホVisaタッチ決済（ポイントで支払うON）を使うと最大20％還元。キャンペーン上乗せ分は10％で上限500ポイント"
+category: points
+tags: ["ポイント", "電子マネー"]
+merchant: "三井住友カード"
+grade: B
+value_min_jpy: null
+value_max_jpy: 500
+required_spend_jpy: 5000
+certainty: estimated
+start_at: "2026-12-24T00:00:00+09:00"
+end_at: "2027-01-29T23:59:59+09:00"
+deadlines:
+- kind: entry
+  at: "2027-01-29T23:59:59+09:00"
+  label_ja: "利用期限"
+region: "全国"
+eligibility:
+- "エントリーし、セブン‐イレブンアプリとVポイントPayアプリにVポイントを連携する方"
+eligibility_structured:
+  region_codes: [JP]
+  new_customer_only: false
+  requires: []
+  household: null
+steps:
+- "公式ページでエントリーする（1月29日まで）"
+- "セブン‐イレブンアプリとVポイントPayアプリにVポイントを設定・連携する"
+- "金曜日に「ポイントで支払う」をONにしてVポイントPayのスマホVisaタッチ決済で払う"
+risk_notes:
+- "対象日は金曜日のみ（1月8日・15日・22日・29日）。たばこ購入分は対象外"
+- "最大20％の内訳は通常0.5％＋セブン利用特典9％＋セブンマイル0.5％＋キャンペーン10％"
+- "上乗せ分は2027年3月末頃付与予定。iDでの利用は対象外"
+source_urls:
+- "https://www.smbc-card.com/mem/cardinfo/26/cardinfo7245017.jsp"
+verification_status: verified
+verified_at: "2027-01-02"
+verified_by: tokupedia-team
+created_at: "2027-01-02T15:30:00+09:00"
+updated_at: "2027-01-02T15:30:00+09:00"
+status: active
+related_ids: []

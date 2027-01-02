@@ -1,0 +1,43 @@
+schema_version: 1
+id: deal-nanaco-smart-touch-10x-2027-01
+type: deal
+title_ja: "nanacoクレジットカード等のスマホタッチ決済でnanacoポイント10倍（200円で10ポイント、1月15日まで）"
+summary_ja: "2027年1月15日まで、対象カードをApple Pay・Google Payに設定してスマホタッチ決済で払うと、通常200円で1ポイントのところ10nanacoポイントがたまる（追加分上限2,000ポイント）。エントリー不要"
+category: points
+tags: ["ポイント", "クレジットカード"]
+merchant: "セブン・カードサービス"
+grade: B
+value_min_jpy: null
+value_max_jpy: 2000
+required_spend_jpy: 44444
+certainty: estimated
+start_at: "2026-11-16T00:00:00+09:00"
+end_at: "2027-01-15T23:59:59+09:00"
+deadlines:
+- kind: entry
+  at: "2027-01-15T23:59:59+09:00"
+  label_ja: "利用期限"
+region: "全国"
+eligibility:
+- "nanacoクレジットカード、またはnanacoクレジットカードアプリに登録したセブンカード・プラスをお持ちの方"
+eligibility_structured:
+  region_codes: [JP]
+  new_customer_only: false
+  requires: []
+  household: null
+steps:
+- "対象カードをApple Pay・Google Payに設定する"
+- "スマホのタッチ決済で支払う（エントリー不要）"
+risk_notes:
+- "カード本体での支払い・QUICPayは対象外"
+- "追加ポイント上限は期間ごとに2,000ポイント。12月16日〜1月15日分は2027年3月末進呈予定"
+- "上限到達には約44,444円の利用が必要。約6,667円の利用で追加分約300ポイント"
+source_urls:
+- "https://www.nanaco-net.jp/cp/cp_nacreplus_apgp2611.html"
+verification_status: verified
+verified_at: "2027-01-02"
+verified_by: tokupedia-team
+created_at: "2027-01-02T15:30:00+09:00"
+updated_at: "2027-01-02T15:30:00+09:00"
+status: active
+related_ids: []

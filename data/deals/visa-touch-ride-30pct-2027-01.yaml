@@ -1,0 +1,44 @@
+schema_version: 1
+id: deal-visa-touch-ride-30pct-2027-01
+type: deal
+title_ja: "Visaのタッチ決済で乗車30％キャッシュバック：東急線と東京メトロ・都営地下鉄で各上限600円（1月11日まで）"
+summary_ja: "2027年1月11日まで、東急線と東京メトロ・都営地下鉄でVisaのタッチ決済を使って乗車すると運賃の30％がキャッシュバックされる。上限は東急線で600円、メトロ・都営合算で600円、両方で最大1,200円。エントリー不要"
+category: travel-leisure
+tags: ["クレジットカード"]
+merchant: "Visa（東急電鉄・東京メトロ・東京都交通局）"
+grade: B
+value_min_jpy: null
+value_max_jpy: 1200
+required_spend_jpy: 4000
+certainty: estimated
+start_at: "2026-11-26T00:00:00+09:00"
+end_at: "2027-01-11T23:59:59+09:00"
+deadlines:
+- kind: entry
+  at: "2027-01-11T23:59:59+09:00"
+  label_ja: "利用期限"
+region: "東京都・神奈川県（東急線・東京メトロ・都営地下鉄沿線）"
+eligibility:
+- "日本国内発行の対象Visaカード（クレジット・デビット・プリペイド）でタッチ決済乗車する方"
+eligibility_structured:
+  region_codes: [JP]
+  new_customer_only: false
+  requires: []
+  household: null
+steps:
+- "対象カードを用意する（エントリー不要）"
+- "改札でVisaのタッチ決済で入場・出場する（同じカードを使う）"
+- "各枠とも運賃合計2,000円で上限600円に到達"
+risk_notes:
+- "東急線のスマホタッチは公式案内が一致していないため実物カードが確実"
+- "対象外カードあり。iD・QUICPay、交通系ICへのチャージは対象外"
+- "還元はキャンペーン終了から約4か月後が目途。早期終了の可能性あり"
+source_urls:
+- "https://plus.tokyu.co.jp/campaigns/2612visa"
+verification_status: verified
+verified_at: "2027-01-02"
+verified_by: tokupedia-team
+created_at: "2027-01-02T15:30:00+09:00"
+updated_at: "2027-01-02T15:30:00+09:00"
+status: active
+related_ids: []
