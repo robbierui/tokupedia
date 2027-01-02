@@ -66,6 +66,7 @@ const hostOf = (u: string) => {
   description={guide.summary_ja}
   current="guides"
   articleSection={categoryLabel(guide.category)}
+  ogImage={`/og/guides/${Astro.params.slug}.png`}
   robotsNoindex={guide.noindex === true}
 >
   <p class="breadcrumb"><a href="/guides/">攻略ガイド</a> / <a href={`/guides/?cat=${guide.category}`}>{categoryLabel(guide.category)}</a></p>

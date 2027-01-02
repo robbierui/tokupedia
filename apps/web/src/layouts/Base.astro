@@ -22,11 +22,13 @@ interface Props {
   /** Emit <meta name="robots" content="noindex,follow"> (high-risk guides). */
   robotsNoindex?: boolean;
   articleSection?: string;
+  /** Per-page OG image path (deal/guide cards); defaults to /og.png. */
+  ogImage?: string;
 }
 
-const { title, description, current, noIndex = false, robotsNoindex = false, articleSection } = Astro.props;
+const { title, description, current, noIndex = false, robotsNoindex = false, articleSection, ogImage } = Astro.props;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
-const imageUrl = new URL("/og.png", Astro.site).href;
+const imageUrl = new URL(ogImage ?? "/og.png", Astro.site).href;
 const pageTitle =
   title === "トクペディア"
     ? "トクペディア | 日本在住者向けお得情報とくらしの攻略"

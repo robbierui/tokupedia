@@ -50,6 +50,7 @@ const hostOf = (u: string) => {
   description={deal.summary_ja}
   current="deals"
   articleSection={categoryLabel(deal.category)}
+  ogImage={`/og/deals/${Astro.params.slug}.png`}
   noIndex={!deal.is_public}
 >
   <p class="breadcrumb"><a href="/deals/">お得情報</a> / {categoryLabel(deal.category)}</p>

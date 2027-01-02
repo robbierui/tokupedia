@@ -15,6 +15,8 @@
     "marked": "^18.4.5"
   },
   "devDependencies": {
-    "pagefind": "^1.6.0"
+    "@resvg/resvg-js": "^2.6.2",
+    "pagefind": "^1.6.0",
+    "satori": "^0.67.2"
   }
 }
