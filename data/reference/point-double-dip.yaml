@@ -1,0 +1,48 @@
+# ポイント二重取りガイドの易変数字（還元率・上限・条件等）
+# 数字は公式サイトで確認し、確認日と出典URLを必ず記録する。制度・条件は変わるため定期再確認。
+schema_version: 1
+verified_at: "2027-01-02"
+stale_after_days: 90
+items:
+  - key: rakuten_card_basic
+    label: "楽天カード基本還元率"
+    value: "通常100円につき1ポイント（1.0％）。公共料金・税金などは500円につき1ポイント（0.2％）"
+    conditions: "利用先により還元率が異なる。対象外の利用先もある"
+    source_url: "https://www.rakuten-card.co.jp/point/pointrate/"
+    verified_at: "2027-01-02"
+  - key: rakuten_ichiba_3bai
+    label: "楽天市場×楽天カード合計3倍の内訳"
+    value: "通常ポイント1倍+楽天カード通常分1倍（100円につき1ポイント、通常ポイント）+特典分1倍（消費税・送料・ラッピング料除く、期間限定ポイント、月1,000ポイント上限）"
+    conditions: "特典分は期間限定ポイントで有効期限が短い"
+    source_url: "https://www.rakuten-card.co.jp/point/pointrate/"
+    verified_at: "2027-01-02"
+  - key: dcard_kaitei_20270104
+    label: "dカード還元率改定"
+    value: "2027年1月4日利用分から通常決済は200円（税込）につき1ポイント（0.5％）。dカード GOLD U/GOLD/PLATINUMは100円につき1ポイント"
+    conditions: "公共料金・税金など一部利用先は従来から200円につき1ポイント"
+    source_url: "https://dcard.docomo.ne.jp/st/beginner_about/attention/index.html"
+    verified_at: "2027-01-02"
+  - key: dbarai_dcard_gokei
+    label: "d払い×dカード合計還元率"
+    value: "d払い基本0.5％（200円につき1ポイント）+dカード支払い特典0.5％（200円につき1ポイント）=合計1.0％（200円につき2ポイント）。dポイントカード提示分は別途（還元率1.0％のお店では100円ごとに1ポイント）"
+    conditions: "dカード支払い特典分は期間・用途限定ポイント。d払いはdカード決済ポイントの進呈対象外"
+    source_url: "https://dcard.docomo.ne.jp/st/beginner_about/attention/index.html"
+    verified_at: "2027-01-02"
+  - key: smbc_7percent
+    label: "三井住友カード対象コンビニ・飲食店還元"
+    value: "対象店舗でスマホのタッチ決済/モバイルオーダー200円（税込）につき7％還元。Oliveフレキシブルペイ クレジットモードは8％。セブン‐イレブン最大11％のうち0.5％はアプリ提示のセブンマイル分"
+    conditions: "2027年2月1日からミニストップとたばこ購入分は特典対象外。対象店舗は変更される"
+    source_url: "https://www.smbc-card.com/nyukai/pop/proper_p5.jsp"
+    verified_at: "2027-01-02"
+  - key: waon_point_2bai
+    label: "WAON POINT基本とイオングループ2倍"
+    value: "基本200円（税込）ごとに1ポイント（0.5％）。イオングループ対象店舗ではカード払い・AEON Pay・電子マネーWAONとも200円ごとに2ポイント（1.0％）。毎月20日・30日お客さま感謝デー5％OFF、毎月10日ありが10デーは基本の5倍（200円で5ポイント）"
+    conditions: "一部対象外商品あり。WAON POINT利用分は対象外"
+    source_url: "https://www.aeon.co.jp/point/save/anytime"
+    verified_at: "2027-01-02"
+  - key: paypay_step
+    label: "PayPayステップ付与率"
+    value: "PayPay残高払い基本0.5％、PayPayクレジット/PayPayカード基本1.0％。前月に支払回数30回以上（1回200円以上）かつ支払金額10万円以上で翌月+0.5％、最大1.5％"
+    conditions: "200円毎の決済が対象。チャージなど一部対象外"
+    source_url: "https://paypay.ne.jp/article/reward-rate/"
+    verified_at: "2027-01-02"
