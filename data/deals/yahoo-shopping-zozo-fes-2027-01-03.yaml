@@ -1,0 +1,45 @@
+schema_version: 1
+id: deal-yahoo-shopping-zozo-fes-2027-01-03
+type: deal
+title_ja: "Yahoo!ショッピング 本気のZOZO祭（1月3日）：ZOZOTOWN Yahoo!店で7,000円以上＋8％、プレミアムな日曜日と合わせて最大28％"
+summary_ja: "2027年1月3日0:00〜23:59、エントリーのうえZOZOTOWN Yahoo!店で1注文7,000円以上決済するとPayPayポイント（期間限定）＋8％（上限1,000円相当）。同日のプレミアムな日曜日（5,000円以上で＋5％、上限3,000円相当）やLYPプレミアム会員特典などと合わせると条件次第で最大28％になる"
+category: shopping-food
+tags: ["ネットショッピング", "ポイント"]
+merchant: "Yahoo!ショッピング（ZOZOTOWN Yahoo!店）"
+grade: A
+value_min_jpy: 560
+value_max_jpy: 1000
+required_spend_jpy: 7000
+certainty: estimated
+start_at: "2027-01-03T00:00:00+09:00"
+end_at: "2027-01-03T23:59:59+09:00"
+deadlines:
+- kind: entry
+  at: "2027-01-03T23:59:59+09:00"
+  label_ja: "エントリー・購入期限（1月3日のみ）"
+region: "全国"
+eligibility:
+- "Yahoo! JAPAN IDをお持ちで、注文前にキャンペーンへエントリーする方"
+- "ZOZOTOWN Yahoo!店で1注文につき7,000円以上決済する方（ZOZOTOWN外部サイトは対象外）"
+eligibility_structured:
+  region_codes: [JP]
+  new_customer_only: false
+  requires: []
+  household: null
+steps:
+- "2027年1月3日に公式ページでエントリーする（エントリー前の注文は対象外）"
+- "同日23:59までにZOZOTOWN Yahoo!店で1注文7,000円以上決済する"
+- "プレミアムな日曜日にも別途エントリーすると、対象ストアで5,000円以上の購入に＋5％（上限3,000円相当）が重なる"
+risk_notes:
+- "本気のZOZO祭の＋8％は上限1,000円相当（12,500円利用で到達）。最大28％はLYPプレミアム会員＋2％、プレミアムな日曜日＋5％、指定支払い方法最大＋5％、ZOZOTOWN Yahoo!店最大＋8％など条件をすべて満たした場合の合計"
+- "付与はPayPayポイント（期間限定）で2027年1月28日予定。利用先はLINEヤフーグループの一部サービス等に限られ、出金・譲渡不可"
+- "ギフト券・プリペイドカード等の対象外カテゴリーを含む注文は、同一注文の対象商品も含めキャンペーン対象外"
+source_urls:
+- "https://shopping.yahoo.co.jp/promotion/campaign/zozo_fes/"
+verification_status: verified
+verified_at: "2027-01-02"
+verified_by: tokupedia-team
+created_at: "2027-01-02T11:15:00+09:00"
+updated_at: "2027-01-02T11:15:00+09:00"
+status: active
+related_ids: []
