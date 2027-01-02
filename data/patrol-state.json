@@ -2,9 +2,9 @@
  "rakuten-event": {
   "hash": "773b8ca2a9820ac35c79be6fb90a0eed812e59e9a59041d42196cff326ca8ce7",
   "status": 200,
-  "checked_at": "2027-01-02T06:24:56.018774+09:00",
+  "checked_at": "2027-01-02T11:34:12.492571+09:00",
   "text_len": 2400,
-  "last_success_at": "2027-01-02T06:24:56.018774+09:00",
+  "last_success_at": "2027-01-02T11:34:12.492571+09:00",
   "last_changed_at": null,
   "content_selector": null,
   "links": [
@@ -133,10 +133,10 @@
  "amazon-jp-deals": {
   "hash": "f783c91a7c10545d0976b203703bb9002661f5d2a1302089f21e063f6c8bf138",
   "status": 200,
-  "checked_at": "2027-01-02T06:24:57.514840+09:00",
+  "checked_at": "2027-01-02T11:34:13.489004+09:00",
   "text_len": 1266,
-  "last_success_at": "2027-01-02T06:24:57.514840+09:00",
-  "last_changed_at": "2027-01-02T06:24:57.514840+09:00",
+  "last_success_at": "2027-01-02T11:34:13.489004+09:00",
+  "last_changed_at": "2027-01-02T11:34:13.489004+09:00",
   "content_selector": null,
   "links": [
    "https://advertising.amazon.co.jp/?ref=footer_advtsing_2_jp",
@@ -155,7 +155,7 @@
    "https://www.amazon.co.jp/b?node=18331758051",
    "https://www.amazon.co.jp/customer-preferences/country?ie=UTF8&preferencesReturnUrl=%2F&ref_=footer_icp_cp",
    "https://www.amazon.co.jp/customer-preferences/edit?ie=UTF8&preferencesReturnUrl=%2F&ref_=footer_lang",
-   "https://www.amazon.co.jp/events/fashiondealevent?_encoding=UTF8&ref_=cct_cg_FDEDOGoldbox_1a1&pd_rd_w=9Fe5v&content-id=amzn1.sym.517a779f-b8bd-4f83-b846-20f9150daa7e&pf_rd_p=517a779f-b8bd-4f83-b846-20f9150daa7e&pf_rd_r=XCE86CTDPEDJ98CWXJVC&pd_rd_wg=ssShx&pd_rd_r=650a972d-dd04-4391-9c3d-99afb896bdc1",
+   "https://www.amazon.co.jp/events/fashiondealevent?_encoding=UTF8&ref_=cct_cg_FDEDOGoldbox_1a1&pd_rd_w=0TwBl&content-id=amzn1.sym.517a779f-b8bd-4f83-b846-20f9150daa7e&pf_rd_p=517a779f-b8bd-4f83-b846-20f9150daa7e&pf_rd_r=T4NDTHQRQYW9FQEHQ26F&pd_rd_wg=320ZT&pd_rd_r=c0bc1c85-cfe6-47d4-8e30-fb466ddb6845",
    "https://www.amazon.co.jp/gp/browse.html?node=2038754051&ref_=footer_corpres",
    "https://www.amazon.co.jp/gp/browse.html?node=2113286051&plattr=JBCCMPFT&ref_=footer_pay_jp_ccmp",
    "https://www.amazon.co.jp/gp/browse.html?node=236032011&ref_=footer_gw_m_b_careers",
@@ -169,10 +169,10 @@
    "https://www.amazon.co.jp/gp/browse.html?node=5695748051&ref_=JP_AB_ONS_GW_FOO",
    "https://www.amazon.co.jp/gp/css/returns/homepage.html?ref_=footer_returns",
    "https://www.amazon.co.jp/gp/gc?ref_=footer_gc",
-   "https://www.amazon.co.jp/gp/help/customer/display.html?ie=UTF8&nodeId=201895600&ref_=cct_cg_FDEDOs03_1a1&pd_rd_w=P41XK&content-id=amzn1.sym.3a5eceeb-3d8e-4eb4-bec9-939e8c44b921&pf_rd_p=3a5eceeb-3d8e-4eb4-bec9-939e8c44b921&pf_rd_r=XCE86CTDPEDJ98CWXJVC&pd_rd_wg=ssShx&pd_rd_r=650a972d-dd04-4391-9c3d-99afb896bdc1",
-   "https://www.amazon.co.jp/gp/help/customer/display.html?ie=UTF8&nodeId=201895600&ref_=cct_cg_epdohero_1a1&pd_rd_w=L6HYy&content-id=amzn1.sym.d0e790c1-79fc-4800-b054-401046910cc8&pf_rd_p=d0e790c1-79fc-4800-b054-401046910cc8&pf_rd_r=XCE86CTDPEDJ98CWXJVC&pd_rd_wg=ssShx&pd_rd_r=650a972d-dd04-4391-9c3d-99afb896bdc1",
-   "https://www.amazon.co.jp/gp/help/customer/display.html?ie=UTF8&nodeId=GQ6B6RH72AX8D2TD&ref_=cct_cg_FDEDOs03_1a1&pd_rd_w=P41XK&content-id=amzn1.sym.3a5eceeb-3d8e-4eb4-bec9-939e8c44b921&pf_rd_p=3a5eceeb-3d8e-4eb4-bec9-939e8c44b921&pf_rd_r=XCE86CTDPEDJ98CWXJVC&pd_rd_wg=ssShx&pd_rd_r=650a972d-dd04-4391-9c3d-99afb896bdc1",
-   "https://www.amazon.co.jp/gp/help/customer/display.html?ie=UTF8&nodeId=GQ6B6RH72AX8D2TD&ref_=cct_cg_epdohero_1a1&pd_rd_w=L6HYy&content-id=amzn1.sym.d0e790c1-79fc-4800-b054-401046910cc8&pf_rd_p=d0e790c1-79fc-4800-b054-401046910cc8&pf_rd_r=XCE86CTDPEDJ98CWXJVC&pd_rd_wg=ssShx&pd_rd_r=650a972d-dd04-4391-9c3d-99afb896bdc1",
+   "https://www.amazon.co.jp/gp/help/customer/display.html?ie=UTF8&nodeId=201895600&ref_=cct_cg_FDEDOs03_1a1&pd_rd_w=JibhP&content-id=amzn1.sym.3a5eceeb-3d8e-4eb4-bec9-939e8c44b921&pf_rd_p=3a5eceeb-3d8e-4eb4-bec9-939e8c44b921&pf_rd_r=T4NDTHQRQYW9FQEHQ26F&pd_rd_wg=320ZT&pd_rd_r=c0bc1c85-cfe6-47d4-8e30-fb466ddb6845",
+   "https://www.amazon.co.jp/gp/help/customer/display.html?ie=UTF8&nodeId=201895600&ref_=cct_cg_epdohero_1a1&pd_rd_w=DMcx9&content-id=amzn1.sym.d0e790c1-79fc-4800-b054-401046910cc8&pf_rd_p=d0e790c1-79fc-4800-b054-401046910cc8&pf_rd_r=T4NDTHQRQYW9FQEHQ26F&pd_rd_wg=320ZT&pd_rd_r=c0bc1c85-cfe6-47d4-8e30-fb466ddb6845",
+   "https://www.amazon.co.jp/gp/help/customer/display.html?ie=UTF8&nodeId=GQ6B6RH72AX8D2TD&ref_=cct_cg_FDEDOs03_1a1&pd_rd_w=JibhP&content-id=amzn1.sym.3a5eceeb-3d8e-4eb4-bec9-939e8c44b921&pf_rd_p=3a5eceeb-3d8e-4eb4-bec9-939e8c44b921&pf_rd_r=T4NDTHQRQYW9FQEHQ26F&pd_rd_wg=320ZT&pd_rd_r=c0bc1c85-cfe6-47d4-8e30-fb466ddb6845",
+   "https://www.amazon.co.jp/gp/help/customer/display.html?ie=UTF8&nodeId=GQ6B6RH72AX8D2TD&ref_=cct_cg_epdohero_1a1&pd_rd_w=DMcx9&content-id=amzn1.sym.d0e790c1-79fc-4800-b054-401046910cc8&pf_rd_p=d0e790c1-79fc-4800-b054-401046910cc8&pf_rd_r=T4NDTHQRQYW9FQEHQ26F&pd_rd_wg=320ZT&pd_rd_r=c0bc1c85-cfe6-47d4-8e30-fb466ddb6845",
    "https://www.amazon.co.jp/gp/help/customer/display.html?nodeId=201047280&ref_=footer_iba",
    "https://www.amazon.co.jp/gp/help/customer/display.html?nodeId=202008070",
    "https://www.amazon.co.jp/gp/help/customer/display.html?nodeId=508510&ref_=footer_help",
@@ -207,9 +207,9 @@
  "paypay-campaign": {
   "hash": "08694a3f0d28cc71183ddc60e5515c74e1d190afcb4ee2d99f1238954417c7bd",
   "status": 200,
-  "checked_at": "2027-01-02T06:24:58.509978+09:00",
+  "checked_at": "2027-01-02T11:34:15.066560+09:00",
   "text_len": 1616,
-  "last_success_at": "2027-01-02T06:24:58.509978+09:00",
+  "last_success_at": "2027-01-02T11:34:15.066560+09:00",
   "last_changed_at": "2027-01-01T22:51:03.098100+09:00",
   "content_selector": null,
   "links": [
@@ -320,9 +320,9 @@
  "linemo-campaign": {
   "hash": "de1ca96a4473cefb90057d3717937aef765b8cf80ac66cf4625da08a5b50cfce",
   "status": 200,
-  "checked_at": "2027-01-02T06:24:59.962760+09:00",
+  "checked_at": "2027-01-02T11:34:16.153036+09:00",
   "text_len": 310,
-  "last_success_at": "2027-01-02T06:24:59.962760+09:00",
+  "last_success_at": "2027-01-02T11:34:16.153036+09:00",
   "last_changed_at": null,
   "content_selector": null,
   "links": [
@@ -358,12 +358,12 @@
   "text_len": 2043
  },
  "seven-eleven-campaign": {
-  "hash": "39dac614e1028fefe35e9e4353a990cca414e026339343c5e8e2ad35acb5a317",
+  "hash": "884728ae87b0683438be730f03a70896cd2453e9b08129d7ce9842458b87845b",
   "status": 200,
-  "checked_at": "2027-01-02T06:25:00.933071+09:00",
-  "text_len": 2518,
-  "last_success_at": "2027-01-02T06:25:00.933071+09:00",
-  "last_changed_at": "2027-01-02T06:25:00.933071+09:00",
+  "checked_at": "2027-01-02T11:34:16.540055+09:00",
+  "text_len": 2539,
+  "last_success_at": "2027-01-02T11:34:16.540055+09:00",
+  "last_changed_at": "2027-01-02T11:34:16.540055+09:00",
   "content_selector": null,
   "links": [
    "http://www.7-11bj.com/",
@@ -412,6 +412,7 @@
    "https://www.sej.co.jp/cmp/its_unxt2701.html",
    "https://www.sej.co.jp/cmp/mcm2701.html",
    "https://www.sej.co.jp/cmp/milk2612.html",
+   "https://www.sej.co.jp/cmp/ngy_blg2701.html",
    "https://www.sej.co.jp/cmp/okwr.html",
    "https://www.sej.co.jp/cmp/paypay2611.html",
    "https://www.sej.co.jp/cmp/plaichi.html",
@@ -464,8 +465,7 @@
    "https://www.sej.co.jp/products/index.html",
    "https://www.sej.co.jp/products/kurashigift.html",
    "https://www.sej.co.jp/products/yoyakubento.html",
-   "https://www.sej.co.jp/recruit/",
-   "https://www.sej.co.jp/rule.html"
+   "https://www.sej.co.jp/recruit/"
   ],
   "consecutive_failures": 0,
   "review_fields": {
@@ -496,9 +496,9 @@
  "familymart-campaign": {
   "hash": "e791af2dd3190f827fa971f13af8843778423953b071aca1dec30b43b66bca62",
   "status": 200,
-  "checked_at": "2027-01-02T06:25:01.541377+09:00",
+  "checked_at": "2027-01-02T11:34:17.611307+09:00",
   "text_len": 5539,
-  "last_success_at": "2027-01-02T06:25:01.541377+09:00",
+  "last_success_at": "2027-01-02T11:34:17.611307+09:00",
   "last_changed_at": "2027-01-02T06:25:01.541377+09:00",
   "content_selector": null,
   "links": [
@@ -630,9 +630,9 @@
  "lawson-campaign": {
   "hash": "a9266f92ae61bce7f4a4dc088c8585c2ce435fbf099917a6f67f56de9f2234d6",
   "status": 200,
-  "checked_at": "2027-01-02T06:25:01.849143+09:00",
+  "checked_at": "2027-01-02T11:34:18.239080+09:00",
   "text_len": 607,
-  "last_success_at": "2027-01-02T06:25:01.849143+09:00",
+  "last_success_at": "2027-01-02T11:34:18.239080+09:00",
   "last_changed_at": "2027-01-01T22:51:07.231324+09:00",
   "content_selector": null,
   "links": [
@@ -710,12 +710,12 @@
  },
  "waon-campaign": {
   "hash": "319f7e0ea39db3501da0fd866691fdb3fdcc14e42b9befa3929315e72d3dd405",
-  "status": 200,
-  "checked_at": "2027-01-02T06:25:02.694659+09:00",
+  "status": 403,
+  "checked_at": "2027-01-02T11:34:18.750809+09:00",
   "text_len": 682,
   "last_success_at": "2027-01-02T06:25:02.694659+09:00",
   "last_changed_at": "2027-01-02T06:25:02.694659+09:00",
-  "consecutive_failures": 0,
+  "consecutive_failures": 1,
   "content_selector": null,
   "links": [
    "https://iicoto.info/campaign/2611kagome/",
@@ -828,9 +828,9 @@
  "rakuten-mobile-campaign": {
   "hash": "dc201a8a82a3d192d5095c51c8e4667c5717788987ae9d007c9b003f0a5191c9",
   "status": 200,
-  "checked_at": "2027-01-02T06:24:56.946390+09:00",
+  "checked_at": "2027-01-02T11:34:12.728501+09:00",
   "text_len": 3707,
-  "last_success_at": "2027-01-02T06:24:56.946390+09:00",
+  "last_success_at": "2027-01-02T11:34:12.728501+09:00",
   "last_changed_at": "2027-01-01T22:51:00.903452+09:00",
   "content_selector": "main",
   "links": [
@@ -974,10 +974,10 @@
  },
  "rakuten-rebates": {
   "status": 200,
-  "checked_at": "2027-01-02T06:25:03.103975+09:00",
-  "last_success_at": "2027-01-02T06:25:03.103975+09:00",
-  "last_changed_at": "2027-01-02T06:25:03.103975+09:00",
-  "hash": "ceb827c8429e36967ce99fb4992a3cf8b6fc7ed73c848f5764215ea9be845cc8",
+  "checked_at": "2027-01-02T11:34:19.159908+09:00",
+  "last_success_at": "2027-01-02T11:34:19.159908+09:00",
+  "last_changed_at": "2027-01-02T11:34:19.159908+09:00",
+  "hash": "d9073aab125b4db3fa1ec1cd35681784aecbff7e1cd14e3483dafb9bc8b488ed",
   "content_selector": null,
   "links": [
    "https://ac.ebis.ne.jp/tr_set.php?argument=ZMhPE4GP&ai=rgp_mno_004886",
@@ -996,11 +996,13 @@
    "https://www.rebates.jp/admiral-gb.com?l-id=top_entity_1982",
    "https://www.rebates.jp/aeonshop?l-id=top_entity_1982",
    "https://www.rebates.jp/agoda.com?l-id=top_entity_1982",
+   "https://www.rebates.jp/agoda.com?l-id=top_entity_4",
    "https://www.rebates.jp/akachanhonpo",
    "https://www.rebates.jp/aliexpress.com?l-id=top_entity_4",
    "https://www.rebates.jp/amazingcre.jp?l-id=top_entity_1982",
    "https://www.rebates.jp/aoki?l-id=top_entity_1982",
    "https://www.rebates.jp/apple-store",
+   "https://www.rebates.jp/apple-store?l-id=top_entity_4",
    "https://www.rebates.jp/apple-store?l-id=top_prime_entity",
    "https://www.rebates.jp/bellemaison-jp",
    "https://www.rebates.jp/belluna-gourmet.com?l-id=top_entity_1982",
@@ -1035,7 +1037,6 @@
    "https://www.rebates.jp/event/guide-search/?l-id=top_secondarycarousel_guidesearch",
    "https://www.rebates.jp/event/new-stores/?l-id=secondary_carousel_new-stores",
    "https://www.rebates.jp/event/new-to-file/?l-id=top_secondarycarousel_new-to-file",
-   "https://www.rebates.jp/event/new-year-sale/?l-id=global_stickyfooter",
    "https://www.rebates.jp/event/new-year-sale/?l-id=secondary_carousel_newyearsale",
    "https://www.rebates.jp/event/new-year-sale?l-id=top_new-year-sale",
    "https://www.rebates.jp/event/new-year-sale?l-id=top_new-year-sale%3Fl-id%3Dtop_entity_1982",
@@ -1056,7 +1057,6 @@
    "https://www.rebates.jp/giglio.com?l-id=top_entity_1982",
    "https://www.rebates.jp/gregory.com?l-id=top_entity_1982",
    "https://www.rebates.jp/gu-japan",
-   "https://www.rebates.jp/gu-japan?l-id=top_entity_4",
    "https://www.rebates.jp/help",
    "https://www.rebates.jp/help/advertising",
    "https://www.rebates.jp/help/faq?l-id=global_footer_adjustment",
@@ -1082,7 +1082,7 @@
    "https://www.rebates.jp/jtb.co.com?l-id=top_entity_1982"
   ],
   "consecutive_failures": 0,
-  "text_len": 3255,
+  "text_len": 3264,
   "review_fields": {
    "金額・ポイント": [
     "3,000円",
@@ -1114,7 +1114,7 @@
     "17.5%"
    ],
    "日付": [
-    "1月7日",
+    "1/5",
     "1/7"
    ],
    "deal_signals": [
@@ -1135,8 +1135,8 @@
  },
  "famima-card-campaign": {
   "status": 200,
-  "checked_at": "2027-01-02T06:25:03.689623+09:00",
-  "last_success_at": "2027-01-02T06:25:03.689623+09:00",
+  "checked_at": "2027-01-02T11:34:19.887492+09:00",
+  "last_success_at": "2027-01-02T11:34:19.887492+09:00",
   "last_changed_at": "2027-01-01T22:51:09.126835+09:00",
   "hash": "80a1410894735c0c8a6ec711cd737b7609ced443e8c3c6953516d61793b36c07",
   "content_selector": null,
