@@ -85,9 +85,28 @@ jobs:
                   f.write("candidates=data/patrol-candidates.json\n")
           PY
       - name: Create pull request
+        id: create-pr
         # hot tier で変化なしの時は PR を作らない（毎時 PR の洪水防止）。
         # 状態台帳は主時段の daily tier PR でまとめて更新される。
         if: steps.body.outputs.changed == 'true' || steps.tier.outputs.tier == 'daily'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: ${{ steps.body.outputs.branch }}
+          title: "${{ steps.body.outputs.title }} ${{ github.run_id }}-${{ github.run_attempt }}（ai-proposal）"
+          body-path: /tmp/pr-body.md
+          labels: ai-proposal
+          add-paths: |
+            data/patrol-state.json
+            ${{ steps.body.outputs.candidates }}
+          commit-message: "patrol: 候補と状態を更新"
+
+      # GitHub API の間欠 500 で PR 作成だけ失敗した実例（2027-01-02 12:37/13:37 JST、
+      # ブランチ push 済み・PR 未作成）への再試行。60秒待って同じ条件で再実行する。
+      - name: Wait before retrying pull request creation
+        if: failure() && steps.create-pr.outcome == 'failure'
+        run: sleep 60
+      - name: Create pull request (retry)
+        if: failure() && steps.create-pr.outcome == 'failure'
         uses: peter-evans/create-pull-request@v7
         with:
           branch: ${{ steps.body.outputs.branch }}
