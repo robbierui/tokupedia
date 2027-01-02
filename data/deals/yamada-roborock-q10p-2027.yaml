@@ -1,0 +1,45 @@
+schema_version: 1
+id: deal-yamada-roborock-q10p-2027
+type: deal
+title_ja: "ヤマダデンキ新春特別価格：Roborock Q10P+が14,800円（税抜）・5,000台限定"
+summary_ja: "2027年1月2日10時から、全国のヤマダデンキ店舗でロボット掃除機「Roborock Q10P+」が税抜14,800円（税込16,280円）の特別価格。通常販売価格は税込89,800円、実売相場でも4万円台。5,000台限定で、なくなり次第終了"
+category: shopping-food
+tags: ["割引"]
+merchant: "ヤマダデンキ"
+grade: S
+value_min_jpy: 28520
+value_max_jpy: 73520
+required_spend_jpy: 16280
+certainty: estimated
+start_at: "2027-01-02T10:00:00+09:00"
+end_at: "2027-01-08T23:59:59+09:00"
+deadlines:
+- kind: purchase
+  at: "2027-01-08T23:59:59+09:00"
+  label_ja: "限定5,000台・なくなり次第終了（初売り期間中でも早期終了の場合あり）"
+region: "全国（ヤマダデンキ店舗）"
+eligibility:
+- "ヤマダデンキ店舗で購入する方"
+- "5,000台限定、先着順"
+eligibility_structured:
+  region_codes: [JP]
+  new_customer_only: false
+  requires: []
+  household: null
+steps:
+- "行く店舗に在庫があるか事前に確認する（限定5,000台、店舗ごとの割当は不明）"
+- "店頭で税込16,280円を支払って受け取る"
+risk_notes:
+- "お得額の内訳：メーカー通常販売価格税込89,800円（2026年12月20日時点）との差額は73,520円。実売相場は2026年12月時点で税込44,800円前後とされ、その場合でも約28,520円お得"
+- "セール価格14,800円は税抜き表示。税込は16,280円"
+- "期間は2027年1月2日10時から限定数量に達し次第終了。終了日は明示されていないため、初売り期間の1月8日を目安に掲載。早期に売り切れる可能性が高い"
+- "Q10P+は自動ゴミ収集ドック付き・水拭き対応モデル。モップ洗浄・乾燥は非対応（上位機種との違い）"
+source_urls:
+- "https://prtimes.com/main/html/rd/p/000000134.000085581.html"
+verification_status: verified
+verified_at: "2027-01-02"
+verified_by: tokupedia-team
+created_at: "2027-01-02T15:35:00+09:00"
+updated_at: "2027-01-02T15:35:00+09:00"
+status: active
+related_ids: []
