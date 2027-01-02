@@ -14,7 +14,7 @@ def main(dist: Path = DIST):
     data = json.loads((dist / "api/deals.json").read_text(encoding="utf-8"))
     generated_at = datetime.fromisoformat(data["generated_at"])
     guides = json.loads((dist / "api/guides.json").read_text(encoding="utf-8"))["guides"]
-    expected = {"/", "/deals/", "/guides/", "/calendar/", "/mcp/", "/changelog/", "/privacy/"}
+    expected = {"/", "/deals/", "/guides/", "/calendar/", "/mcp/", "/changelog/", "/privacy/", "/glossary/", "/about/"}
     # archived や needs_review では effective_status に期限切れが現れない。
     for deal in data["deals"]:
         end_at = deal.get("end_at")

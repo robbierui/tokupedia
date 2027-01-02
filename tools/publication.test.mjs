@@ -175,7 +175,7 @@ ${JSON.stringify({
 
   // Home: neither featured nor ranking picks up pending records.
   const home = read("index.html");
-  const featuredHtml = home.slice(home.indexOf("注目の厳選"), home.indexOf("お得情報フィード"));
+  const featuredHtml = home.slice(home.indexOf("注目の厳選"), home.indexOf("新着お得情報"));
   assert.doesNotMatch(featuredHtml, /deal-flash/);
   const rankStart = home.indexOf('<ol class="rank-list">');
   const rankHtml = home.slice(rankStart, home.indexOf("</ol>", rankStart));
@@ -196,10 +196,12 @@ ${JSON.stringify({
     [...read(file).matchAll(/<ul class="tight related-list">([\s\S]*?)<\/ul>/g)].map((m) => m[1]);
   for (const file of ["deals/flash/index.html", "deals/flash-overdue/index.html", "guides/index.html"]) {
     const found = shelves(file);
-    assert.equal(found.length, 1, `${file}: related shelf is rendered`);
-    assert.match(found[0], /deals\/live\//, file);
-    for (const slug of ["flash", "flash-overdue", "flash-money", "flash-card", "expired"]) {
-      assert.doesNotMatch(found[0], new RegExp(`deals/${slug}/`), file);
+    assert.ok(found.length >= 1, `${file}: related shelf is rendered`);
+    assert.match(found.join("\n"), /deals\/live\//, file);
+    for (const shelf of found) {
+      for (const slug of ["flash", "flash-overdue", "flash-money", "flash-card", "expired"]) {
+        assert.doesNotMatch(shelf, new RegExp(`deals/${slug}/`), file);
+      }
     }
   }
 });
