@@ -1,0 +1,46 @@
+schema_version: 1
+id: deal-yamada-switch2-fukubukuro-2027
+type: deal
+title_ja: "ヤマダデンキ初売り大福袋：Switch 2本体＋ドラゴンクエストモンスターズ4で59,980円（ソフト分8,470円お得）"
+summary_ja: "2027年1月2日〜4日、ヤマダデンキ店頭でNintendo Switch 2（日本語・国内専用）本体＋ドラゴンクエストモンスターズ4＋スライム巾着袋のセットが本体定価と同じ税込59,980円。全店合計先着4,000セット、1人（1世帯）1セット限り"
+category: subscription
+tags: ["割引"]
+merchant: "ヤマダデンキ"
+grade: A
+value_min_jpy: 8470
+value_max_jpy: 8470
+required_spend_jpy: 59980
+certainty: estimated
+start_at: "2027-01-02T00:00:00+09:00"
+end_at: "2027-01-04T23:59:59+09:00"
+deadlines:
+- kind: purchase
+  at: "2027-01-04T23:59:59+09:00"
+  label_ja: "大福袋販売終了（なくなり次第終了）"
+region: "全国（ヤマダデンキ店頭、一部店舗除く）"
+eligibility:
+- "ヤマダデンキ店頭で購入する方（通販対象外）"
+- "1人（1世帯）1セット限り、全店合計先着4,000セット"
+eligibility_structured:
+  region_codes: [JP]
+  new_customer_only: false
+  requires: []
+  household: null
+steps:
+- "行く店舗の初売りチラシと開店時間を確認する（ゲーム取扱店舗か要確認）"
+- "混雑店舗では開店30分前から整理券を先着順に配布する場合がある。整理券を受け取ったら当日13:00までに支払う"
+- "店頭で59,980円（税込）を支払って受け取る"
+risk_notes:
+- "お得額の内訳：Switch 2（日本語・国内専用）本体希望小売価格59,980円＋ドラゴンクエストモンスターズ4通常版希望小売価格8,470円＝68,450円相当が59,980円。ソフトが不要な方にはお得にならない"
+- "抽選ではなく店頭先着。店舗ごとの在庫は少なく、なくなり次第終了。取扱の有無・整理券の有無は店舗により異なるため、公式チラシと店舗案内で事前確認を"
+- "初売り全体は1月8日までだが、大福袋は1月4日まで"
+source_urls:
+- "https://www.yamada-denki.jp/information/261218hours/"
+- "https://cdn.mymd.jp/sp/static/img/fmc/topics/flyer-pickup/"
+verification_status: verified
+verified_at: "2027-01-02"
+verified_by: tokupedia-team
+created_at: "2027-01-02T11:20:00+09:00"
+updated_at: "2027-01-02T11:20:00+09:00"
+status: active
+related_ids: []
