@@ -1,0 +1,42 @@
+# フードロス割引ガイドの数字（統計・料金・条件等）
+# 数字は公式サイトで確認し、確認日と出典URLを必ず記録する。条件は変わるため定期再確認。
+schema_version: 1
+verified_at: "2027-01-02"
+stale_after_days: 90
+items:
+  - key: food_loss_2023
+    label: "2023年度食品ロス量推計"
+    value: "464万トン（事業系231万トン、家庭系233万トン）"
+    conditions: "農林水産省・環境省推計、消費者庁公表"
+    source_url: "https://www.caa.go.jp/notice/entry/042653/"
+    verified_at: "2027-01-02"
+  - key: tabete_fees_cancel
+    label: "TABETE料金とキャンセル"
+    value: "登録料・月額料金なし、商品代金のみ。ユーザー都合のキャンセル・返金は対応なし、ギフト機能で他ユーザーへ譲渡可。消費期限は最低でも当日に食べられるもの"
+    conditions: "出品は福袋形式が多い"
+    source_url: "https://storage.googleapis.com/tabete-hosting/faq.html"
+    verified_at: "2027-01-02"
+  - key: tgtg_surprise_bag
+    label: "Too Good To Goサプライズバッグ"
+    value: "余った食品の詰め合わせを半額以下で予約、指定時間に店頭受け取り"
+    conditions: "中身は選べない。対応エリアは地域による"
+    source_url: "https://www.toogoodtogo.com/ja/how-does-the-app-work"
+    verified_at: "2027-01-02"
+  - key: kuradashi_shipping
+    label: "KURADASHI配送料"
+    value: "一般会員550円（税込）。プレミアム会員（月額550円税込）は配送料なし。クール便330円/440円/715円（重量別）、離島中継1,540円/1,870円は別途"
+    conditions: "プレミアム会員でもクール便・離島中継は別途"
+    source_url: "https://kuradashi.jp/pages/tradelaw"
+    verified_at: "2027-01-02"
+  - key: losszero_futeiki
+    label: "ロスゼロ不定期便"
+    value: "5,000円（税込・送料無料）、約2か月に1回、定価9,000円〜10,000円相当。1回で約5kg相当の食品ロス削減と表示"
+    conditions: "中身は選べないサプライズ型"
+    source_url: "https://losszero.jp"
+    verified_at: "2027-01-02"
+  - key: kigen_hyoji
+    label: "消費期限と賞味期限の定義"
+    value: "消費期限は安全性の期限で過ぎたら食べない。賞味期限は品質保持の期限で過ぎても直ちに食べられなくなるわけではない。いずれも未開封・保存方法遵守が前提"
+    conditions: "消費者庁Q&A"
+    source_url: "https://www.maff.go.jp/j/jas/hyoji/pdf/qa_ka_2.pdf"
+    verified_at: "2027-01-02"
