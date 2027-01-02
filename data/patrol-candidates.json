@@ -1,14 +1,14 @@
 {
- "generated_at": "2027-01-02T06:24:54.993389+09:00",
+ "generated_at": "2027-01-02T19:37:16.416304+09:00",
  "mode": "groq",
  "sources_total": 45,
- "sources_checked": 12,
- "changed": 5,
+ "sources_checked": 11,
+ "changed": 2,
  "errors": [
   {
-   "id": "dpoint-campaign",
-   "url": "https://dpoint.docomo.ne.jp/campaign/",
-   "status": 0
+   "id": "waon-campaign",
+   "url": "https://www.waon.net/campaign/",
+   "status": 403
   }
  ],
  "seasonal": {
@@ -42,137 +42,29 @@
    "classification": null,
    "new_links": [
     {
-     "url": "https://www.amazon.co.jp/events/fashiondealevent?_encoding=UTF8&ref_=cct_cg_FDEDOGoldbox_1a1&pd_rd_w=9Fe5v&content-id=amzn1.sym.517a779f-b8bd-4f83-b846-20f9150daa7e&pf_rd_p=517a779f-b8bd-4f83-b846-20f9150daa7e&pf_rd_r=XCE86CTDPEDJ98CWXJVC&pd_rd_wg=ssShx&pd_rd_r=650a972d-dd04-4391-9c3d-99afb896bdc1",
+     "url": "https://www.amazon.co.jp/events/fashiondealevent?_encoding=UTF8&ref_=cct_cg_FDEDOGoldbox_1a1&pd_rd_w=5PtCB&content-id=amzn1.sym.517a779f-b8bd-4f83-b846-20f9150daa7e&pf_rd_p=517a779f-b8bd-4f83-b846-20f9150daa7e&pf_rd_r=Q0ZQAZA65T742A88PZBC&pd_rd_wg=4h37U&pd_rd_r=dd90f2df-4369-4a19-adfb-41cdf9076355",
      "text": ""
     },
     {
-     "url": "https://www.amazon.co.jp/gp/help/customer/display.html?ie=UTF8&nodeId=201895600&ref_=cct_cg_FDEDOs03_1a1&pd_rd_w=P41XK&content-id=amzn1.sym.3a5eceeb-3d8e-4eb4-bec9-939e8c44b921&pf_rd_p=3a5eceeb-3d8e-4eb4-bec9-939e8c44b921&pf_rd_r=XCE86CTDPEDJ98CWXJVC&pd_rd_wg=ssShx&pd_rd_r=650a972d-dd04-4391-9c3d-99afb896bdc1",
+     "url": "https://www.amazon.co.jp/gp/help/customer/display.html?ie=UTF8&nodeId=201895600&ref_=cct_cg_FDEDOs03_1a1&pd_rd_w=KQ5AW&content-id=amzn1.sym.3a5eceeb-3d8e-4eb4-bec9-939e8c44b921&pf_rd_p=3a5eceeb-3d8e-4eb4-bec9-939e8c44b921&pf_rd_r=Q0ZQAZA65T742A88PZBC&pd_rd_wg=4h37U&pd_rd_r=dd90f2df-4369-4a19-adfb-41cdf9076355",
      "text": "タイムセール規約"
     },
     {
-     "url": "https://www.amazon.co.jp/gp/help/customer/display.html?ie=UTF8&nodeId=201895600&ref_=cct_cg_epdohero_1a1&pd_rd_w=L6HYy&content-id=amzn1.sym.d0e790c1-79fc-4800-b054-401046910cc8&pf_rd_p=d0e790c1-79fc-4800-b054-401046910cc8&pf_rd_r=XCE86CTDPEDJ98CWXJVC&pd_rd_wg=ssShx&pd_rd_r=650a972d-dd04-4391-9c3d-99afb896bdc1",
+     "url": "https://www.amazon.co.jp/gp/help/customer/display.html?ie=UTF8&nodeId=201895600&ref_=cct_cg_epdohero_1a1&pd_rd_w=Y4SL6&content-id=amzn1.sym.d0e790c1-79fc-4800-b054-401046910cc8&pf_rd_p=d0e790c1-79fc-4800-b054-401046910cc8&pf_rd_r=Q0ZQAZA65T742A88PZBC&pd_rd_wg=4h37U&pd_rd_r=dd90f2df-4369-4a19-adfb-41cdf9076355",
      "text": "タイムセール規約"
     },
     {
-     "url": "https://www.amazon.co.jp/gp/help/customer/display.html?ie=UTF8&nodeId=GQ6B6RH72AX8D2TD&ref_=cct_cg_FDEDOs03_1a1&pd_rd_w=P41XK&content-id=amzn1.sym.3a5eceeb-3d8e-4eb4-bec9-939e8c44b921&pf_rd_p=3a5eceeb-3d8e-4eb4-bec9-939e8c44b921&pf_rd_r=XCE86CTDPEDJ98CWXJVC&pd_rd_wg=ssShx&pd_rd_r=650a972d-dd04-4391-9c3d-99afb896bdc1",
+     "url": "https://www.amazon.co.jp/gp/help/customer/display.html?ie=UTF8&nodeId=GQ6B6RH72AX8D2TD&ref_=cct_cg_FDEDOs03_1a1&pd_rd_w=KQ5AW&content-id=amzn1.sym.3a5eceeb-3d8e-4eb4-bec9-939e8c44b921&pf_rd_p=3a5eceeb-3d8e-4eb4-bec9-939e8c44b921&pf_rd_r=Q0ZQAZA65T742A88PZBC&pd_rd_wg=4h37U&pd_rd_r=dd90f2df-4369-4a19-adfb-41cdf9076355",
      "text": "表示価格"
     },
     {
-     "url": "https://www.amazon.co.jp/gp/help/customer/display.html?ie=UTF8&nodeId=GQ6B6RH72AX8D2TD&ref_=cct_cg_epdohero_1a1&pd_rd_w=L6HYy&content-id=amzn1.sym.d0e790c1-79fc-4800-b054-401046910cc8&pf_rd_p=d0e790c1-79fc-4800-b054-401046910cc8&pf_rd_r=XCE86CTDPEDJ98CWXJVC&pd_rd_wg=ssShx&pd_rd_r=650a972d-dd04-4391-9c3d-99afb896bdc1",
+     "url": "https://www.amazon.co.jp/gp/help/customer/display.html?ie=UTF8&nodeId=GQ6B6RH72AX8D2TD&ref_=cct_cg_epdohero_1a1&pd_rd_w=Y4SL6&content-id=amzn1.sym.d0e790c1-79fc-4800-b054-401046910cc8&pf_rd_p=d0e790c1-79fc-4800-b054-401046910cc8&pf_rd_r=Q0ZQAZA65T742A88PZBC&pd_rd_wg=4h37U&pd_rd_r=dd90f2df-4369-4a19-adfb-41cdf9076355",
      "text": "表示価格"
     }
    ],
    "previous_available": true,
    "field_diff": [],
-   "quote": "る Amazonで出版 › Amazon出品の詳細 Amazonでのお支払い Amazonポイント Amazonギフトカード Amazon Mastercard クレジットカード＆保険 パートナーポイントプログラム Amazon残高 › すべての支払い方法を見る ヘルプ＆ガイド "
-  },
-  {
-   "source_id": "seven-eleven-campaign",
-   "source_name": "セブン-イレブン キャンペーン",
-   "url": "https://www.sej.co.jp/cmp/",
-   "category": "shopping-food",
-   "first_seen": false,
-   "exclude_signals": [],
-   "deal_signals": [
-    "キャンペーン",
-    "ポイント",
-    "還元",
-    "クーポン",
-    "セール",
-    "無料",
-    "プレゼント"
-   ],
-   "snippet": "セール・キャンペーン｜セブン‐イレブン 加盟店オーナー募集 物件募集・購入 アルバイト情報 採用情報 店舗検索 ネットショッピング お問い合わせ Language English (Corporate) English (Services) 中文[繁體字] (服務) 简体中文(服务) 한국어(서비스) ภาษาไทย (บริการ) トップ セール・キャンペーン セール・ キャンペーン 停止 停止 セール・キャンペーン アプリキャンペーン 地域限定 セール・キャンペーン 予告 セール・キャンペーン セール・ キャンペーン クイズに参加して賞品をゲット！ 新年祭 開運福 クーポン大抽選会！ 対象のハーゲンダッツ2個買うと100円引き 対象のスイーツをまとめて買うとお得 対象のセブンプレミアムゴールドがお得！ ライブチケットや体験ツアーなどが当たる 明治おいしい牛乳・乳飲料が最大30円引き 対象商品購入でちいかわグッズが当たる！ お酒購入でビール50円引きクーポン当たる セブン‐イレブン×ちいかわ PayPayでおトクなクーポンをGET！ 対象商品購入で50円引きクーポンもらえる 【プラ",
-   "classification": null,
-   "new_links": [
-    {
-     "url": "https://www.sej.co.jp/rule.html",
-     "text": "ご利用規約"
-    }
-   ],
-   "previous_available": true,
-   "field_diff": [
-    {
-     "field": "snippet",
-     "old": "セール・キャンペーン｜セブン‐イレブン 加盟店オーナー募集 物件募集・購入 アルバイト情報 採用情報 店舗検索 ネットショッピング お問い合わせ Language English (Corporate) English (Services) 中文[繁體字] (服務) 简体中文(服务) 한국어(서비스) ภาษาไทย (บริการ) トップ セール・キャンペーン セール・ キャンペーン 停止 停止 セール・キャンペーン アプリキャンペーン 地域限定 セール・キャンペーン 予告 セール・キャンペーン セール・ キャンペーン クイズに参加して賞品をゲット！ 新年祭 開運福 クーポン大抽選会！ 対象のハーゲンダッツ2個買うと100円引き 対象のスイーツをまとめて買うとお得 対象のセブンプレミアムゴールドがお得！ ライブチケットや体験ツアーなどが当たる 明治おいしい牛乳・乳飲料が最大30円引き 対象商品購入でオリジナルステッカー！ 対象商品購入でちいかわグッズが当たる！ お酒購入でビール50円引きクーポン当たる セブン‐イレブン×ちいかわ PayPayでおトクなクーポンをGET！ 対象商品購",
-     "new": "セール・キャンペーン｜セブン‐イレブン 加盟店オーナー募集 物件募集・購入 アルバイト情報 採用情報 店舗検索 ネットショッピング お問い合わせ Language English (Corporate) English (Services) 中文[繁體字] (服務) 简体中文(服务) 한국어(서비스) ภาษาไทย (บริการ) トップ セール・キャンペーン セール・ キャンペーン 停止 停止 セール・キャンペーン アプリキャンペーン 地域限定 セール・キャンペーン 予告 セール・キャンペーン セール・ キャンペーン クイズに参加して賞品をゲット！ 新年祭 開運福 クーポン大抽選会！ 対象のハーゲンダッツ2個買うと100円引き 対象のスイーツをまとめて買うとお得 対象のセブンプレミアムゴールドがお得！ ライブチケットや体験ツアーなどが当たる 明治おいしい牛乳・乳飲料が最大30円引き 対象商品購入でちいかわグッズが当たる！ お酒購入でビール50円引きクーポン当たる セブン‐イレブン×ちいかわ PayPayでおトクなクーポンをGET！ 対象商品購入で50円引きクーポンもらえる 【プラ"
-    }
-   ],
-   "quote": "チケットや体験ツアーなどが当たる 明治おいしい牛乳・乳飲料が最大30円引き 対象商品購入でちいかわグッズが当たる！ お酒購入でビール50円引きクーポン当たる セブン‐イレブン×ちいかわ PayPayでおトクなクーポンをGET！ 対象商品購入で50円引きクーポンもらえる 【プライチ"
-  },
-  {
-   "source_id": "familymart-campaign",
-   "source_name": "ファミリーマート キャンペーン",
-   "url": "https://www.family.co.jp/campaign.html",
-   "category": "shopping-food",
-   "first_seen": false,
-   "exclude_signals": [],
-   "deal_signals": [
-    "キャンペーン",
-    "ポイント",
-    "還元",
-    "クーポン",
-    "セール",
-    "無料",
-    "割引",
-    "円分",
-    "プレゼント",
-    "エントリー",
-    "特典"
-   ],
-   "snippet": "キャンペーン｜ファミリーマート 本文へ HOME キャンペーン キャンペーン おすすめ商品・実施中の キャンペーン 全て 全て おすすめ商品 お得・セール 当たる・もらえる その他 一般 朝ファミマのコンビ割 朝5時から11時はファミマでおトク！大好評「朝ファミマのコンビ割」にホット飲料2種が登場！ ※キャンペーンは予告なく内容を変更または中止する場合があります。 ファミペイ ファミペイで期間中何度でも使えるクーポン NEW ファミペイ ファミマのアプリを提示してお買い物すると無料引換クーポンが抽選でもらえる！ ファミマのアプリのバーコードをスキャンしてお買い物された方にドリンク剤、日用品、20歳以上の方にお酒の無料引換クーポンプレゼント！ 1月1日（金） ～ 1月31日（日） ※クーポン配信予定日：2027年2月予定 NEW 一般 ファミペイ払いするたびに最大1,500円相当のファミマポイントがあたるゲーム ファミリーマートでファミペイ払いをすると、ゲーム挑戦権をファミマのアプリ「ファミペイ」上に進呈します！ファミペイ払いするたびに最大1,500円相当があたるチャンス！ 1月1日（金",
-   "classification": null,
-   "new_links": [],
-   "previous_available": true,
-   "field_diff": [],
-   "quote": "キャンペーン｜ファミリーマート 本文へ HOME キャンペーン キャンペーン おすすめ商品・実施中の キャンペーン 全て 全て おすすめ商品 お得・セール 当たる・もらえる その他 一般 朝ファミマのコンビ割 朝5時から11時はファミマでおトク！大好評「朝ファミマのコンビ割」にホ"
-  },
-  {
-   "source_id": "waon-campaign",
-   "source_name": "WAON キャンペーン",
-   "url": "https://www.waon.net/campaign/",
-   "category": "points",
-   "first_seen": false,
-   "exclude_signals": [],
-   "deal_signals": [
-    "キャンペーン",
-    "ポイント",
-    "プレゼント"
-   ],
-   "snippet": "キャンペーン管理 - 電子マネー WAON [ワオン] 公式 キャンペーン紹介サイト 盗難・紛失・破損の際に よくあるご質問 期間中、2つの条件を達成した方の中から抽選でマイルをプレゼント！ 2026/12/21〜2027/2/28 カゴメ商品をお買い上げのうえご応募いただくと、抽選で1,660名さまに温泉宿ペア宿泊券などが当たる！ 2026/11/2～2026/12/31 毎月10日はAEON Payのスマホ決済ご利用でWAON POINTが基本の10倍 おトク情報 会員登録がおトク！イオングループの対象店舗ではいつでもポイント2倍！ おトク情報 対象商品のご購入でWAON POINTがたまる！ おトク情報 毎月10日はありが10デー！対象店舗でのWAONお支払でポイントがおトクにたまる！ ※ 詳細はイオングループ各社ホームページをご確認ください おトク情報 毎月20日・30日は【5% OFF！】対象店舗でのWAONお支払いで5%OFF！ おトク情報 【55歳以上のお客さまがおトク！】毎月15日は対象店舗でのG.G WAON・ゆうゆうワオンご利用で5％ OFF！ おトク情報 【イオン",
-   "classification": null,
-   "new_links": [],
-   "previous_available": false,
-   "field_diff": [
-    {
-     "field": "割合",
-     "old": [],
-     "new": [
-      "5%",
-      "5％"
-     ]
-    },
-    {
-     "field": "日付",
-     "old": [],
-     "new": [
-      "2026/12/21",
-      "2027/2/28",
-      "2026/11/2",
-      "2026/12/31"
-     ]
-    },
-    {
-     "field": "deal_signals",
-     "old": [],
-     "new": [
-      "キャンペーン",
-      "ポイント",
-      "プレゼント"
-     ]
-    }
-   ],
-   "quote": " 詳細はイオングループ各社ホームページをご確認ください おトク情報 毎月20日・30日は【5% OFF！】対象店舗でのWAONお支払いで5%OFF！ おトク情報 【55歳以上のお客さまがおトク！】毎月15日は対象店舗でのG.G WAON・ゆうゆうワオンご利用で5％ OFF！ おト"
+   "quote": "る Amazonで出版 › Amazon出品の詳細 Amazonでのお支払い Amazonポイント Amazonギフトカード Amazon Mastercard パートナーポイントプログラム Amazon残高 › すべての支払い方法を見る ヘルプ＆ガイド 配送料と配送情報 Ama"
   },
   {
    "source_id": "rakuten-rebates",
@@ -197,63 +89,21 @@
    "classification": null,
    "new_links": [
     {
-     "url": "https://www.rebates.jp/apple-store?l-id=top_prime_entity",
+     "url": "https://www.rebates.jp/agoda.com?l-id=top_entity_4",
      "text": ""
-    },
-    {
-     "url": "https://www.rebates.jp/event/app-point-up/?l-id=secondary_carousel_app_ftb",
-     "text": ""
-    },
-    {
-     "url": "https://www.rebates.jp/event/apple-new-year?l-id=top_prime_banner",
-     "text": ""
-    },
-    {
-     "url": "https://www.rebates.jp/event/apple-new-year?l-id=top_prime_header",
-     "text": "すべて見る"
     }
    ],
    "previous_available": true,
    "field_diff": [
     {
-     "field": "金額・ポイント",
-     "old": [],
-     "new": [
-      "12,000円",
-      "48,000円",
-      "20,000円",
-      "8,000円"
-     ]
-    },
-    {
-     "field": "割合",
-     "old": [
-      "50％",
-      "50%"
-     ],
-     "new": [
-      "16.0%",
-      "17.5%"
-     ]
-    },
-    {
      "field": "日付",
-     "old": [
-      "1月3日",
-      "1/3"
-     ],
-     "new": []
-    },
-    {
-     "field": "deal_signals",
      "old": [],
      "new": [
-      "円分",
-      "エントリー"
+      "1/7"
      ]
     }
    ],
-   "quote": "トリーで初売り対象製品が最大4.5%還元。 すべて見る 最大3.0% iPhone 17、12,000円分のApple Gift Card対象 ストアにすすむ 最大3.0% MacBook Pro、32,000～48,000円分のApple Gift Card対象 ストアにすすむ"
+   "quote": "10.0% ストアページを見る すべて見る 今週のピックアップ 4.0% ユニクロ新年祭は1/7(木)まで！ ストアにすすむ 4.0% 【基本送料無料】年末年始もお得が目白押し！ ストアにすすむ 最大3.0% 【Appleの初売り】エントリーで初売り対象製品が最大4.5%還元。1"
   }
  ]
 }
