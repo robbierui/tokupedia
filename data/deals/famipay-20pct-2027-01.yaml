@@ -1,0 +1,45 @@
+schema_version: 1
+id: deal-famipay-20pct-2027-01
+type: deal
+title_ja: "ファミペイ払いで20%還元（翌月払い新規登録は最大3,000円相当、1月11日まで）"
+summary_ja: "2027年1月11日まで、エントリーのうえファミリーマートや街・ネットのお店でファミペイ払いを使うと利用合計の20%が期間限定ファミマポイントで戻る。還元上限はファミペイ翌月払いの新規登録者でファミマ1,500円相当＋街・ネット1,500円相当、登録済みの方で各250円相当"
+category: points
+tags: ["ポイント", "電子マネー"]
+merchant: "ファミペイ（ファミマデジタルワン）"
+grade: A
+value_min_jpy: null
+value_max_jpy: 3000
+required_spend_jpy: 15000
+certainty: estimated
+start_at: "2026-12-01T00:00:00+09:00"
+end_at: "2027-01-11T23:59:59+09:00"
+deadlines:
+- kind: entry
+  at: "2027-01-11T23:59:59+09:00"
+  label_ja: "エントリー・利用期限"
+region: "全国"
+eligibility:
+- "ファミペイ翌月払いに登録し、キャンペーン期間中に翌月払いを1円以上利用する方"
+- "ファミペイアプリからキャンペーンにエントリーする方"
+eligibility_structured:
+  region_codes: [JP]
+  new_customer_only: false
+  requires: []
+  household: null
+steps:
+- "ファミペイアプリの「チャレンジ」からキャンペーンにエントリーする（2027年1月11日23:59まで）"
+- "ファミペイ翌月払いに登録し、期間中に翌月払いを1円以上利用する（エントリー・登録・利用の順序は問わない）"
+- "ファミリーマートと街・ネットのお店でファミペイ払いを使う（翌月払い・マネー残高・ファミマポイント払いのいずれも対象）"
+risk_notes:
+- "還元上限はファミマ分と街・ネット分で別々。新規登録者は各1,500円相当（各7,500円利用で到達）、2026年11月30日までに登録済みの方は各250円相当"
+- "たばこ、ファミペイアプリ内決済（請求書支払い・回数券・デジタルプリペイドカード等）、電子マネーへのチャージは対象外"
+- "期間限定ファミマポイントは2027年2月末頃進呈、有効期限は2027年4月30日。進呈までに延滞・登録解除すると対象外"
+source_urls:
+- "https://famipay.famidigi.jp/cp/cp254/261201/"
+verification_status: verified
+verified_at: "2027-01-02"
+verified_by: tokupedia-team
+created_at: "2027-01-02T10:00:00+09:00"
+updated_at: "2027-01-02T10:00:00+09:00"
+status: active
+related_ids: []

@@ -1,0 +1,46 @@
+schema_version: 1
+id: deal-rakuten-rebates-first-purchase-700
+type: deal
+title_ja: "楽天ウェブ検索×楽天リーベイツ初回購入で最大700ポイント（1月31日まで）"
+summary_ja: "2027年1月31日まで、エントリーのうえ楽天ウェブ検索経由で楽天リーベイツのポイントアシスト機能を使って初めて買い物すると、ウェブ検索初回ボーナス最大200ポイントとリーベイツ初回購入者限定ボーナス最大500ポイントで合計最大700ポイントがもらえる"
+category: points
+tags: ["ポイント", "ネットショッピング"]
+merchant: "楽天リーベイツ"
+grade: B
+value_min_jpy: null
+value_max_jpy: 700
+required_spend_jpy: 4000
+certainty: estimated
+start_at: "2027-01-01T00:00:00+09:00"
+end_at: "2027-01-31T23:59:59+09:00"
+deadlines:
+- kind: entry
+  at: "2027-01-31T23:59:59+09:00"
+  label_ja: "エントリー・条件達成期限"
+region: "全国"
+eligibility:
+- "楽天ウェブ検索と楽天リーベイツを初めて利用する方"
+- "リーベイツ初回購入者限定ボーナスはアカウント新規作成から30日以内の方が対象"
+eligibility_structured:
+  region_codes: [JP]
+  new_customer_only: true
+  requires: []
+  household: null
+steps:
+- "キャンペーンページからエントリーする（エントリーと買い物の順序は問わない）"
+- "楽天ウェブ検索（デスクトップブラウザ・アプリ・拡張機能）経由でリーベイツのポイントアシスト機能を適用し、合計4,000円以上の買い物をする"
+- "リーベイツ初回ボーナス分は、アカウント新規作成から30日以内に1回の注文で3,000円以上の買い物を済ませる"
+risk_notes:
+- "ポイントアシスト機能を適用しない購入は対象外。定額ポイントバックストア・楽天市場・SHEIN・AliExpress等は対象外ストア"
+- "購入月の翌月末日までにストアから注文情報が届かない場合は対象外。特典は期間限定ポイント（進呈日から180日間有効）"
+- "同月内の他キャンペーンと重複する場合、獲得ポイント合計は買い物合計金額の20%が上限"
+source_urls:
+- "https://toolbar.rakuten.co.jp/intro/campaign/rebates/new/"
+- "https://www.rebates.jp/"
+verification_status: verified
+verified_at: "2027-01-02"
+verified_by: tokupedia-team
+created_at: "2027-01-02T10:00:00+09:00"
+updated_at: "2027-01-02T10:00:00+09:00"
+status: active
+related_ids: []
