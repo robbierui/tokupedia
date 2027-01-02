@@ -32,7 +32,8 @@ sources:
     name: "dポイント キャンペーン"
     url: "https://dpoint.docomo.ne.jp/campaign/"
     category: points
-    frequency: hot
+    # 2027-01-02: Actions から HTTP 0 連続失敗（ローカルでは 200）のため hot→daily に降頻
+    frequency: daily
   - id: aupay-campaign
     name: "au PAY キャンペーン"
     url: "https://aupay.auone.jp/campaign/"

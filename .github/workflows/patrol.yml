@@ -5,6 +5,12 @@ on:
     # 全量（daily tier）、それ以外は hot ソースのみ。:23 は整点混雑回避。
     - cron: "23 * * * *"
   workflow_dispatch:
+    inputs:
+      tier:
+        description: "Patrol tier (hot = hot sources only, daily = all sources)"
+        type: choice
+        options: [hot, daily]
+        default: hot
 permissions:
   contents: write
   pull-requests: write
@@ -50,7 +56,7 @@ jobs:
             15|01|03|08|12) tier=daily ;;
             *) tier=hot ;;
           esac
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then tier=daily; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then tier="${{ inputs.tier }}"; fi
           echo "tier=$tier (UTC hour $hour)"
           echo "tier=$tier" >> "$GITHUB_OUTPUT"
       - name: Run patrol
